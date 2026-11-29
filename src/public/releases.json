@@ -3,6 +3,18 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.0.0-beta.992",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.992",
+      "published_at": "2026-11-29T19:36:05Z",
+      "body": "相较于 [v3.0.0-beta.991](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.991)，本次包含以下改动。\n\n## 问题修复\n\n- 授权后由当前界面打开系统安装器（[主程序 · 0ddb6ba](https://github.com/DiceZone/Dice-Next/commit/0ddb6ba27611c450dd601fde378ebfcc84f7fc4c)）"
+    },
+    {
+      "tag_name": "v3.0.0-beta.991",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.991",
+      "published_at": "2026-11-29T17:15:17Z",
+      "body": "相较于 [v3.0.0-beta.990](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.990)，本次包含以下改动。\n\n## 新增功能\n\n- 修复手机端下载上传、备份中文名与后台保活（[主程序 · b7a2cd2](https://github.com/DiceZone/Dice-Next/commit/b7a2cd25a81afadb9b598a6ca4fbd87536c01f91)）\n- 手机端走原生下载，保活开关放到系统设置（[WebUI · 4e4da63](https://github.com/DiceZone/Dice-Next-WebUI/commit/4e4da638bd0c1a7a7e56e8bc0b208b222c8fdfd7)）\n\n## 问题修复\n\n- 修复备份解压断言与中文文件名样本（[主程序 · 31c42fd](https://github.com/DiceZone/Dice-Next/commit/31c42fdbc515e5375de00ff823ce125e4518ebdc)）\n- 修正 UTF-8 校验并改用 Maven 镜像避免 429（[主程序 · c28cdcf](https://github.com/DiceZone/Dice-Next/commit/c28cdcfdbb5c334c677b6dbc7be7c71b20af3178)）\n- 补齐日志页面测试的原生桥接模块依赖（[WebUI · 05709f7](https://github.com/DiceZone/Dice-Next-WebUI/commit/05709f79d8992ef2cdfc598738198cd07e113251)）\n\n## 其他改进\n\n- style\\(test\\): 按 Biome 规范整理原生桥接测试（[WebUI · 467981c](https://github.com/DiceZone/Dice-Next-WebUI/commit/467981c24a8ed24d9767d656e40136d1066c4e9d)）"
+    },
+    {
       "tag_name": "v3.0.0-beta.990",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.990",
       "published_at": "2026-11-29T09:00:45Z",
@@ -19,18 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.988",
       "published_at": "2026-11-25T15:03:07Z",
       "body": "相较于 [v3.0.0-beta.987](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.987)，本次包含以下改动。\n\n## 新增功能\n\n- 支持统计区间与保留期限并修复适配器改名重连（[主程序 · dccea9b](https://github.com/DiceZone/Dice-Next/commit/dccea9b1c7cee1b3afbb641c79ad31d47a22eba3)）\n- 扩展统计日期筛选并统一回复编辑工具栏（[WebUI · a37cca8](https://github.com/DiceZone/Dice-Next-WebUI/commit/a37cca89ca6788aec004a5170b06e72a4c2a0c6c)）\n\n## 问题修复\n\n- 云人物卡请求改用 setContentTypeCode，修授权拿不到写入权限（[主程序 · 29b681e](https://github.com/DiceZone/Dice-Next/commit/29b681e31a931008aa3ee29afb03355cc0fe7731)）\n- 修复统计筛选和回复图片编辑的发布回归测试（[WebUI · e6df64f](https://github.com/DiceZone/Dice-Next-WebUI/commit/e6df64f0f289b31d445ea94395df7d87feec71df)）\n\n## 其他改进\n\n- 关于页改为响应式双栏并将项目致谢并入介绍（[WebUI · 8d8d4bb](https://github.com/DiceZone/Dice-Next-WebUI/commit/8d8d4bb6116bde383a03090a8af63def41c92f1b)）"
-    },
-    {
-      "tag_name": "v3.0.0-beta.987",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.987",
-      "published_at": "2026-11-24T02:47:00Z",
-      "body": "相较于 [v3.0.0-beta.986](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.986)，本次包含以下改动。\n\n## 新增功能\n\n- 增加面板退出入口并支持从文档站读取更新记录（[WebUI · 79aaa3f](https://github.com/DiceZone/Dice-Next-WebUI/commit/79aaa3f5e9c7cd268b6d7c0238e6c3b060253ac2)）\n\n## 问题修复\n\n- 简化面板通知署名并在发版后同步更新记录（[主程序 · b72f955](https://github.com/DiceZone/Dice-Next/commit/b72f955ce0034f69ec21ed129f9a22398ad839ae)）\n- 根据群聊发言对象和话题判断是否接话（[主程序 · 4a29b39](https://github.com/DiceZone/Dice-Next/commit/4a29b394d54152f6635d9c31313b2758ad3c1e2e)）\n- 按发布附件清单校验源码版本记录（[主程序 · e80f9e4](https://github.com/DiceZone/Dice-Next/commit/e80f9e4dfb03d8df5e46c14a63513de496c2e779)）\n- 修正面板退出和更新记录测试的格式（[WebUI · 1ae9b31](https://github.com/DiceZone/Dice-Next-WebUI/commit/1ae9b31fbe84f34ea22f7053e836930fb69a44fd)）\n- 更新群聊触发条件与决策模型说明（[WebUI · 0b2b954](https://github.com/DiceZone/Dice-Next-WebUI/commit/0b2b954fa74a224f8faa4933e91fe1999f82f424)）"
-    },
-    {
-      "tag_name": "v3.0.0-beta.986",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.986",
-      "published_at": "2026-11-23T06:19:15Z",
-      "body": "相较于 [v3.0.0-beta.985](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.985)，本次包含以下改动。\n\n## 新增功能\n\n- 为首页日志提供实时推送与增量查询（[主程序 · 144de87](https://github.com/DiceZone/Dice-Next/commit/144de8786a2c57474a9d5a907eff2adb1b510be8)）\n- 首页日志实时更新并在断流时静默切换轮询（[WebUI · c23255b](https://github.com/DiceZone/Dice-Next-WebUI/commit/c23255bc1c9e355c4099249042c7c40beffe3f72)）\n\n## 问题修复\n\n- 等待内置登录恢复后同步账号资料（[主程序 · f701f50](https://github.com/DiceZone/Dice-Next/commit/f701f50ddc4f9b2b4b084b02f4ba0a81e6d29748)）\n- 修复内置登录无法选择通知发送帐号（[主程序 · bf87844](https://github.com/DiceZone/Dice-Next/commit/bf87844ed219bc1a6bcc40112960d33b1553371b)）"
     }
   ]
 }
