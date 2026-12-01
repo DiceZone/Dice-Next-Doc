@@ -12,7 +12,7 @@ OneBot v11, Milky, the QQ Official Bot, Discord, KOOK and the experimental OpenO
 
 | Field | Description |
 |------|------|
-| Adapter name | Display name for identification |
+| Adapter name | Optional on every platform. After login, the account username (`loginName`) is saved, or the Bot ID (`loginId`) if no username is available. A custom name is never overwritten. |
 | Adapter type | Choose according to the actual platform; this table uses OneBot v11 as the example |
 | Connection mode | Forward WebSocket / reverse WebSocket |
 | Address / port | Forward: the endpoint address (such as `ws://127.0.0.1:3001`); reverse: the port this program listens on |
