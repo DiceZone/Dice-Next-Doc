@@ -28,7 +28,13 @@ The "Add permission" dialog works by **search and add**: first choose the platfo
 
 Users don't need an allowlist: reaching a trust level means they are trusted. Only **groups** need to be added to the allowlist separately. Enter the group ID (optionally with a reason) to add it.
 
-**Allowlist-only mode** switch: when on, only allowlisted groups get responses, and all other groups are ignored.
+In **allowlist-only mode**, an allowlisted group or a group licensed for this bot account can use the bot. A license is not shared across accounts and gives no cleanup exemption. Blacklists and hard disables take precedence.
+
+Under **Approvals & Event Responses**, three independent options are off by default: grant on confirmed join by a trusted inviter; check for a trusted owner/admin (OneBot v11, built-in login and Milky); or enable `.authorize` in groups. Trusted means bot master, trust level ≥1, or user allowlist. Unknown identities do not qualify. Invite approval is unchanged.
+
+In QQ Official Bot groups, a mapped QQ number is not used to look up trust levels or the user allowlist. Only a verified master of that bot account can grant a license directly.
+
+Ordinary members request access; the same group/account notifies at most once per 24 hours. A master can DM the same bot account `.authorize <group ID>` to approve or `.authorize revoke <group ID>` to revoke or cancel. A confirmed departure clears its license. Legacy licenses are not imported into the shared allowlist.
 
 ## Bot List
 
