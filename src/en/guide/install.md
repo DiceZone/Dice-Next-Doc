@@ -1,6 +1,6 @@
 # Installation
 
-Dice!Next is currently in public beta. Each release provides packages for Windows (amd64 / arm64), Linux (amd64 / arm64) and macOS (arm64). For container deployment, see the Docker project's instructions.
+Dice!Next is in public beta. Releases include Windows (amd64 / arm64), Linux (amd64 / arm64) and macOS (arm64) packages, plus an Android APK that runs the core on the phone. For containers, see the Docker project's instructions.
 
 ## Download and Run (Windows)
 
@@ -23,6 +23,17 @@ The default port is `18088` (change it with `port` in `config/server.json`). If 
 ::: warning Single instance
 Only one process can run on the same data (the same program folder). A second launch exits automatically to avoid data conflicts. See [Troubleshooting](/en/guide/troubleshooting) for details.
 :::
+
+On Windows, when Dice!Next App launches its bundled core, the App owns the tray icon and handles exit. The standalone Windows package still uses its own tray icon.
+
+## Run the bot on Android
+
+To run the **bot itself on the phone**, install the versioned `.apk` from [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases). No extraction is needed. It requires **Android 8.0 or later on ARM64**. Installing the panel from a browser only adds a shortcut to an existing instance.
+
+1. Open Dice!Next and wait for the local panel. Set a strong panel password under **System Settings → WebUI Settings** on the phone. Another device cannot set the initial password.
+2. To manage it from a computer on the same LAN, open the phone’s LAN address and panel port (for example, `http://192.168.1.5:18088`) and sign in with that password.
+3. If the bot disconnects when the screen locks, open **System Settings → Basic Settings → Background Keep-Alive** on the phone. Follow the links to system settings for battery optimization, auto-start and background operation. Some vendors do not expose the current permission state. Look in Downloads for exported backups and decks.
+4. Under **About → Updates**, download and verify the APK, then choose **Install update** and confirm in Android’s installer. Downloading does not install the update. Use a release signed with the same key to upgrade in place.
 
 ## Verify the Installation
 

@@ -33,6 +33,8 @@ Update checks are system events without a specific source group. Automatic insta
 
 ## How Notifications Describe Results
 
+Chat notifications omit the adapter footer when sent by the same bot account that produced the event. When a different account delivers the notice, the footer identifies the source, as in this example.
+
 ```text
 [骰娘被踢出群聊] 骰娘被小明(12345)踢出群周末调查团(90001)。
 适配器 OneBot:10000

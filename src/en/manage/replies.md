@@ -27,6 +27,8 @@ The search box at the top filters by match content or reply content.
 
 ### Adding / editing a reply
 
+When editing multiple replies, place the cursor in the reply you want, then use that field’s toolbar to insert a variable or image. Search variables by name or description. If text is selected, inserting a variable replaces the selection.
+
 Click "Add reply" to open the editor:
 
 Common trigger conditions and reply content are shown directly; on/off, probability, cooldown, daily limit, group / user restrictions and priority are under "Advanced options". On narrow screens they are collapsed by default, and on wide screens expanded and laid out in a grid; you can still toggle them by hand. When expanded, the editing area scrolls on its own, and the save / discard buttons stay at the bottom without covering the text.

@@ -95,6 +95,8 @@ View the group's session logs (name / creator / start time / last recorded / mes
 
 ### Chat simulator
 
+In [Dice!Next App](https://github.com/DiceZone/Dice-Next-App), the Active list sorts group chats and DMs by their latest message. Unread badges use this device’s reading history. If two bot accounts share a group, select an account to see its own traffic. Older messages with no recorded account may appear in both views.
+
 See the group's messages in real time and send directly, without switching to QQ:
 
 - Messages show **avatars** and sender names (the group card name if there is one; the bot shows the name it was given).

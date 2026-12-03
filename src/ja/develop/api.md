@@ -249,6 +249,7 @@ QQ/KOOK/Discord の文章とカードの構造は実際の送信のシリアラ�
 | GET | `/api/groups/{platform}/{group}/members` | メンバーの一覧 |
 | POST | `/api/groups/{platform}/{group}/member-action` | メンバーの操作（ミュート / キック / グループ内の名前の変更など） |
 | GET / POST | `/api/groups/{platform}/{group}/messages` | チャットの模擬の画面（記録の読み取り / メッセージの送信） |
+| GET | `/api/chat/recent` | グループと個人の会話を最新順で取得します。`limit` は既定 100（1～500）。`adapterAccount` にアダプターのアカウント ID を指定すると、そのプラットフォームの他アカウントの記録を除外します。他のプラットフォームと出所不明の古い記録は残ります。`data` 配列の各要素には直近の本文の要約 `preview` と、撤回されていない受信メッセージ最大 100 件の Unix 時刻（秒）`times` が含まれます。未読件数そのものではなく、クライアントの既読時刻と比較して使います。 |
 | POST | `/api/groups/{platform}/{group}/poke` | つつく |
 | POST | `/api/groups/{platform}/{group}/fetch-history` | 過去のメッセージの取得（NapCat） |
 | GET | `/api/groups/{platform}/{group}/files` | グループのファイルの一覧 |

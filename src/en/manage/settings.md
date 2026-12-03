@@ -151,6 +151,8 @@ In chat, the dice master can also add, remove or toggle rules with `.admin censo
 
 ## Friend / Group Invitation Approval
 
+These options are under **Basic Settings → Approvals & Event Responses**. Accepting an invitation lets the bot join; it does not grant use in allowlist-only mode. See [group licenses](/en/manage/permissions) for inviter, admin and command-based grants.
+
 Set how the bot handles friend requests and group invitations automatically:
 
 | Item | Options |

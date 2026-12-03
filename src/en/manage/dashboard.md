@@ -24,6 +24,8 @@ The getting-started tour highlights the relevant features on the real pages and 
 
 ## Menu and Pages
 
+On narrow screens, open the menu at the top left to choose a page from the navigation drawer. The theme icon in the header switches appearance; to explicitly follow the system, choose that preference in **WebUI Settings**.
+
 The sidebar is grouped by function. All current pages:
 
 ### Top-level pages
