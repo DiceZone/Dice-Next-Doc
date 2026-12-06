@@ -108,9 +108,11 @@ Frontend changes should also run `npm test` and `npm run lint`; don't judge succ
 - Windows test builds use controlled `/MP2` file-level parallelism to avoid the memory spikes of stacking project-level parallelism; adjust locally with `DICENEXT_MSVC_COMPILE_PROCESSES`.
 - A cold cache still needs warming up, so no fixed number of minutes per run is promised. The most recent beta.925 Release workflow succeeded; for detailed implementation and verification, see the [main repository build record](https://github.com/DiceZone/Dice-Next/blob/main/docs/ci-release-build.md).
 
-### Beta and official version labels
+### Local build and release versions
 
-Default builds use the Beta label, and the interface shows `beta-3.0.0(123)`. Maintainers of official releases add `-DDICENEXT_PRERELEASE=OFF` when configuring CMake, and the interface shows `v3.0.0(123)`; this option doesn't change the semantic version or the build number counting rules, and doesn't create a GitHub Release automatically. The current release workflow is still Beta.
+Local builds use the Beta label by default. Set `-DDICENEXT_PRERELEASE=OFF` when configuring CMake to use a stable version label.
+
+When manually running the release workflow in GitHub, use `release_type` to choose stable (`stable`), beta (`beta`), or preview (`pre`). The workflow calculates a single version for the release and embeds it in the builds for every platform. A stable version looks like `v3.0.1`, and a preview version looks like `v3.0.2-pre(123)`. See the [release channels and version increments](../guide/install.md#release-channels).
 
 ## Creating a Local Windows Test Package
 

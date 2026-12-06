@@ -8,7 +8,7 @@
 
 ## 1. 下載並啟動 Dice!Next
 
-下載對應平臺的公測包；Windows 解壓後雙擊 `dice-next.exe`。
+按[釋出渠道](./install.md#release-channels)選擇對應平臺的發行包。Windows 解壓後雙擊 `dice-next.exe`。
 
 首次啟動會自動生成 `config/` 配置目錄與 SQLite 資料庫（`data/dice.db` 等）。Windows 程式預設最小化到**系統托盤**執行，右下角有氣泡提示。
 

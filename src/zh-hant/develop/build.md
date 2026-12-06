@@ -115,9 +115,11 @@ npm run docs:build    # 构建（含死链检查）
 - Windows 測試構建使用受控 `/MP2` 檔案並行，避免專案並行疊加導致記憶體暴漲；本地可用 `DICENEXT_MSVC_COMPILE_PROCESSES` 調整。
 - 冷快取仍需預熱，不承諾每輪固定分鐘數。最近 beta.925 的 Release 工作流成功；詳細實現與驗證見[主倉構建記錄](https://github.com/DiceZone/Dice-Next/blob/main/docs/ci-release-build.md)。
 
-### Beta 與正式版標識
+### 本地構建與釋出版本
 
-預設構建使用 Beta 標識，介面顯示 `beta-3.0.0(123)`。正式版維護者在 CMake 配置時加 `-DDICENEXT_PRERELEASE=OFF`，介面顯示 `v3.0.0(123)`；該選項不改變語義版本與構建號計數規則，也不會自動建立 GitHub Release。當前釋出工作流仍為 Beta。
+本地構建預設使用 Beta 標識。配置 CMake 時可用 `-DDICENEXT_PRERELEASE=OFF` 生成正式版標識。
+
+在 GitHub 手動執行釋出工作流時，通過 `release_type` 選擇正式版（`stable`）、測試版（`beta`）或預覽版（`pre`）。工作流統一計算版本號並寫入各平臺產物。正式版標識為 `v3.0.1`，預覽版標識為 `v3.0.2-pre(123)`。參見[釋出渠道與遞增規則](../guide/install.md#release-channels)。
 
 ## 生成 Windows 本地測試包
 

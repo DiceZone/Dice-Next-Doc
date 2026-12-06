@@ -40,4 +40,4 @@ Dice!Next は Dice! を全面的に作り直したものです。CoolQ 向けの
 
 ## バージョンについて
 
-現在の **Dice!Next 3.0 は公開ベータ版** で、AGPLv3 ライセンスのオープンソースです。問題は [GitHub Issues](https://github.com/DiceZone/Dice-Next/issues) からお知らせください。
+Dice!Next は AGPLv3 ライセンスのオープンソースです。正式版、プレビュー版、テスト版の違いは[リリースチャンネル](./install.md#release-channels)を参照してください。問題は [GitHub Issues](https://github.com/DiceZone/Dice-Next/issues) からお知らせください。

@@ -1,10 +1,22 @@
 # Installation
 
-Dice!Next is in public beta. Releases include Windows (amd64 / arm64), Linux (amd64 / arm64) and macOS (arm64) packages, plus an Android APK that runs the core on the phone. For containers, see the Docker project's instructions.
+Dice!Next is currently in public beta. Releases provide packages for Windows (amd64 / arm64), Linux (amd64 / arm64) and macOS (arm64 / amd64). For container deployment, see the Docker project's instructions.
+
+## Release channels {#release-channels}
+
+| Channel | Example tag | Intended use |
+| --- | --- | --- |
+| Stable | `v3.0.1` | Everyday use. The tag has no build number. |
+| Preview (Pre) | `v3.0.2-pre(123)` | More stable than Beta. For final checks before a stable release. |
+| Test (Beta) | `v3.0.3-beta(124)` | Less stable. For testing new features and fixes. |
+
+The legacy beta series ends at `v3.0.0-beta.999`, followed by stable `v3.0.1`. All three channels then share one incrementing version sequence. For example, `3.9.9 → 3.10.1`. Only the maintainer can manually choose a new major version. Pre and Beta builds are available on [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases). Stable builds use the Latest release link.
+
+The main project's Android releases offer WebView (`*-arm64-webview.apk`) and Flutter App (`DiceNext-App-*-arm64.apk`) editions. Both embed the core from that release and can coexist on a device. The macOS App client and bundle use DMG images. The core-only package remains an archive for installation and updates. When signing is configured, the App repository also publishes an Android remote client (`*-android-arm64-remote.apk`) for connecting to an existing core.
 
 ## Download and Run (Windows)
 
-1. Get the latest beta package for your platform and architecture from [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases).
+1. Get the release package for your platform and architecture from [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases). Choose Stable for everyday use, or the existing public beta during the transition.
 2. **Extract the whole archive** to a permanent folder (preferably a path without special characters). Do not put it in a system temporary folder, and do not double-click the program from inside the archive.
 3. On Windows, double-click **`dice-next.exe`** to start. On Linux/macOS, run **`./start.sh`** from the package, which starts the core through the `dice-next` manager. The first launch creates `config/` and the data directories automatically.
 4. By default the program **shows no window and goes straight to the system tray** (a balloon notification appears in the lower-right corner). Right-click the tray icon to open the web panel, show the console, open the program folder, or exit.

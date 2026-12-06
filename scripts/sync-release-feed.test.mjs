@@ -28,6 +28,23 @@ test('rejects drafts, incomplete uploads, invalid tags and unrelated release lin
   const missing = release(); missing.assets[0].state = 'new';
   assert.throws(() => releaseFeed([missing]));
 });
+test('includes stable, legacy beta, beta and pre tags with canonical release URLs', () => {
+  const prefix = 'https://github.com/DiceZone/Dice-Next/releases/tag/';
+  const tags = ['v3.0.0-beta.999', 'v3.0.1', 'v3.0.2-pre(123)', 'v3.0.3-beta(124)'];
+  const releases = tags.map(tag => ({ ...release(), tag_name: tag,
+    html_url: prefix + tag.replace('(', '%28').replace(')', '%29') }));
+  assert.deepEqual(releaseFeed(releases).releases.map(item => item.tag_name), tags);
+});
+test('expanded releases require the Intel core archive even with an Intel App bundle', () => {
+  const current = release();
+  current.assets.push(
+    { name: 'app-release-manifest.json', state: 'uploaded', size: 100 },
+    { name: 'DiceNext-App-with-core-beta-3.0.0-986-macos-amd64.dmg', state: 'uploaded', size: 100 },
+  );
+  assert.throws(() => releaseFeed([current]));
+  current.assets.push({ name: 'DiceNext-beta-3.0.0-986-macos-amd64-2026-11-23.tar.gz', state: 'uploaded', size: 100 });
+  assert.equal(releaseFeed([current]).releases.length, 1);
+});
 test('writes only changes and never overwrites a good snapshot on invalid input', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'dn-release-feed-'));
   const input = join(dir, 'input.json'), output = join(dir, 'releases.json');

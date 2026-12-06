@@ -6,7 +6,7 @@ Get started with Dice!Next 3.0 in 5 minutes, from launching it to rolling your f
 
 ## 1. Download and start Dice!Next
 
-Download the beta package for your platform. On Windows, extract it and double-click `dice-next.exe`.
+Choose a package for your platform from the [release channels](./install.md#release-channels). On Windows, extract it and double-click `dice-next.exe`.
 
 The first launch creates the `config/` directory and the SQLite databases (`data/dice.db` and others). On Windows the program runs minimized in the **system tray** by default, with a balloon notification in the lower-right corner.
 

@@ -40,4 +40,4 @@ Dice!Next 是 Dice! 的全新重构版本，从原有的 CoolQ 单体 DLL 架构
 
 ## 版本说明
 
-当前为 **Dice!Next 3.0 公测（Beta）** 阶段，以 AGPLv3 协议开源。欢迎通过 [GitHub Issues](https://github.com/DiceZone/Dice-Next/issues) 反馈问题。
+Dice!Next 以 AGPLv3 协议开源。[发布渠道](./install.md#release-channels)说明正式版、预览版和测试版的区别。欢迎通过 [GitHub Issues](https://github.com/DiceZone/Dice-Next/issues) 反馈问题。

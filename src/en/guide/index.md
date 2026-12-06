@@ -40,4 +40,4 @@ Dice!Next is a complete rewrite of Dice!. The original single-DLL CoolQ plugin h
 
 ## About This Version
 
-Dice!Next 3.0 is currently in **public beta** and is open source under the AGPLv3 license. Please report problems through [GitHub Issues](https://github.com/DiceZone/Dice-Next/issues).
+Dice!Next is open source under the AGPLv3 license. See the [release channels](./install.md#release-channels) for Stable, Preview and Beta. Please report problems through [GitHub Issues](https://github.com/DiceZone/Dice-Next/issues).

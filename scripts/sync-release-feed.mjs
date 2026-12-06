@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const RELEASES_API = 'https://api.github.com/repos/DiceZone/Dice-Next/releases?per_page=30';
-const tagPattern = /^v\d+\.\d+\.\d+(?:-beta\.\d+)?$/;
+const tagPattern = /^v\d+\.\d+\.\d+(?:-beta\.\d+|-(?:beta|pre)\(\d+\))?$/;
 const platforms = ['windows-amd64', 'windows-arm64', 'linux-amd64', 'linux-arm64', 'macos-arm64'];
 
 export function releaseFeed(payload) {
@@ -11,11 +11,17 @@ export function releaseFeed(payload) {
   const seen = new Set();
   const releases = payload.filter(r => {
     if (!r || r.draft || !tagPattern.test(r.tag_name) || seen.has(r.tag_name)) return false;
-    if (r.html_url !== `https://github.com/DiceZone/Dice-Next/releases/tag/${r.tag_name}`) return false;
+    const releaseUrl = `https://github.com/DiceZone/Dice-Next/releases/tag/${r.tag_name}`;
+    if (typeof r.html_url !== 'string' || r.html_url.replace(/%28/gi, '(').replace(/%29/gi, ')') !== releaseUrl) return false;
     if (typeof r.published_at !== 'string' || !Number.isFinite(Date.parse(r.published_at))) return false;
     const files = new Set((r.assets || []).filter(a => a.state === 'uploaded' && a.size > 0).map(a => a.name));
     if (!files.has('update-manifest.json') || !files.has('release-sources.json')) return false;
-    if (!platforms.every(p => [...files].some(n => n.startsWith('DiceNext-') && n.includes(`-${p}-`) && n.endsWith(p.startsWith('windows') ? '.zip' : '.tar.gz')))) return false;
+    const corePlatforms = files.has('app-release-manifest.json')
+      ? [...platforms, 'macos-amd64']
+      : platforms;
+    if (!corePlatforms.every(p => [...files].some(n => n.startsWith('DiceNext-') &&
+      !n.startsWith('DiceNext-App-') && n.includes(`-${p}-`) &&
+      n.endsWith(p.startsWith('windows') ? '.zip' : '.tar.gz')))) return false;
     seen.add(r.tag_name);
     return true;
   }).sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at)).slice(0, 5).map(r => {

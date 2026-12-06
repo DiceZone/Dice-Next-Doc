@@ -2,11 +2,23 @@
 
 # 安裝部署
 
-當前為公測（Beta）階段。Release 提供 Windows（amd64 / arm64）、Linux（amd64 / arm64）、macOS（arm64）發行包，以及可在手機上執行核心的 Android APK；容器化部署請參閱 Docker 專案說明。
+目前仍處於公測階段。Release 提供 Windows（amd64 / arm64）、Linux（amd64 / arm64）與 macOS（arm64 / amd64）發行包。容器化部署請參閱 Docker 專案說明。
+
+## 釋出渠道 {#release-channels}
+
+| 渠道 | 標籤示例 | 適用場景 |
+| --- | --- | --- |
+| 正式版 | `v3.0.1` | 日常使用，標籤不帶構建號 |
+| 預覽版（Pre） | `v3.0.2-pre(123)` | 比 Beta 穩定，用於正式釋出前的最後驗證 |
+| 測試版（Beta） | `v3.0.3-beta(124)` | 較不穩定，用於測試新功能和修復 |
+
+舊公測序列的最後一個標籤是 `v3.0.0-beta.999`，隨後切換到正式版 `v3.0.1`。之後三個渠道共用遞增序列，例如 `3.9.9 → 3.10.1`。主版本只能由維護者手動指定。預覽版和測試版可在 [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases) 手動下載，正式版通過 GitHub 的 Latest 下載入口分發。
+
+主專案的 Android 附件區分 WebView（`*-arm64-webview.apk`）和 Flutter App（`DiceNext-App-*-arm64.apk`）。兩者都含本次核心，可同時安裝。macOS 的 App 客戶端和整合版使用 DMG，核心獨立包仍是供核心安裝和更新的壓縮包。 配置簽名並釋出後，App 儲存庫也提供僅連線到現有核心的 Android 遠端版（`*-android-arm64-remote.apk`）。
 
 ## 下載與執行（Windows）
 
-1. 在 [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases) 獲取與你的平臺和架構相符的最新公測包。
+1. 在 [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases) 獲取與你的平臺和架構相符的發行包。日常使用選擇正式版，切換期間可使用現有公測版。
 2. **完整解壓**到一個固定資料夾（路徑建議不含特殊字元），不要放在系統臨時目錄中，也不要在壓縮包裡直接雙擊程式。
 3. Windows 請雙擊 **`dice-next.exe`** 啟動；Linux/macOS 推薦執行包內 **`./start.sh`**，由 `dice-next` 管理器啟動核心。首次啟動會自動生成 `config/` 與資料目錄。
 4. 程式預設**不顯示視窗，直接最小化到系統托盤**（右下角彈氣泡提示）。右鍵托盤圖示可「開啟網頁面板 / 顯示控制台 / 開啟應用目錄 / 退出」。
