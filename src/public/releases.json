@@ -3,6 +3,12 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.0.0-beta.995",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.995",
+      "published_at": "2026-12-07T08:12:56Z",
+      "body": "相较于 [v3.0.0-beta.994](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.994)，本次包含以下改动。\n\n## 新增功能\n\n- 整合包改为单一 App（[主程序 · 9c75990](https://github.com/DiceZone/Dice-Next/commit/9c7599091d2391cc138608ba673d8e4e0078af00)）\n\n## 问题修复\n\n- 更新提示说明需在手机上确认安装（[主程序 · 46daae4](https://github.com/DiceZone/Dice-Next/commit/46daae450418f9bb08809868d1ed8c703019ba7d)）\n- 已知 SM7325 料号时不按 GPU 判为 780G（[主程序 · e414863](https://github.com/DiceZone/Dice-Next/commit/e414863f211072da449aa867ae295548a999ede5)）"
+    },
+    {
       "tag_name": "v3.0.0-beta.994",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.994",
       "published_at": "2026-12-07T00:18:35Z",
@@ -25,12 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.991",
       "published_at": "2026-11-29T17:15:17Z",
       "body": "相较于 [v3.0.0-beta.990](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.990)，本次包含以下改动。\n\n## 新增功能\n\n- 修复手机端下载上传、备份中文名与后台保活（[主程序 · b7a2cd2](https://github.com/DiceZone/Dice-Next/commit/b7a2cd25a81afadb9b598a6ca4fbd87536c01f91)）\n- 手机端走原生下载，保活开关放到系统设置（[WebUI · 4e4da63](https://github.com/DiceZone/Dice-Next-WebUI/commit/4e4da638bd0c1a7a7e56e8bc0b208b222c8fdfd7)）\n\n## 问题修复\n\n- 修复备份解压断言与中文文件名样本（[主程序 · 31c42fd](https://github.com/DiceZone/Dice-Next/commit/31c42fdbc515e5375de00ff823ce125e4518ebdc)）\n- 修正 UTF-8 校验并改用 Maven 镜像避免 429（[主程序 · c28cdcf](https://github.com/DiceZone/Dice-Next/commit/c28cdcfdbb5c334c677b6dbc7be7c71b20af3178)）\n- 补齐日志页面测试的原生桥接模块依赖（[WebUI · 05709f7](https://github.com/DiceZone/Dice-Next-WebUI/commit/05709f79d8992ef2cdfc598738198cd07e113251)）\n\n## 其他改进\n\n- style\\(test\\): 按 Biome 规范整理原生桥接测试（[WebUI · 467981c](https://github.com/DiceZone/Dice-Next-WebUI/commit/467981c24a8ed24d9767d656e40136d1066c4e9d)）"
-    },
-    {
-      "tag_name": "v3.0.0-beta.990",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.990",
-      "published_at": "2026-11-29T09:00:45Z",
-      "body": "相较于 [v3.0.0-beta.989](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.989)，本次包含以下改动。\n\n## 新增功能\n\n- 在安卓 APK 文件名中标明版本和构建号（[主程序 · d0c9462](https://github.com/DiceZone/Dice-Next/commit/d0c9462082ca4eba83eb8a77d18d6e468fb44613)）\n- 按 SoC 显示 CPU 营销名并用空闲采样估算占用率（[主程序 · 60d1865](https://github.com/DiceZone/Dice-Next/commit/60d18655a85da263a1892aed7eab2a31ff4abe77)）\n- 局域网可访问且首次管理密码仅允许本机设置（[主程序 · 35116c4](https://github.com/DiceZone/Dice-Next/commit/35116c4d323a0819b7a86d9b75982dd9a5bcf0e2)）\n- 局域网首次访问改为提示在手机上设置管理密码（[WebUI · 4d4ef6e](https://github.com/DiceZone/Dice-Next-WebUI/commit/4d4ef6ea43e892e8b30e89e4124a7735a3215001)）\n- 窄屏导航改为左侧固定宽度滑出抽屉（[WebUI · 9c807ea](https://github.com/DiceZone/Dice-Next-WebUI/commit/9c807ea8360545f19a2f39d41b7c6dd01b728a16)）\n\n## 问题修复\n\n- 主题色在根节点同步插值，暗色首屏不再白卡（[WebUI · 74d6765](https://github.com/DiceZone/Dice-Next-WebUI/commit/74d67652465925fe24ed3279916ed45024942522)）"
     }
   ]
 }
