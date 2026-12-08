@@ -40,7 +40,7 @@ On Windows, when Dice!Next App launches its bundled core, the App owns the tray 
 
 ## Run the bot on Android
 
-To run the **bot itself on the phone**, install the versioned `.apk` from [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases). No extraction is needed. It requires **Android 8.0 or later on ARM64**. Installing the panel from a browser only adds a shortcut to an existing instance.
+To run the **bot itself on the phone**, install the versioned `.apk` from [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases). No extraction is needed. It requires **Android 7.0 or later**: download the arm64 build for phones and tablets, armv7 for TV boxes with a 32-bit system, and x86_64 for Android emulators on a PC. TV boxes should use the App build (`DiceNext-App-*.apk`). The WebView build needs a system WebView of Chrome 87 or later, which boxes without Google Play often lack. Installing the panel from a browser only adds a shortcut to an existing instance.
 
 1. Open Dice!Next and wait for the local panel. Set a strong panel password under **System Settings → WebUI Settings** on the phone. Another device cannot set the initial password.
 2. To manage it from a computer on the same LAN, open the phone’s LAN address and panel port (for example, `http://192.168.1.5:18088`) and sign in with that password.
