@@ -3,6 +3,12 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.0.0-beta.996",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.996",
+      "published_at": "2026-12-07T19:54:31Z",
+      "body": "相较于 [v3.0.0-beta.995](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.995)，本次包含以下改动。\n\n## 新增功能\n\n- Android 新增 x86\\_64 安装包，适用于电脑上的安卓模拟器与 x86 Chromebook（[主程序 · 83b4684](https://github.com/DiceZone/Dice-Next/commit/83b46846accd9d6ea4f6df944b4388f643e66e93)）\n- Dice\\!Next App 可在应用内检查并安装新版本（[主程序 · 83b4684](https://github.com/DiceZone/Dice-Next/commit/83b46846accd9d6ea4f6df944b4388f643e66e93)）\n- App 与核心版本不匹配时显示更新提示（[主程序 · 83b4684](https://github.com/DiceZone/Dice-Next/commit/83b46846accd9d6ea4f6df944b4388f643e66e93)）"
+    },
+    {
       "tag_name": "v3.0.0-beta.995",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.995",
       "published_at": "2026-12-07T08:12:56Z",
@@ -25,12 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.992",
       "published_at": "2026-11-29T19:36:05Z",
       "body": "相较于 [v3.0.0-beta.991](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.991)，本次包含以下改动。\n\n## 问题修复\n\n- 授权后由当前界面打开系统安装器（[主程序 · 0ddb6ba](https://github.com/DiceZone/Dice-Next/commit/0ddb6ba27611c450dd601fde378ebfcc84f7fc4c)）"
-    },
-    {
-      "tag_name": "v3.0.0-beta.991",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.991",
-      "published_at": "2026-11-29T17:15:17Z",
-      "body": "相较于 [v3.0.0-beta.990](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.990)，本次包含以下改动。\n\n## 新增功能\n\n- 修复手机端下载上传、备份中文名与后台保活（[主程序 · b7a2cd2](https://github.com/DiceZone/Dice-Next/commit/b7a2cd25a81afadb9b598a6ca4fbd87536c01f91)）\n- 手机端走原生下载，保活开关放到系统设置（[WebUI · 4e4da63](https://github.com/DiceZone/Dice-Next-WebUI/commit/4e4da638bd0c1a7a7e56e8bc0b208b222c8fdfd7)）\n\n## 问题修复\n\n- 修复备份解压断言与中文文件名样本（[主程序 · 31c42fd](https://github.com/DiceZone/Dice-Next/commit/31c42fdbc515e5375de00ff823ce125e4518ebdc)）\n- 修正 UTF-8 校验并改用 Maven 镜像避免 429（[主程序 · c28cdcf](https://github.com/DiceZone/Dice-Next/commit/c28cdcfdbb5c334c677b6dbc7be7c71b20af3178)）\n- 补齐日志页面测试的原生桥接模块依赖（[WebUI · 05709f7](https://github.com/DiceZone/Dice-Next-WebUI/commit/05709f79d8992ef2cdfc598738198cd07e113251)）\n\n## 其他改进\n\n- style\\(test\\): 按 Biome 规范整理原生桥接测试（[WebUI · 467981c](https://github.com/DiceZone/Dice-Next-WebUI/commit/467981c24a8ed24d9767d656e40136d1066c4e9d)）"
     }
   ]
 }
