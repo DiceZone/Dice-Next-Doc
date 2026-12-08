@@ -3,6 +3,18 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.0.0-beta.998",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.998",
+      "published_at": "2026-12-08T09:20:18Z",
+      "body": "相较于 [v3.0.0-beta.997](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.997)，本次包含以下改动。\n\n## 新增功能\n\n- Android WebView 版在系统 WebView 低于 Chrome 113 时提示改用 App 版（[主程序 · 017e934](https://github.com/DiceZone/Dice-Next/commit/017e934c8a5694e2bb724c44fb2894850547c459)）\n\n## 问题修复\n\n- 修复旧版 WebView 上启动动画错位（[主程序 · 017e934](https://github.com/DiceZone/Dice-Next/commit/017e934c8a5694e2bb724c44fb2894850547c459)）"
+    },
+    {
+      "tag_name": "v3.0.0-beta.997",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.997",
+      "published_at": "2026-12-08T07:04:03Z",
+      "body": "相较于 [v3.0.0-beta.996](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.996)，本次包含以下改动。\n\n## 新增功能\n\n- 配置骰娘密钥后默认启用正式心跳（[主程序 · 3a1d556](https://github.com/DiceZone/Dice-Next/commit/3a1d556eaad1a8c3408878c77013bc0eb51bc79a)）\n- Android 新增 armv7 安装包，适用于 32 位系统的电视盒子（[主程序 · 47c9cb3](https://github.com/DiceZone/Dice-Next/commit/47c9cb33956b7f69d353dc412c629529f11d8005)）\n- Android 最低支持版本降至 7.0（[主程序 · 47c9cb3](https://github.com/DiceZone/Dice-Next/commit/47c9cb33956b7f69d353dc412c629529f11d8005)）\n- 同步心跳开关状态并保留手动设置（[WebUI · 14ecde0](https://github.com/DiceZone/Dice-Next-WebUI/commit/14ecde066be2d7cdb586ce2fcb3632c0dbea0bc0)）\n\n## 其他改进\n\n- style\\(webui\\): 格式化心跳开关测试（[WebUI · 57ed99c](https://github.com/DiceZone/Dice-Next-WebUI/commit/57ed99caff0038c54261f24c3219e02150957a01)）"
+    },
+    {
       "tag_name": "v3.0.0-beta.996",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.996",
       "published_at": "2026-12-07T19:54:31Z",
@@ -19,18 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.994",
       "published_at": "2026-12-07T00:18:35Z",
       "body": "相较于 [v3.0.0-beta.993](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.993)，本次包含以下改动。\n\n## 新增功能\n\n- 整合多端客户端与发布渠道（[主程序 · c5f9e54](https://github.com/DiceZone/Dice-Next/commit/c5f9e546f4577f3afc8cb8aca33b65311609c817)）\n\n## 问题修复\n\n- 补测回调地址验证不能被当成签名机（[主程序 · 6aa6b78](https://github.com/DiceZone/Dice-Next/commit/6aa6b7804fceb719c583828eff05b4b0b85ff559)）\n- 恢复聊天原生引用与历史定位（[主程序 · 5946f60](https://github.com/DiceZone/Dice-Next/commit/5946f606ba8d7ed21e9b8a94b0e97d28ff47779c)）\n- 同一个好友/加群申请被平台连推时只处理一次（[主程序 · 4517d2f](https://github.com/DiceZone/Dice-Next/commit/4517d2fd5d73520da6eb135a27c3e7168c3af6f0)）\n- Brotli 安全检查失败时输出编译器信息（[主程序 · bd7920a](https://github.com/DiceZone/Dice-Next/commit/bd7920abeabfd8347fcb5ecb9f2519df58028a60)）\n- Brotli 补丁没套上时补套，套不上就中止构建（[主程序 · 2cd1983](https://github.com/DiceZone/Dice-Next/commit/2cd19836369f392cb504c73248105632ff1d4fa9)）\n- Brotli 检查失败时列出实际被引用的 decode.h（[主程序 · 96ff2f6](https://github.com/DiceZone/Dice-Next/commit/96ff2f6a44c87342aa7ee9e4ff7ff462afda0b78)）\n- macOS Intel 构建前隐藏 Homebrew 的 Brotli 头文件（[主程序 · 0b949c2](https://github.com/DiceZone/Dice-Next/commit/0b949c22672c0e7c99026f21669f039ed1adec2d)）"
-    },
-    {
-      "tag_name": "v3.0.0-beta.993",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.993",
-      "published_at": "2026-12-03T16:17:06Z",
-      "body": "相较于 [v3.0.0-beta.992](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.992)，本次包含以下改动。\n\n## 新增功能\n\n- 登录后自动补全未命名的适配器（[主程序 · 54955aa](https://github.com/DiceZone/Dice-Next/commit/54955aa32004d4ccf2401b6fdce6ee0af6951a6c)）\n- 新增活跃会话接口并按骰娘账号区分聊天记录（[主程序 · bee2f79](https://github.com/DiceZone/Dice-Next/commit/bee2f79723da5089110ff1060457eba4eb45c256)）\n- 由 Dice\\!Next App 拉起时交出托盘与退出（[主程序 · 28d538a](https://github.com/DiceZone/Dice-Next/commit/28d538a867a18bd8a547a4a02112da9206794a49)）\n- 为白名单模式增加按骰号授权的群使用许可（[主程序 · 335a032](https://github.com/DiceZone/Dice-Next/commit/335a0326cd51ba91a574b6efc71eec739517bef0)）\n- 支持适配器名称留空并修正设置页和连接页交互（[WebUI · fa42861](https://github.com/DiceZone/Dice-Next-WebUI/commit/fa428615b9eb8a2d0d27a363bcb635c1b4110bf4)）\n- 增加白名单模式下的群许可设置（[WebUI · 82c57d8](https://github.com/DiceZone/Dice-Next-WebUI/commit/82c57d89914ed6bde877f3eea64a4ec139b30343)）\n\n## 问题修复\n\n- 修正高通 SoC 型号识别（[主程序 · 0566e6f](https://github.com/DiceZone/Dice-Next/commit/0566e6f34ce20e5b8ce70e04ec8189ccce8fdbf2)）"
-    },
-    {
-      "tag_name": "v3.0.0-beta.992",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.992",
-      "published_at": "2026-11-29T19:36:05Z",
-      "body": "相较于 [v3.0.0-beta.991](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.991)，本次包含以下改动。\n\n## 问题修复\n\n- 授权后由当前界面打开系统安装器（[主程序 · 0ddb6ba](https://github.com/DiceZone/Dice-Next/commit/0ddb6ba27611c450dd601fde378ebfcc84f7fc4c)）"
     }
   ]
 }
