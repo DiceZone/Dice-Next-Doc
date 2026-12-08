@@ -14,7 +14,7 @@ The bot API key is different from the WebUI management API key and the platform 
 
 ## Heartbeat Reporting
 
-Turn on the heartbeat service, save, then click "Test now" to see the most recent report time and result. The default service is [heart.dice.zone](https://heart.dice.zone); you can also enter a self-hosted address.
+Saving a bot API key on the adapter or this page enables verified heartbeat reporting for that account by default. This also applies to built-in OpenOPQ login and keys configured before upgrading. If you previously turned reporting off, enable it here and save. Adding or replacing a key respects your saved preference. Use “Test now” to check the report. The default service is [heart.dice.zone](https://heart.dice.zone), and you can also enter a self-hosted address.
 
 - **Dice master info**: nickname and QQ are optional. When both are empty, the automatic reading rules from the dice master list and player profiles apply; once filled in, the manual information is used.
 - **Public listing**: controls whether the bot appears on the heartbeat plaza and in search; it isn't the same as turning the heartbeat service off.
