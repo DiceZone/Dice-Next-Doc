@@ -42,7 +42,7 @@ Windows 上若使用 Dice!Next App 啟動內建核心，托盤和退出由 App �
 
 ## 在 Android 手機上執行骰娘
 
-如果希望**手機本身執行骰娘**，從 [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases) 下載帶版本和構建號的 `.apk`，直接安裝，無需解壓。最低支援 **Android 7.0**：手機和平板下載 arm64 版，32 位元系統的電視盒下載 armv7 版，電腦上的 Android 模擬器下載 x86_64 版。電視盒建議使用 App 版（`DiceNext-App-*.apk`）；WebView 版要求系統 WebView 為 Chrome 87 或更新版本，沒有 Google Play 的盒子往往達不到。瀏覽器的「安裝為應用」只是給已有面板新增入口，不會在手機上啟動核心。
+如果希望**手機本身執行骰娘**，從 [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases) 下載帶版本和構建號的 `.apk`，直接安裝，無需解壓。最低支援 **Android 7.0**：手機和平板下載 arm64 版，32 位元系統的電視盒下載 armv7 版，電腦上的 Android 模擬器下載 x86_64 版。電視盒建議使用 App 版（`DiceNext-App-*.apk`）；WebView 版要求系統 WebView 為 Chrome 113 或更新版本，沒有 Google Play 的盒子往往達不到，版本過舊時啟動會顯示提示。瀏覽器的「安裝為應用」只是給已有面板新增入口，不會在手機上啟動核心。
 
 1. 開啟 Dice!Next，等本機面板載入。在 **系統設定 → WebUI 設定 → 管理面板登入密碼** 設定強口令。首次設密必須在手機上完成，不能從另一臺裝置代設。
 2. 如需用電腦管理，讓兩臺裝置連線同一區域網，在電腦瀏覽器輸入手機的區域網 IP 和麵板埠，例如 `http://192.168.1.5:18088`，用剛設的口令登入。
