@@ -3,6 +3,12 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.0.0-beta.999",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.999",
+      "published_at": "2026-12-09T00:31:12Z",
+      "body": "相较于 [v3.0.0-beta.998](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.998)，本次包含以下改动。\n\n## 问题修复\n\n- armv7 安装包（电视盒子等）的内置 QQ 登录可以下载并运行 openopq（[主程序 · cc06c57](https://github.com/DiceZone/Dice-Next/commit/cc06c57c4fd54b7fd9860945c85cd1070fc84604)）"
+    },
+    {
       "tag_name": "v3.0.0-beta.998",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.998",
       "published_at": "2026-12-08T09:20:18Z",
@@ -25,12 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.995",
       "published_at": "2026-12-07T08:12:56Z",
       "body": "相较于 [v3.0.0-beta.994](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.994)，本次包含以下改动。\n\n## 新增功能\n\n- 整合包改为单一 App（[主程序 · 9c75990](https://github.com/DiceZone/Dice-Next/commit/9c7599091d2391cc138608ba673d8e4e0078af00)）\n\n## 问题修复\n\n- 更新提示说明需在手机上确认安装（[主程序 · 46daae4](https://github.com/DiceZone/Dice-Next/commit/46daae450418f9bb08809868d1ed8c703019ba7d)）\n- 已知 SM7325 料号时不按 GPU 判为 780G（[主程序 · e414863](https://github.com/DiceZone/Dice-Next/commit/e414863f211072da449aa867ae295548a999ede5)）"
-    },
-    {
-      "tag_name": "v3.0.0-beta.994",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.994",
-      "published_at": "2026-12-07T00:18:35Z",
-      "body": "相较于 [v3.0.0-beta.993](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.993)，本次包含以下改动。\n\n## 新增功能\n\n- 整合多端客户端与发布渠道（[主程序 · c5f9e54](https://github.com/DiceZone/Dice-Next/commit/c5f9e546f4577f3afc8cb8aca33b65311609c817)）\n\n## 问题修复\n\n- 补测回调地址验证不能被当成签名机（[主程序 · 6aa6b78](https://github.com/DiceZone/Dice-Next/commit/6aa6b7804fceb719c583828eff05b4b0b85ff559)）\n- 恢复聊天原生引用与历史定位（[主程序 · 5946f60](https://github.com/DiceZone/Dice-Next/commit/5946f606ba8d7ed21e9b8a94b0e97d28ff47779c)）\n- 同一个好友/加群申请被平台连推时只处理一次（[主程序 · 4517d2f](https://github.com/DiceZone/Dice-Next/commit/4517d2fd5d73520da6eb135a27c3e7168c3af6f0)）\n- Brotli 安全检查失败时输出编译器信息（[主程序 · bd7920a](https://github.com/DiceZone/Dice-Next/commit/bd7920abeabfd8347fcb5ecb9f2519df58028a60)）\n- Brotli 补丁没套上时补套，套不上就中止构建（[主程序 · 2cd1983](https://github.com/DiceZone/Dice-Next/commit/2cd19836369f392cb504c73248105632ff1d4fa9)）\n- Brotli 检查失败时列出实际被引用的 decode.h（[主程序 · 96ff2f6](https://github.com/DiceZone/Dice-Next/commit/96ff2f6a44c87342aa7ee9e4ff7ff462afda0b78)）\n- macOS Intel 构建前隐藏 Homebrew 的 Brotli 头文件（[主程序 · 0b949c2](https://github.com/DiceZone/Dice-Next/commit/0b949c22672c0e7c99026f21669f039ed1adec2d)）"
     }
   ]
 }
