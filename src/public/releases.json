@@ -3,6 +3,12 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.0.1",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.1",
+      "published_at": "2026-12-09T06:18:41Z",
+      "body": "相较于 [v3.0.0-beta.999](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.999)，本次包含以下改动。\n\n## 问题修复\n\n- App 契约补上待安装状态与自动更新设置（[主程序 · 36ce8d2](https://github.com/DiceZone/Dice-Next/commit/36ce8d27bdc67101d528d2f70e43938ae1c10fb2)）"
+    },
+    {
       "tag_name": "v3.0.0-beta.999",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.999",
       "published_at": "2026-12-09T00:31:12Z",
@@ -25,12 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.996",
       "published_at": "2026-12-07T19:54:31Z",
       "body": "相较于 [v3.0.0-beta.995](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.995)，本次包含以下改动。\n\n## 新增功能\n\n- Android 新增 x86\\_64 安装包，适用于电脑上的安卓模拟器与 x86 Chromebook（[主程序 · 83b4684](https://github.com/DiceZone/Dice-Next/commit/83b46846accd9d6ea4f6df944b4388f643e66e93)）\n- Dice\\!Next App 可在应用内检查并安装新版本（[主程序 · 83b4684](https://github.com/DiceZone/Dice-Next/commit/83b46846accd9d6ea4f6df944b4388f643e66e93)）\n- App 与核心版本不匹配时显示更新提示（[主程序 · 83b4684](https://github.com/DiceZone/Dice-Next/commit/83b46846accd9d6ea4f6df944b4388f643e66e93)）"
-    },
-    {
-      "tag_name": "v3.0.0-beta.995",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.995",
-      "published_at": "2026-12-07T08:12:56Z",
-      "body": "相较于 [v3.0.0-beta.994](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.994)，本次包含以下改动。\n\n## 新增功能\n\n- 整合包改为单一 App（[主程序 · 9c75990](https://github.com/DiceZone/Dice-Next/commit/9c7599091d2391cc138608ba673d8e4e0078af00)）\n\n## 问题修复\n\n- 更新提示说明需在手机上确认安装（[主程序 · 46daae4](https://github.com/DiceZone/Dice-Next/commit/46daae450418f9bb08809868d1ed8c703019ba7d)）\n- 已知 SM7325 料号时不按 GPU 判为 780G（[主程序 · e414863](https://github.com/DiceZone/Dice-Next/commit/e414863f211072da449aa867ae295548a999ede5)）"
     }
   ]
 }
