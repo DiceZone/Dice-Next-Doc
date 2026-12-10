@@ -3,6 +3,18 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.0.3",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.3",
+      "published_at": "2026-12-10T02:34:47Z",
+      "body": "相较于 [v3.0.2](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.2)，本次包含以下改动。\n\n## 新增功能\n\n- 跑团日志记录掷骰结构化结果，上传后染色器的回声工坊导出可生成骰子与扣血动画（[主程序 · 8597abc](https://github.com/DiceZone/Dice-Next/commit/8597abcec27d1e6b4381424def1152320fab26b5)）\n\n## 问题修复\n\n- 日志站上传失败时仍发送群文件（[主程序 · 312db13](https://github.com/DiceZone/Dice-Next/commit/312db139b9aee2f6147243c13d12001d6429bc14)）\n- 环境变量指定的证书文件验证失败时改用系统证书重试，并附上失败原因（[主程序 · 331a5c8](https://github.com/DiceZone/Dice-Next/commit/331a5c8a79ed335256890bab619f37390521a86e)）"
+    },
+    {
+      "tag_name": "v3.0.2",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.2",
+      "published_at": "2026-12-09T18:55:21Z",
+      "body": "相较于 [v3.0.1](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.1)，本次包含以下改动。\n\n## 新增功能\n\n- 官方镜像维护更新清单，并以分段下载作为最后的下载源（[主程序 · fbf304f](https://github.com/DiceZone/Dice-Next/commit/fbf304fc696194243610dc0ec224d7630b34ce31)）\n\n## 问题修复\n\n- 不再按 GPU 节点把 778G 判成 780G（[主程序 · c55b220](https://github.com/DiceZone/Dice-Next/commit/c55b2201aee108300ec39540375589e347a05034)）\n- Windows App 整合包保留中文文件名（[主程序 · 07708b1](https://github.com/DiceZone/Dice-Next/commit/07708b1bff2ecd3af62e55958707b4197686eb26)）\n- 移除失效的更新镜像（[主程序 · 3e6b96b](https://github.com/DiceZone/Dice-Next/commit/3e6b96b7d2b4cccfc17503a797e3473f2989785a)）\n- 启动时清理 updates 中不再需要的旧安装包与备份（[主程序 · ebd441f](https://github.com/DiceZone/Dice-Next/commit/ebd441ffd6634f5b532250c197c396fd5bd97715)）"
+    },
+    {
       "tag_name": "v3.0.1",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.1",
       "published_at": "2026-12-09T06:18:41Z",
@@ -19,18 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.998",
       "published_at": "2026-12-08T09:20:18Z",
       "body": "相较于 [v3.0.0-beta.997](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.997)，本次包含以下改动。\n\n## 新增功能\n\n- Android WebView 版在系统 WebView 低于 Chrome 113 时提示改用 App 版（[主程序 · 017e934](https://github.com/DiceZone/Dice-Next/commit/017e934c8a5694e2bb724c44fb2894850547c459)）\n\n## 问题修复\n\n- 修复旧版 WebView 上启动动画错位（[主程序 · 017e934](https://github.com/DiceZone/Dice-Next/commit/017e934c8a5694e2bb724c44fb2894850547c459)）"
-    },
-    {
-      "tag_name": "v3.0.0-beta.997",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.997",
-      "published_at": "2026-12-08T07:04:03Z",
-      "body": "相较于 [v3.0.0-beta.996](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.996)，本次包含以下改动。\n\n## 新增功能\n\n- 配置骰娘密钥后默认启用正式心跳（[主程序 · 3a1d556](https://github.com/DiceZone/Dice-Next/commit/3a1d556eaad1a8c3408878c77013bc0eb51bc79a)）\n- Android 新增 armv7 安装包，适用于 32 位系统的电视盒子（[主程序 · 47c9cb3](https://github.com/DiceZone/Dice-Next/commit/47c9cb33956b7f69d353dc412c629529f11d8005)）\n- Android 最低支持版本降至 7.0（[主程序 · 47c9cb3](https://github.com/DiceZone/Dice-Next/commit/47c9cb33956b7f69d353dc412c629529f11d8005)）\n- 同步心跳开关状态并保留手动设置（[WebUI · 14ecde0](https://github.com/DiceZone/Dice-Next-WebUI/commit/14ecde066be2d7cdb586ce2fcb3632c0dbea0bc0)）\n\n## 其他改进\n\n- style\\(webui\\): 格式化心跳开关测试（[WebUI · 57ed99c](https://github.com/DiceZone/Dice-Next-WebUI/commit/57ed99caff0038c54261f24c3219e02150957a01)）"
-    },
-    {
-      "tag_name": "v3.0.0-beta.996",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.996",
-      "published_at": "2026-12-07T19:54:31Z",
-      "body": "相较于 [v3.0.0-beta.995](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.995)，本次包含以下改动。\n\n## 新增功能\n\n- Android 新增 x86\\_64 安装包，适用于电脑上的安卓模拟器与 x86 Chromebook（[主程序 · 83b4684](https://github.com/DiceZone/Dice-Next/commit/83b46846accd9d6ea4f6df944b4388f643e66e93)）\n- Dice\\!Next App 可在应用内检查并安装新版本（[主程序 · 83b4684](https://github.com/DiceZone/Dice-Next/commit/83b46846accd9d6ea4f6df944b4388f643e66e93)）\n- App 与核心版本不匹配时显示更新提示（[主程序 · 83b4684](https://github.com/DiceZone/Dice-Next/commit/83b46846accd9d6ea4f6df944b4388f643e66e93)）"
     }
   ]
 }
