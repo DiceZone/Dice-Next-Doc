@@ -62,6 +62,7 @@ WebUI session cookies are named stably per installation instead of being shared 
 | GET / PUT | `/api/system/quote-reply` | Quote bubble replies |
 | GET / PUT | `/api/system/forward-long` | Merged forwarding for long messages |
 | GET / PUT | `/api/system/auto-card` | Auto sheet (COC automatic HP/SAN/MP) |
+| GET / PUT | `/api/system/sn-auto` | Global default for group-card sync; GET / PUT `{ "enabled": boolean }`, default false; personal preferences take priority |
 | GET / PUT | `/api/system/image-host` · `/api/system/image-send` | Image host / image sending method |
 | GET / PUT | `/api/system/user-group` | User group enforcement |
 | GET / PUT | `/api/system/friend-clean` | Cleanup of friends, groups and local records; `days` / `groupDays` / `userRecordDays` / `groupRecordDays` (0–3650 days), `groupLimit` (0–10000), `maxGroupSize` (0–1000000); saved atomically after all parameters pass validation |

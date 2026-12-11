@@ -150,6 +150,10 @@ When a sheet is bound, `.nn` / `.nnn` also rename the bound sheet, so the two na
 
 QQ Official can't change real group card names, so after you run `.sn` or `/sn`, your current sheet status appears at the top of later replies; `.sn off` turns your status line off. The dice master can choose under **Settings → Replies & display → QQ Official SN status line** between colored text (red by default; change it with the palette or a color picker), a quote, plain text, a custom format, or hiding it. Hiding it doesn't delete players' templates, which come back when it is shown again. It can be set globally, per adapter type and per account. Other supported platforms still change the real group card name. To put values such as HP and SAN at a chosen place in a reply, use the [dynamic status bar in roll texts](/en/manage/commands#show-character-status-in-roll-replies).
 
+Under **Basic settings → Replies and display**, next to Auto card sheet, enable **Automatic group card sync by default (.sn auto)**. This global switch is off by default and applies without a restart. Players without a personal preference get group-card updates after `.st` attribute changes. Enabling it does not rewrite existing cards in bulk.
+
+Personal `.sn auto on/off` preferences take priority, including opt-outs saved by older versions. `.sn off` disables personal status and automatic syncing. Content uses the personal template or attribute list, then the group defaults set with `.setsn` (`hp san dex` if unset). Automatic updates are skipped if none of the display attributes have been recorded; zero remains a valid value. Official QQ shows current status above replies instead of changing real group cards, and respects the Official QQ SN status-line display setting.
+
 ```
 .setsn hp san dex  → set which items group card names show in this group (group admin required)
 .sn                → Use your saved format, or the group default if none is set

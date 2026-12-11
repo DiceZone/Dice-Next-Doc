@@ -80,6 +80,12 @@ All three options cost about 1 microsecond per roll and use no extra memory. Ran
 
 Why not use a "true random" service directly: SealDice's core offers PCG (default), system CRNG, NIST AES-CTR-DRBG, the Chinese SM3 standard (disabled by default; enabling it needs about 32 MB of memory to collect entropy) and a mixed mode; OlivaDice uses Python's Mersenne Twister by default and can optionally pull random numbers from random.org. Dice!Next already uses the system's secure random by default, and the hardware entropy option offers a more direct physical noise source when the CPU supports it; online random services depend on the network and have rate limits and privacy issues, so they aren't used.
 
+## Automatic group card sync by default
+
+Under **Basic settings → Replies and display**, next to Auto card sheet, enable **Automatic group card sync by default (.sn auto)**. This global switch is off by default and applies without a restart. Players without a personal preference get group-card updates after `.st` attribute changes. Enabling it does not rewrite existing cards in bulk.
+
+Personal `.sn auto on/off` preferences take priority, including opt-outs saved by older versions. `.sn off` disables personal status and automatic syncing. Content uses the personal template or attribute list, then the group defaults set with `.setsn` (`hp san dex` if unset). Automatic updates are skipped if none of the display attributes have been recorded; zero remains a valid value. Official QQ shows current status above replies instead of changing real group cards, and respects the Official QQ SN status-line display setting.
+
 ## QQ Official SN Status Line
 
 Adjust how `.sn` appears at the top under **Basic settings → Replies & display → QQ Official SN status line**; a global search for "SN" or "彩色文字" (colored text) goes straight there. It can be set globally, per adapter type and per account, with the priority account > type > global; changes take effect immediately after saving, and you can restore inheritance.
@@ -92,7 +98,7 @@ Adjust how `.sn` appears at the top under **Basic settings → Replies & display
 | Custom format | Edit Markdown and insert the status with placeholders |
 | Status line off | Don't show the top status, keeping players' settings |
 
-This only controls the appearance; players still need to run `.sn` or `/sn` in the group to turn on their own status line, and `.sn off` to turn it off. `.setsn` sets the group's default attributes, and `.sn {nick} SAN{san}` sets personal content. Real group card name behavior on other platforms doesn't change.
+This section only controls appearance. With automatic sync off by default, players can run `.sn` or `/sn` in a group to enable their status line and `.sn off` to disable it. See the preceding section for the global default. `.setsn` sets group attributes; `.sn {nick} SAN{san}` sets personal content.
 
 Custom format examples:
 

@@ -62,6 +62,7 @@ WebUI のセッションの Cookie は、ホストやポートで共有するの
 | GET / PUT | `/api/system/quote-reply` | 引用の吹き出しでの返信 |
 | GET / PUT | `/api/system/forward-long` | 長いメッセージのまとめての転送 |
 | GET / PUT | `/api/system/auto-card` | 自動のシート表示（COC の HP/SAN/MP の自動計算） |
+| GET / PUT | `/api/system/sn-auto` | 名札自動同期の全体の既定値。GET / PUT `{ "enabled": boolean }`、既定 false。個人設定を優先 |
 | GET / PUT | `/api/system/image-host` · `/api/system/image-send` | 画像のホスティング / 画像の送り方 |
 | GET / PUT | `/api/system/user-group` | ユーザーグループの強制 |
 | GET / PUT | `/api/system/friend-clean` | 友だち、グループ、ローカルの記録の整理。`days` / `groupDays` / `userRecordDays` / `groupRecordDays`（0–3650 日）、`groupLimit`（0–10000）、`maxGroupSize`（0–1000000）。すべての引数が検証を通った後にまとめて保存 |

@@ -64,6 +64,7 @@ WebUI 會話 Cookie 按安裝實例穩定命名，而不是按主機或埠共用
 | GET / PUT | `/api/system/quote-reply` | 引用氣泡回覆 |
 | GET / PUT | `/api/system/forward-long` | 長訊息合併轉發 |
 | GET / PUT | `/api/system/auto-card` | 自動卡面（COC 自動算 HP/SAN/MP） |
+| GET / PUT | `/api/system/sn-auto` | 全域性預設自動同步群名片；GET / PUT `{ "enabled": boolean }`，預設 false，個人開關優先 |
 | GET / PUT | `/api/system/image-host` · `/api/system/image-send` | 圖床 / 發圖方式 |
 | GET / PUT | `/api/system/user-group` | 使用者群強制 |
 | GET / PUT | `/api/system/friend-clean` | 好友、群聊與本地記錄清理；`days` / `groupDays` / `userRecordDays` / `groupRecordDays`（0–3650 天）、`groupLimit`（0–10000）、`maxGroupSize`（0–1000000）；全部引數校驗通過後原子儲存 |
