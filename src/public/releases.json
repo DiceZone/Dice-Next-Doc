@@ -3,6 +3,18 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.0.5",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.5",
+      "published_at": "2026-12-10T18:43:55Z",
+      "body": "相较于 [v3.0.4](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.4)，本次包含以下改动。\n\n本次没有新增的功能 / 修复摘要；构建与维护提交见下方完整记录。"
+    },
+    {
+      "tag_name": "v3.0.4",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.4",
+      "published_at": "2026-12-10T15:05:44Z",
+      "body": "相较于 [v3.0.3](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.3)，本次包含以下改动。\n\n## 新增功能\n\n- 新增外部 WebUI 访问实时开关并更新 App 契约（[主程序 · adededb](https://github.com/DiceZone/Dice-Next/commit/adededb9794a07acb9e5973572fa2285ee8a8e25)）\n- 记录内置核心 PID 以支持状态检测与独立重启（[主程序 · 88c9c97](https://github.com/DiceZone/Dice-Next/commit/88c9c97b028eaf9916395fd91e1295641a77be87)）\n- 自动清理过期暂存更新包、拦截旧包安装并支持手动删除（[主程序 · 9d47149](https://github.com/DiceZone/Dice-Next/commit/9d47149ff6e6e1cef06f89df332bf2ba79b6916d)）\n- 支持核心优雅重启、过时更新包拦截与暂存包手动删除（[WebUI · 3d5a6e1](https://github.com/DiceZone/Dice-Next-WebUI/commit/3d5a6e1484a3c5829110d3e93795aaf091378855)）\n\n## 问题修复\n\n- 避免 App 托管核心在更新或重启时弹出独立控制台窗口（[主程序 · bc1c02d](https://github.com/DiceZone/Dice-Next/commit/bc1c02d1f744ebb5e287cceb384e646ffa54e197)）\n- 兼容旧版更新测试对安装按钮禁用条件的检查（[WebUI · 312353d](https://github.com/DiceZone/Dice-Next-WebUI/commit/312353de717b0cb40e869f7a6c04f59611e64189)）"
+    },
+    {
       "tag_name": "v3.0.3",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.3",
       "published_at": "2026-12-10T02:34:47Z",
@@ -19,18 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.1",
       "published_at": "2026-12-09T06:18:41Z",
       "body": "相较于 [v3.0.0-beta.999](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.999)，本次包含以下改动。\n\n## 问题修复\n\n- App 契约补上待安装状态与自动更新设置（[主程序 · 36ce8d2](https://github.com/DiceZone/Dice-Next/commit/36ce8d27bdc67101d528d2f70e43938ae1c10fb2)）"
-    },
-    {
-      "tag_name": "v3.0.0-beta.999",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.999",
-      "published_at": "2026-12-09T00:31:12Z",
-      "body": "相较于 [v3.0.0-beta.998](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.998)，本次包含以下改动。\n\n## 问题修复\n\n- armv7 安装包（电视盒子等）的内置 QQ 登录可以下载并运行 openopq（[主程序 · cc06c57](https://github.com/DiceZone/Dice-Next/commit/cc06c57c4fd54b7fd9860945c85cd1070fc84604)）"
-    },
-    {
-      "tag_name": "v3.0.0-beta.998",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.998",
-      "published_at": "2026-12-08T09:20:18Z",
-      "body": "相较于 [v3.0.0-beta.997](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.997)，本次包含以下改动。\n\n## 新增功能\n\n- Android WebView 版在系统 WebView 低于 Chrome 113 时提示改用 App 版（[主程序 · 017e934](https://github.com/DiceZone/Dice-Next/commit/017e934c8a5694e2bb724c44fb2894850547c459)）\n\n## 问题修复\n\n- 修复旧版 WebView 上启动动画错位（[主程序 · 017e934](https://github.com/DiceZone/Dice-Next/commit/017e934c8a5694e2bb724c44fb2894850547c459)）"
     }
   ]
 }
