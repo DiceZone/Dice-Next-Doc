@@ -3,6 +3,12 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.0.6",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.6",
+      "published_at": "2026-12-11T21:27:23Z",
+      "body": "相较于 [v3.0.5](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.5)，本次包含以下改动。\n\n## 新增功能\n\n- 心跳带上设备信息（系统、CPU 架构、是否在容器里）（[主程序 · d6a9644](https://github.com/DiceZone/Dice-Next/commit/d6a9644fc537f99f1121cb3135de8cf4f3544405)）\n- 增加名片自动同步默认设置并修复 DND 属性读取（[主程序 · 08a226c](https://github.com/DiceZone/Dice-Next/commit/08a226c45d0de6574baa0f4dc01929e2ce818b22)）\n- App 契约加入群名片自动同步开关接口，API 等级升到 2（[主程序 · dd5f3ff](https://github.com/DiceZone/Dice-Next/commit/dd5f3ff090b6e57312da3528d93d8baf624bc853)）\n- 增加默认自动同步群名片开关（[WebUI · 452f8b3](https://github.com/DiceZone/Dice-Next-WebUI/commit/452f8b398423891fd711f6f276850e8c528f2953)）\n\n## 其他改进\n\n- style\\(webui\\): 按 Biome 格式整理群名片自动同步开关的测试（[WebUI · 441a14f](https://github.com/DiceZone/Dice-Next-WebUI/commit/441a14f027bde86cbedb37268d8d957ea2d4cf67)）"
+    },
+    {
       "tag_name": "v3.0.5",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.5",
       "published_at": "2026-12-10T18:43:55Z",
@@ -25,12 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.2",
       "published_at": "2026-12-09T18:55:21Z",
       "body": "相较于 [v3.0.1](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.1)，本次包含以下改动。\n\n## 新增功能\n\n- 官方镜像维护更新清单，并以分段下载作为最后的下载源（[主程序 · fbf304f](https://github.com/DiceZone/Dice-Next/commit/fbf304fc696194243610dc0ec224d7630b34ce31)）\n\n## 问题修复\n\n- 不再按 GPU 节点把 778G 判成 780G（[主程序 · c55b220](https://github.com/DiceZone/Dice-Next/commit/c55b2201aee108300ec39540375589e347a05034)）\n- Windows App 整合包保留中文文件名（[主程序 · 07708b1](https://github.com/DiceZone/Dice-Next/commit/07708b1bff2ecd3af62e55958707b4197686eb26)）\n- 移除失效的更新镜像（[主程序 · 3e6b96b](https://github.com/DiceZone/Dice-Next/commit/3e6b96b7d2b4cccfc17503a797e3473f2989785a)）\n- 启动时清理 updates 中不再需要的旧安装包与备份（[主程序 · ebd441f](https://github.com/DiceZone/Dice-Next/commit/ebd441ffd6634f5b532250c197c396fd5bd97715)）"
-    },
-    {
-      "tag_name": "v3.0.1",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.1",
-      "published_at": "2026-12-09T06:18:41Z",
-      "body": "相较于 [v3.0.0-beta.999](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.0-beta.999)，本次包含以下改动。\n\n## 问题修复\n\n- App 契约补上待安装状态与自动更新设置（[主程序 · 36ce8d2](https://github.com/DiceZone/Dice-Next/commit/36ce8d27bdc67101d528d2f70e43938ae1c10fb2)）"
     }
   ]
 }
