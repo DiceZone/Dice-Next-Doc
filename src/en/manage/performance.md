@@ -25,7 +25,9 @@ The single column shows **system RAM and swap** on one chart, with both lines me
 | Network | Incoming and outgoing bytes per second on non-loopback interfaces. Virtual adapters and tunnels can count traffic more than once |
 | Load average | System load over 1, 5 and 15 minutes, shown alongside CPU usage. Unavailable on Windows |
 
-Rates use the change in byte counts divided by actual elapsed time. Wait one sample after startup, a device change or a counter reset. Restricted counters show **—**.
+Rates use the change in byte counts divided by actual elapsed time. Wait one sample after startup, a device change or a counter reset.
+
+When the core runs on Android, the dashboard hides unavailable readings such as disk I/O and network rates. **Performance** hides curves with no readings in the selected interval, including load averages, and shows a single notice. Metrics reappear as soon as data is available. When an Android phone connects to a remote core, the remote host determines which system metrics are available.
 
 The core and App each take a sample about every 5 seconds from startup and keep one hour in memory. Closing the page does not stop sampling. Restarting a process clears its own charts. Gaps indicate missed samples. Check the last sample time if disconnected. With older cores only some metrics are available and charts begin when you open the page.
 
