@@ -48,6 +48,7 @@ WebUI のセッションの Cookie は、ホストやポートで共有するの
 | GET | `/api/system/status` | 動作の状態 |
 | GET | `/api/system/settings` | 基本の設定（host / port / ログレベルなど） |
 | GET | `/api/dashboard/stats` | ダッシュボードの統計 |
+| GET | `/api/system/sysinfo` | システムとコアの計測値、[パフォーマンス統計](/ja/manage/performance)のグラフ |
 | GET / PUT | `/api/system/global` | スコープ別の設定（応答のスイッチ / 外部のリクエスト / BotMsg など） |
 | GET / PUT | `/api/system/events` | イベントの方針（承認 / グループの退出 / 自動の整理など） |
 | GET / PUT | `/api/system/prefixes` | コマンドの接頭辞 |
@@ -69,6 +70,14 @@ WebUI のセッションの Cookie は、ホストやポートで共有するの
 | GET / PUT | `/api/system/chat-config` | チャットの永続化（保存期間など） |
 | GET | `/api/roadmap` | 開発計画のデータ（`docs/roadmap.md` を読む） |
 | POST | `/api/system/update/cancel` | 接続中、ダウンロード中、検証中、準備中の更新の取り消しを求める。非同期で止め、正式なインストールは取り消さない |
+
+### パフォーマンスの計測
+
+`GET /api/system/sysinfo?performance=1&since=0` は直近 1 時間の `history.resources` を返します。次回は最新の `t`（Unix 秒）を `since` に指定し、新しいデータだけを取得します。`history.first_ts` より前の記録を破棄し、時計が戻って古い計測値が届いた場合は履歴を置き換えます。従来の `history.samples` は時刻、CPU 使用率、メモリ使用率の 3 要素です。
+
+スナップショットには `mem_total_mb` と `swap_total_mb` があります。スナップショットと詳細データは `cpu_load`（%）、`mem_used_mb`、`swap_used_mb`、`proc_rss_mb`、`proc_swap_mb`、`proc_compressed_mb` を含みます。容量は MiB 単位で、取得できない新しい項目は `null` です。macOS で従来の `proc_mem_mb` はメモリフットプリントを表します。アプリの計測値は端末内に留まります。
+
+スナップショットと詳細データにはデータベースのボリュームの `disk_total_mb` と `disk_used_mb`（MiB）、システムのディスク読み書き速度 `disk_read_bps` と `disk_write_bps`、ネットワーク送受信速度 `net_rx_bps` と `net_tx_bps`（いずれもバイト毎秒）、1、5、15 分の平均負荷 `load_1`、`load_5`、`load_15` が含まれます。直前の有効な計測値がない場合、速度は `null` になります。
 
 ### BotMsg の補足
 

@@ -50,6 +50,7 @@ WebUI 會話 Cookie 按安裝實例穩定命名，而不是按主機或埠共用
 | GET | `/api/system/status` | 執行狀態 |
 | GET | `/api/system/settings` | 基礎設定（host / port / 日誌級別等） |
 | GET | `/api/dashboard/stats` | 儀表盤統計 |
+| GET | `/api/system/sysinfo` | 系統、核心記憶體快照與[效能統計](/zh-hant/manage/performance)曲線 |
 | GET / PUT | `/api/system/global` | 分作用域設定（響應開關 / 外部請求 / BotMsg 等） |
 | GET / PUT | `/api/system/events` | 事件策略（審批 / 退群 / 自動清理等） |
 | GET / PUT | `/api/system/prefixes` | 指令字首 |
@@ -71,6 +72,14 @@ WebUI 會話 Cookie 按安裝實例穩定命名，而不是按主機或埠共用
 | GET / PUT | `/api/system/chat-config` | 聊天持久化（保留期等） |
 | GET | `/api/roadmap` | 開發計劃資料（讀 `docs/roadmap.md`） |
 | POST | `/api/system/update/cancel` | 請求取消正在連線、下載、校驗或準備的更新；非同步停止，不取消正式安裝 |
+
+### 效能取樣
+
+`GET /api/system/sysinfo?performance=1&since=0` 返回最近一小時的 `history.resources`。後續請求將 `since` 設為最後一條的 `t`（Unix 秒），只追加較新的樣本。刪除早於 `history.first_ts` 的本地記錄。若伺服器時間調早後返回了更早的樣本，應替換本地歷史。原有 `history.samples` 仍為時間、CPU 百分比、記憶體百分比三元組。
+
+快照提供 `mem_total_mb` 和 `swap_total_mb`。快照與詳細樣本均包含 `cpu_load`（百分比）、`mem_used_mb`、`swap_used_mb`、`proc_rss_mb`、`proc_swap_mb` 和 `proc_compressed_mb`。容量單位為 MiB，新增欄位不可用時為 `null`。舊欄位 `proc_mem_mb` 在 macOS 上為記憶體足跡。App 本機資料不經過此介面。
+
+快照與詳細樣本還包含資料庫所在分割槽的 `disk_total_mb` 和 `disk_used_mb`（MiB）、系統磁碟讀寫速率 `disk_read_bps` 與 `disk_write_bps`、網路接收與傳送速率 `net_rx_bps` 與 `net_tx_bps`（均為位元組/秒），以及 1、5、15 分鐘平均負載 `load_1`、`load_5`、`load_15`。速率缺少有效的前一次取樣時為 `null`。
 
 ### BotMsg 附加說明
 

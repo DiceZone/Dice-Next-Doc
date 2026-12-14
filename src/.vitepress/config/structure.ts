@@ -75,6 +75,7 @@ export const SECTIONS: Section[] = [
       { text: t('帮助文档', '幫助文件', 'Help Documents', 'ヘルプ文書'), link: '/help-docs' },
       { text: t('指令测试', '指令測試', 'Command Playground', 'コマンドテスト'), link: '/playground' },
       { text: t('基础设置', '基礎設定', 'Settings', '基本設定'), link: '/settings' },
+      { text: t('性能统计', '效能統計', 'Performance', 'パフォーマンス統計'), link: '/performance' },
       { text: t('云服务', '雲端服務', 'Cloud Services', 'クラウドサービス'), link: '/cloud-services' },
       { text: t('MCP 服务', 'MCP 服務', 'MCP Server', 'MCP サービス'), link: '/mcp' }
     ]

@@ -48,6 +48,7 @@ WebUI session cookies are named stably per installation instead of being shared 
 | GET | `/api/system/status` | Runtime status |
 | GET | `/api/system/settings` | Basic settings (host / port / log level, etc.) |
 | GET | `/api/dashboard/stats` | Dashboard statistics |
+| GET | `/api/system/sysinfo` | Host and core metrics and [performance charts](/en/manage/performance) |
 | GET / PUT | `/api/system/global` | Scoped settings (response switch / external requests / BotMsg, etc.) |
 | GET / PUT | `/api/system/events` | Event policies (approval / leaving groups / automatic cleanup, etc.) |
 | GET / PUT | `/api/system/prefixes` | Command prefixes |
@@ -69,6 +70,14 @@ WebUI session cookies are named stably per installation instead of being shared 
 | GET / PUT | `/api/system/chat-config` | Chat persistence (retention period, etc.) |
 | GET | `/api/roadmap` | Roadmap data (reads `docs/roadmap.md`) |
 | POST | `/api/system/update/cancel` | Request cancellation of an update that is connecting, downloading, verifying or preparing; stops asynchronously and doesn't cancel a formal installation |
+
+### Performance samples
+
+`GET /api/system/sysinfo?performance=1&since=0` returns up to one hour of `history.resources`. Pass the latest `t` (Unix seconds) as `since` to fetch newer samples. Discard rows before `history.first_ts`. Replace local history if the clock moves back and older samples arrive. Each legacy `history.samples` row still contains the timestamp, CPU percentage and memory percentage.
+
+The snapshot provides `mem_total_mb` and `swap_total_mb`. Both the snapshot and detailed samples include `cpu_load` (percent), `mem_used_mb`, `swap_used_mb`, `proc_rss_mb`, `proc_swap_mb` and `proc_compressed_mb`. Memory is in MiB. Unavailable new counters are `null`. Legacy `proc_mem_mb` measures footprint on macOS. App readings stay local.
+
+The snapshot and detailed samples also provide `disk_total_mb` and `disk_used_mb` for the database volume (MiB), host disk throughput `disk_read_bps` and `disk_write_bps`, network throughput `net_rx_bps` and `net_tx_bps` (all rates in bytes per second), and 1, 5 and 15 minute load averages `load_1`, `load_5`, `load_15`. Rates are `null` without a valid prior sample.
 
 ### BotMsg Notes
 
