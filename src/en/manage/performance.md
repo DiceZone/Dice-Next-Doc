@@ -8,7 +8,13 @@ Open **System settings → Performance** in the web panel or App. If an action c
 - **Core process** shows resident memory (RSS) and process swap where available.
 - **App on this device** appears only in the native client. Local readings stay on this device even when the core is remote. Adding RSS across processes can count shared pages twice.
 
+Select **Hardware** at the top of **Performance** to see the host OS, CPU model and core count, memory, swap, file system and free space on the database volume. Unavailable details are hidden. When the core is remote, **Local browser** describes the device running the web panel. Its reported logical processor count, memory estimate and screen details stay on that device.
+
+On the web dashboard, three pairs of live readings sit above the data volume in the server information card. Core memory shows resident memory above virtual address space. Reserved and mapped regions can make the latter much larger than physical RAM. It does not measure swap use. Disk writes appear above reads, and uploads above downloads. Hover over a reading for its full units.
+
 ## Read the charts
+
+Charts show load averages, CPU usage, RAM and swap, disk usage and I/O, network traffic, then core process memory.
 
 The single column shows **system RAM and swap** on one chart, with both lines measured in bytes. The core and App each have their own chart for resident memory and swap. Select a legend item to isolate a smaller line and select it again to restore the others. Peaks can occur at different times.
 

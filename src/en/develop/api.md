@@ -77,6 +77,8 @@ WebUI session cookies are named stably per installation instead of being shared 
 
 The snapshot provides `mem_total_mb` and `swap_total_mb`. Both the snapshot and detailed samples include `cpu_load` (percent), `mem_used_mb`, `swap_used_mb`, `proc_rss_mb`, `proc_swap_mb` and `proc_compressed_mb`. Memory is in MiB. Unavailable new counters are `null`. Legacy `proc_mem_mb` measures footprint on macOS. App readings stay local.
 
+The snapshot also includes `proc_virtual_mb`, the core process’s reserved or mapped virtual address space in MiB. This field is `null` when unavailable and is omitted from historical samples.
+
 The snapshot and detailed samples also provide `disk_total_mb` and `disk_used_mb` for the database volume (MiB), host disk throughput `disk_read_bps` and `disk_write_bps`, network throughput `net_rx_bps` and `net_tx_bps` (all rates in bytes per second), and 1, 5 and 15 minute load averages `load_1`, `load_5`, `load_15`. Rates are `null` without a valid prior sample.
 
 ### BotMsg Notes

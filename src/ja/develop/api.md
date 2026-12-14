@@ -77,6 +77,8 @@ WebUI のセッションの Cookie は、ホストやポートで共有するの
 
 スナップショットには `mem_total_mb` と `swap_total_mb` があります。スナップショットと詳細データは `cpu_load`（%）、`mem_used_mb`、`swap_used_mb`、`proc_rss_mb`、`proc_swap_mb`、`proc_compressed_mb` を含みます。容量は MiB 単位で、取得できない新しい項目は `null` です。macOS で従来の `proc_mem_mb` はメモリフットプリントを表します。アプリの計測値は端末内に留まります。
 
+スナップショットの `proc_virtual_mb` は、コアプロセスが予約またはマップした仮想アドレス空間のサイズ（MiB）です。取得できない場合は `null` となり、履歴には含まれません。
+
 スナップショットと詳細データにはデータベースのボリュームの `disk_total_mb` と `disk_used_mb`（MiB）、システムのディスク読み書き速度 `disk_read_bps` と `disk_write_bps`、ネットワーク送受信速度 `net_rx_bps` と `net_tx_bps`（いずれもバイト毎秒）、1、5、15 分の平均負荷 `load_1`、`load_5`、`load_15` が含まれます。直前の有効な計測値がない場合、速度は `null` になります。
 
 ### BotMsg の補足

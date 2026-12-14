@@ -79,6 +79,8 @@ WebUI 會話 Cookie 按安裝實例穩定命名，而不是按主機或埠共用
 
 快照提供 `mem_total_mb` 和 `swap_total_mb`。快照與詳細樣本均包含 `cpu_load`（百分比）、`mem_used_mb`、`swap_used_mb`、`proc_rss_mb`、`proc_swap_mb` 和 `proc_compressed_mb`。容量單位為 MiB，新增欄位不可用時為 `null`。舊欄位 `proc_mem_mb` 在 macOS 上為記憶體足跡。App 本機資料不經過此介面。
 
+快照另含 `proc_virtual_mb`，表示核心程序已預留或對映的虛擬地址空間大小，單位為 MiB。不可用時為 `null`，此欄位不寫入歷史樣本。
+
 快照與詳細樣本還包含資料庫所在分割槽的 `disk_total_mb` 和 `disk_used_mb`（MiB）、系統磁碟讀寫速率 `disk_read_bps` 與 `disk_write_bps`、網路接收與傳送速率 `net_rx_bps` 與 `net_tx_bps`（均為位元組/秒），以及 1、5、15 分鐘平均負載 `load_1`、`load_5`、`load_15`。速率缺少有效的前一次取樣時為 `null`。
 
 ### BotMsg 附加說明
