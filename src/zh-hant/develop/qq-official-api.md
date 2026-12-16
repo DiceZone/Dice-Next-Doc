@@ -8,9 +8,9 @@
 
 ### 視覺化編輯
 
-在 **高階回覆 → 卡片與按鈕** 開啟編輯頁，也可從單個 QQ 官方適配器卡片的「更多 → 卡片與按鈕」進入。選擇機器人賬號後，設定僅釋出到對應 AppID。原 `/qq-official` 頁面地址繼續有效。
+在 **進階回覆 → 卡片與按鈕** 開啟編輯頁，也可從單個 QQ 官方適配器卡片的「更多 → 卡片與按鈕」進入。選擇機器人賬號後，設定僅釋出到對應 AppID。原 `/qq-official` 頁面地址繼續有效。
 
-- **全域性選單**：讀取現有配置，增刪改與調整順序；支援填入訊息、HTTPS 連結、二級選單和開關。佈局與請求預覽不會執行指令。
+- **全域選單**：讀取現有配置，增刪改與調整順序；支援填入訊息、HTTPS 連結、二級選單和開關。佈局與請求預覽不會執行指令。
 - **指令面板**：按單聊、群聊、文字子頻道和頻道私信篩選，分頁讀取；支援建立、修改、刪除、管理員限制和備註。已有面板的場景與範圍不隨內容修改而改變。
 - **指定物件**：單聊使用使用者 OpenID，群聊使用群 OpenID。新建時最多填寫 20 個，之後通過「管理關聯」逐批新增或移除；不會拿本次輸入替換已有完整關聯名單。
 
@@ -45,6 +45,8 @@ GET 返回當前賬號支援的 `actions` 和 `capabilities`。POST 請求固定
 | 能力 | 動作 |
 | --- | --- |
 | 群資訊、成員與機器人角色 | `qq_group_info`、`qq_bot_state`、`qq_group_members`、`qq_group_member` |
+| 機器人好友資料 | `qq_user_info` |
+| 群公告 | `qq_group_announces` |
 | 禁言 | `qq_get_mute`、`qq_set_mute` |
 | 入群審批 | `qq_join_requests`、`qq_approve_join` |
 | 自動審批策略 | `qq_list_join_strategies`、`qq_create_join_strategy`、`qq_update_join_strategy`、`qq_delete_join_strategy`、`qq_execute_join_strategy`、`qq_update_join_whitelist` |
@@ -52,16 +54,54 @@ GET 返回當前賬號支援的 `actions` 和 `capabilities`。POST 請求固定
 | 訊息與撤回 | `qq_send_message`、`qq_recall`、`qq_stream_message` |
 | 私聊輸入狀態與互動召回 | `qq_input_notify`、`qq_wakeup_message` |
 | 分享連結 | `qq_generate_share_url` |
-| 全域性選單 | `qq_get_menu`、`qq_set_menu` |
+| 全域選單 | `qq_get_menu`、`qq_set_menu` |
 | 指令面板 | `qq_list_panels`、`qq_create_panel`、`qq_get_panel`、`qq_update_panel`、`qq_delete_panel`、`qq_panel_target` |
 | 富媒體與分片上傳 | `qq_media_files`、`qq_upload_prepare`、`qq_upload_part_finish` |
-| Markdown 圖片素材 | `qq_material_prepare`、`qq_material_complete`、`qq_material_list`、`qq_material_delete` |
+| Markdown 圖片素材 | `qq_material_upload`、`qq_material_prepare`、`qq_material_complete`、`qq_material_list`、`qq_material_pin`、`qq_material_delete` |
 | 頻道與機器人資料 | `qq_me`、`qq_my_guilds`、`qq_guild`、`qq_guild_channels`、`qq_create_channel`、`qq_channel`、`qq_update_channel`、`qq_delete_channel`、`qq_gateway` |
 | 互動回應 | `qq_interaction` |
 
 基礎引數使用 `groupId`、`userOpenId`、`memberOpenId`、`strategyId`、`panelId`、`guildId`、`channelId`、`interactionId`、`messageId` 等欄位。需要提交完整平臺配置的動作（選單、面板、策略、流式訊息、訊息和上傳）通過 `params.body` 提交官方文件中的物件。平臺範圍、許可權、頻控及欄位限制仍然有效。
 
-### 全域性選單與面板
+### 好友資料與群公告
+
+以下好友資料、群公告與成員訊息撤回介面對應核心主分支（`api_level = 4`）。核心 `v3.0.9`（`api_level = 3`）尚未提供這些介面。
+
+先讀取當前適配器的 `actions`。以下通用動作只在列表包含該項時可用，實際資料取決於賬號許可權。
+
+- `qq_user_info` 傳入 `params.userOpenId`，讀取當前機器人的好友暱稱、頭像和是否接收主動訊息。群成員資料使用 `qq_group_member`。
+- `qq_group_announces` 傳入 `params.groupId`，可選 `limit`（預設 10，最多 50）和上一頁返回的 `cursor`。群管理介面也可用 `section=announces` 讀取公告。
+
+```json
+{ "action": "qq_group_announces", "params": { "groupId": "GROUP_OPENID", "limit": 10 } }
+```
+
+### 檢查和撤回群成員訊息
+
+成員撤回使用群管理介面。`qq_check_recall` 和 `qq_recall_member` 是適配器內部動作名。請求時用群記錄 ID 替換路徑裡的 `{groupId}`，將 `BOT`、`GROUP_OPENID` 和 `MSG_ID` 分別替換為所選適配器 ID、該賬號的群端點和平臺訊息 ID。
+
+```http
+GET /api/groups/qq_official/{groupId}/qq-official-admin?section=recallCheck&adapterId=BOT&endpointId=GROUP_OPENID&messageId=MSG_ID
+```
+
+檢查只返回是否允許撤回，讀取 `data.can_recall_member`。機器人需有 `recall_others_message` 許可權，且當前賬號在本群實際收到該普通成員的訊息未滿 120 秒。無法確認身份或訊息已過期時，停止操作。
+
+使用者確認後，向同一路徑傳送 POST，請求體直接使用以下欄位。核心會再次核驗條件。撤回機器人自己的訊息用 `action: "recall"`，對應 `qq_recall`。
+
+```json
+{
+  "action": "recallMember",
+  "adapterId": "BOT",
+  "endpointId": "GROUP_OPENID",
+  "messageId": "MSG_ID"
+}
+```
+
+### 群訊息被動回覆額度
+
+同一條群訊息的群內回覆和借用該訊息的私聊回覆共享 `msg_seq`。適配器最多分配 1–50，能否使用第 6–50 次由 QQ 根據開發者資格決定。平臺返回超限後，適配器停止使用該訊息繼續回覆。
+
+### 全域選單與面板
 
 `qq_set_menu` 的 `body` 是完整的 `{ "menu": { "items": [...] } }` 配置，會覆蓋原有選單。單聊選單支援傳送訊息、HTTPS 連結、二級選單和 `switch` 型別；開關的 `switch_id` 狀態可從後續訊息場景擴展中讀取，不會自動改變 Dice!Next 的全域性 AI 配置。
 
@@ -77,6 +117,7 @@ GET 返回當前賬號支援的 `actions` 和 `capabilities`。POST 請求固定
 | `qq_material_prepare` | `body: { file_name, file_size, content_type, md5, sha1 }` | 申請上傳，返回 `upload_id` 和 `presigned_url` |
 | `qq_material_complete` | `body: { upload_id, md5 }` | 確認上傳，取得素材引用 |
 | `qq_material_list` | 可選 `cursor` | 分頁列出本賬號的素材 |
+| `qq_material_pin` | 必填 `imageId`，可選 `url`、`source` | 在本賬號的本地素材索引中新增或更新記錄。來源預設為 `manual`，此操作不會上傳或傳送圖片，也不改變平臺有效期 |
 | `qq_material_delete` | `imageId` | 刪除指定素材 |
 
 呼叫方在 prepare 和 complete 之間，把檔案二進位制 PUT 到平臺返回的預簽名地址，使用申請時的 Content-Type；該上傳請求不附帶 QQ AccessToken。`qq_material_upload` 由服務端自動完成這三步，僅接受平臺返回的 HTTPS COS 上傳地址，不接受呼叫方指定任意上傳 URL。
@@ -136,7 +177,7 @@ ext.onQQOfficialEvent = (ctx, event, msg) => {
 
 自動回應開啟時，`event.interaction_ack_automatic` 為真，插件不要再提交回應。如果需要手動回應，關閉適配器的“自動回應互動事件”，再呼叫 `qq_interaction`，傳入 `interactionId` 和 `body: { "code": 0 }`。回應碼為 0–5，同一個互動只能回應一次。其他互動型別通常不需要回應；按鈕資料不會自動作為骰子指令執行。
 
-普通官方訊息的 `msg.qqOfficial` 提供 `message_type`、`message_scene`、`ark_data`、附件和引用索引。訊息場景中的 `auth_token` 不暴露到該物件；選單開關等非憑據擴展保留。已有 `msg.segment` 仍可訪問引用訊息元素。卡片、語音識別及引用中的文字不會被額外拼成新指令。
+普通官方訊息的 `msg.qqOfficial` 提供 `message_type`、`message_scene`、`ark_data`、附件和引用索引。訊息場景中的 `auth_token` 不暴露到該物件；選單開關等非憑據擴展保留。已有 `msg.segment` 仍可訪問引用訊息元素。卡片、語音辨識及引用中的文字不會被額外拼成新指令。
 
 引用當前訊息時使用平臺提供的 `msg_idx`，它與被動回覆的 `msg_id` 分開處理。舊訊息或歷史定向引用缺少索引時，正文仍正常傳送，不用邏輯訊息 ID 冒充引用索引；多段回覆不反覆引用。
 
@@ -144,4 +185,4 @@ ext.onQQOfficialEvent = (ctx, event, msg) => {
 
 介面與事件有離線請求對映、重複推送、引數限制、時間戳及插件回調回歸測試。尚未獲授權的真實賬號不能據此視為已完成線上驗收。
 
-參考：[群成員加入事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_member_add.html)、[互動事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/interaction_create.html)、[互動回應](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/interactions_interaction_id.put.html)、[訂閱授權狀態](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/subscribe_message_status.html)、[全域性選單](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_menu.put.html)、[生成分享連結](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_generate_url_link.post.html)。
+參考：[群成員加入事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_member_add.html)、[互動事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/interaction_create.html)、[互動回應](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/interactions_interaction_id.put.html)、[訂閱授權狀態](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/subscribe_message_status.html)、[全域選單](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_menu.put.html)、[生成分享連結](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_generate_url_link.post.html)。

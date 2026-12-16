@@ -2,6 +2,8 @@
 
 **Web panel → Data → Players** shows the profiles of every player who has interacted with the bot.
 
+In **Data → Players** in the App, open the player list for profiles or **Friends** for contacts reported by the adapter. Select a player to view details and character sheets. QQ Official Bot friend details depend on the selected account and [adapter permissions](/en/config/adapter).
+
 ## Where Profiles Come From
 
 A player profile is **created automatically** the first time someone interacts with the bot; you never need to add them by hand.

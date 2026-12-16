@@ -8,6 +8,8 @@ Connections, separate credentials, tool permissions and call records for externa
 
 ## Check & Auto-update
 
+In the native App, open **System settings → Software Updates**. See [Installation](/en/guide/install) for bundle and standalone version checks and browser downloads. The steps below apply to the web panel.
+
 **Web panel → About → Check & auto-update** shows the current version, the latest Release, the package for your platform, the download source and the update stage in one place, and offers checking, downloading, installing and automatic policy settings.
 
 You can also click the version text in the upper-right corner to go straight to the update section. Beta versions are shown as `beta-3.0.0(123)` and official builds as `v3.0.0(123)`; when a new version is found, a red **New** appears next to it. The sidebar no longer shows a fixed version number, and the top bar no longer uses a "Connected" badge in place of version information. The build time is shown in **UTC+8** and labeled as such, not following the browser's local time zone.

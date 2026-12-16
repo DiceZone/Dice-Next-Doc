@@ -85,6 +85,10 @@ Dice!Next 采用插件式适配器架构。请在 [管理面板 → 适配器管
 
 好友添加事件 `FRIEND_ADD` 本身没有昵称字段。若已有相同 OpenID 的昵称，或平台提供的 `union_openid` 对应已有昵称，通知可直接复用；首次出现且没有任何已知名称时仍显示未知用户。统一标识仅用于复用名字，不自动绑定账号、合并人物卡或共享权限。
 
+对于机器人的好友，核心还可以在后台通过 `GET /v2/users/{user_openid}/info` 补充资料。接口返回的昵称、头像和主动消息接收设置取决于平台授权。管理端可在适配器支持时调用 [`qq_user_info`](/develop/qq-official-api)。
+
+同一条群消息触发的群内回复与借用它的私聊回复共享额度。第 6 至 50 次能否发送取决于 QQ 对开发者资格的判定，达到平台上限后会停止使用该消息。群公告与成员消息撤回的操作条件见[群组管理](/manage/groups)。
+
 群名称通过 `GET /v2/groups/{group_openid}/info` 的 `group_name` 获取，并持久保存到群资料。群信息、成员列表和成员详情接口需要平台白名单权限；未获权限时会返回 `11253`。查询在后台进行，失败保留旧名称并退避重试，不阻塞消息等待昵称，也不把部分名单当作完整名单。
 
 接口依据：[群消息事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_message_create.html)、[好友添加事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/friend_add.html)、[群信息](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_info.get.html)、[成员列表](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_members.get.html)、[成员详情](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_members_member_openid.get.html)。

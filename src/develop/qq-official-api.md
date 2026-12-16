@@ -43,6 +43,8 @@ GET 返回当前账号支持的 `actions` 和 `capabilities`。POST 请求固定
 | 能力 | 动作 |
 | --- | --- |
 | 群信息、成员与机器人角色 | `qq_group_info`、`qq_bot_state`、`qq_group_members`、`qq_group_member` |
+| 机器人好友资料 | `qq_user_info` |
+| 群公告 | `qq_group_announces` |
 | 禁言 | `qq_get_mute`、`qq_set_mute` |
 | 入群审批 | `qq_join_requests`、`qq_approve_join` |
 | 自动审批策略 | `qq_list_join_strategies`、`qq_create_join_strategy`、`qq_update_join_strategy`、`qq_delete_join_strategy`、`qq_execute_join_strategy`、`qq_update_join_whitelist` |
@@ -53,11 +55,49 @@ GET 返回当前账号支持的 `actions` 和 `capabilities`。POST 请求固定
 | 全局菜单 | `qq_get_menu`、`qq_set_menu` |
 | 指令面板 | `qq_list_panels`、`qq_create_panel`、`qq_get_panel`、`qq_update_panel`、`qq_delete_panel`、`qq_panel_target` |
 | 富媒体与分片上传 | `qq_media_files`、`qq_upload_prepare`、`qq_upload_part_finish` |
-| Markdown 图片素材 | `qq_material_prepare`、`qq_material_complete`、`qq_material_list`、`qq_material_delete` |
+| Markdown 图片素材 | `qq_material_upload`、`qq_material_prepare`、`qq_material_complete`、`qq_material_list`、`qq_material_pin`、`qq_material_delete` |
 | 频道与机器人资料 | `qq_me`、`qq_my_guilds`、`qq_guild`、`qq_guild_channels`、`qq_create_channel`、`qq_channel`、`qq_update_channel`、`qq_delete_channel`、`qq_gateway` |
 | 互动回应 | `qq_interaction` |
 
 基础参数使用 `groupId`、`userOpenId`、`memberOpenId`、`strategyId`、`panelId`、`guildId`、`channelId`、`interactionId`、`messageId` 等字段。需要提交完整平台配置的动作（菜单、面板、策略、流式消息、消息和上传）通过 `params.body` 提交官方文档中的对象。平台范围、权限、频控及字段限制仍然有效。
+
+### 好友资料与群公告
+
+以下好友资料、群公告与成员消息撤回接口对应核心主分支（`api_level = 4`）。核心 `v3.0.9`（`api_level = 3`）尚未提供这些接口。
+
+先读取当前适配器的 `actions`。以下通用动作只在列表包含该项时可用，实际数据取决于账号权限。
+
+- `qq_user_info` 传入 `params.userOpenId`，读取当前机器人的好友昵称、头像和是否接收主动消息。群成员资料使用 `qq_group_member`。
+- `qq_group_announces` 传入 `params.groupId`，可选 `limit`（默认 10，最多 50）和上一页返回的 `cursor`。群管理接口也可用 `section=announces` 读取公告。
+
+```json
+{ "action": "qq_group_announces", "params": { "groupId": "GROUP_OPENID", "limit": 10 } }
+```
+
+### 检查和撤回群成员消息
+
+成员撤回使用群管理接口。`qq_check_recall` 和 `qq_recall_member` 是适配器内部动作名。请求时用群记录 ID 替换路径里的 `{groupId}`，将 `BOT`、`GROUP_OPENID` 和 `MSG_ID` 分别替换为所选适配器 ID、该账号的群端点和平台消息 ID。
+
+```http
+GET /api/groups/qq_official/{groupId}/qq-official-admin?section=recallCheck&adapterId=BOT&endpointId=GROUP_OPENID&messageId=MSG_ID
+```
+
+检查只返回是否允许撤回，读取 `data.can_recall_member`。机器人需有 `recall_others_message` 权限，且当前账号在本群实际收到该普通成员的消息未满 120 秒。无法确认身份或消息已过期时，停止操作。
+
+用户确认后，向同一路径发送 POST，请求体直接使用以下字段。核心会再次核验条件。撤回机器人自己的消息用 `action: "recall"`，对应 `qq_recall`。
+
+```json
+{
+  "action": "recallMember",
+  "adapterId": "BOT",
+  "endpointId": "GROUP_OPENID",
+  "messageId": "MSG_ID"
+}
+```
+
+### 群消息被动回复额度
+
+同一条群消息的群内回复和借用该消息的私聊回复共享 `msg_seq`。适配器最多分配 1–50，能否使用第 6–50 次由 QQ 根据开发者资格决定。平台返回超限后，适配器停止使用该消息继续回复。
 
 ### 全局菜单与面板
 
@@ -75,6 +115,7 @@ GET 返回当前账号支持的 `actions` 和 `capabilities`。POST 请求固定
 | `qq_material_prepare` | `body: { file_name, file_size, content_type, md5, sha1 }` | 申请上传，返回 `upload_id` 和 `presigned_url` |
 | `qq_material_complete` | `body: { upload_id, md5 }` | 确认上传，取得素材引用 |
 | `qq_material_list` | 可选 `cursor` | 分页列出本账号的素材 |
+| `qq_material_pin` | 必填 `imageId`，可选 `url`、`source` | 在本账号的本地素材索引中新增或更新记录。来源默认为 `manual`，此操作不会上传或发送图片，也不改变平台有效期 |
 | `qq_material_delete` | `imageId` | 删除指定素材 |
 
 调用方在 prepare 和 complete 之间，把文件二进制 PUT 到平台返回的预签名地址，使用申请时的 Content-Type；该上传请求不附带 QQ AccessToken。`qq_material_upload` 由服务端自动完成这三步，仅接受平台返回的 HTTPS COS 上传地址，不接受调用方指定任意上传 URL。

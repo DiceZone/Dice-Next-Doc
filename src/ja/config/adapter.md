@@ -85,6 +85,10 @@ Dice!Next はプラグイン式のアダプター構成を採用しています�
 
 友だち追加のイベント `FRIEND_ADD` にはニックネームの項目がありません。同じ OpenID のニックネームがすでにある場合や、プラットフォームが提供する `union_openid` に対応するニックネームがある場合は、通知でそれを使えます。初めて現れ、既知の名前がまったくない場合は、引き続き不明なユーザーとして表示します。統一 ID は名前の再利用にだけ使い、アカウントの紐付け、キャラクターシートの統合、権限の共有を自動で行うことはありません。
 
+ボットの友達については、コアが `GET /v2/users/{user_openid}/info` で情報をバックグラウンド取得することもできます。ニックネーム、アバター、メッセージの受信設定の取得にはプラットフォームの許可が必要です。対応するアダプターでは管理画面から [`qq_user_info`](/ja/develop/qq-official-api) を呼び出せます。
+
+同じグループメッセージを使ったグループ内の返信と個別返信は回数の上限を共有します。6～50 回目の利用可否は QQ が開発者の資格に応じて判断します。上限に達するとそのメッセージの利用を停止します。お知らせやメンバーのメッセージの取り消しは[グループ管理](/ja/manage/groups)をご覧ください。
+
 グループ名は `GET /v2/groups/{group_openid}/info` の `group_name` から取得し、グループ情報に永続的に保存します。グループ情報、メンバー一覧、メンバー詳細の API にはプラットフォームの許可リストの権限が必要で、権限がない場合は `11253` が返されます。照会はバックグラウンドで行い、失敗したときは古い名前を残して間隔を空けて再試行します。メッセージの処理がニックネームを待って止まることはなく、途中までの名簿を完全な名簿として扱うこともありません。
 
 API の根拠：[グループメッセージイベント](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_message_create.html)、[友だち追加イベント](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/friend_add.html)、[グループ情報](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_info.get.html)、[メンバー一覧](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_members.get.html)、[メンバー詳細](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_members_member_openid.get.html)。

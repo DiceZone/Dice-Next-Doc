@@ -2,6 +2,8 @@
 
 **Web panel → Advanced replies → Custom replies** manages automatic replies triggered by keywords. The page has three tabs: **Custom replies**, **Causal rules** and **Counters**.
 
+In the App, open **Advanced Replies → Custom Replies** for rules, causal rules, counters, pokes, broadcasts and match testing. Check the scope before editing and use the same account and trigger text for testing. QQ Official Bot menus and rich cards are under [Cards & Buttons](/en/manage/cards-buttons).
+
 ## Custom Replies
 
 ### Global, platform and account scopes

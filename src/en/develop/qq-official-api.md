@@ -43,6 +43,8 @@ Group / user identifiers can be the current bot account's OpenIDs, or already li
 | Capability | Actions |
 | --- | --- |
 | Group info, members and bot role | `qq_group_info`, `qq_bot_state`, `qq_group_members`, `qq_group_member` |
+| Bot friend profile | `qq_user_info` |
+| Group announcements | `qq_group_announces` |
 | Muting | `qq_get_mute`, `qq_set_mute` |
 | Join approval | `qq_join_requests`, `qq_approve_join` |
 | Automatic approval policies | `qq_list_join_strategies`, `qq_create_join_strategy`, `qq_update_join_strategy`, `qq_delete_join_strategy`, `qq_execute_join_strategy`, `qq_update_join_whitelist` |
@@ -53,11 +55,49 @@ Group / user identifiers can be the current bot account's OpenIDs, or already li
 | Global menu | `qq_get_menu`, `qq_set_menu` |
 | Command panels | `qq_list_panels`, `qq_create_panel`, `qq_get_panel`, `qq_update_panel`, `qq_delete_panel`, `qq_panel_target` |
 | Rich media and chunked uploads | `qq_media_files`, `qq_upload_prepare`, `qq_upload_part_finish` |
-| Markdown image materials | `qq_material_prepare`, `qq_material_complete`, `qq_material_list`, `qq_material_delete` |
+| Markdown image materials | `qq_material_upload`, `qq_material_prepare`, `qq_material_complete`, `qq_material_list`, `qq_material_pin`, `qq_material_delete` |
 | Channels and bot profile | `qq_me`, `qq_my_guilds`, `qq_guild`, `qq_guild_channels`, `qq_create_channel`, `qq_channel`, `qq_update_channel`, `qq_delete_channel`, `qq_gateway` |
 | Interaction acknowledgement | `qq_interaction` |
 
 Basic parameters use fields such as `groupId`, `userOpenId`, `memberOpenId`, `strategyId`, `panelId`, `guildId`, `channelId`, `interactionId` and `messageId`. Actions that submit a full platform configuration (menus, panels, policies, streaming messages, messages and uploads) submit the object from the official documentation through `params.body`. Platform scope, permissions, rate limits and field limits still apply.
+
+### Friend profiles and group announcements
+
+The friend profile, announcement and member recall endpoints below are in the core's main branch (`api_level = 4`). Core `v3.0.9` (`api_level = 3`) does not provide them.
+
+Read the adapter's `actions` first. Use the following general actions only if listed. The account's permissions determine the data available.
+
+- `qq_user_info` takes `params.userOpenId` and returns a bot friend's nickname, avatar and preference for proactive messages. Use `qq_group_member` for group membership details.
+- `qq_group_announces` takes `params.groupId` and optional `limit` (default 10, maximum 50) and `cursor` from the previous page. The group admin endpoint also accepts `section=announces`.
+
+```json
+{ "action": "qq_group_announces", "params": { "groupId": "GROUP_OPENID", "limit": 10 } }
+```
+
+### Check and recall a group member's message
+
+Use the group admin endpoint for member recalls. `qq_check_recall` and `qq_recall_member` are internal adapter actions. Replace `{groupId}` with the group record ID. Use the selected adapter ID for `BOT`, its group endpoint for `GROUP_OPENID` and the platform message ID for `MSG_ID`.
+
+```http
+GET /api/groups/qq_official/{groupId}/qq-official-admin?section=recallCheck&adapterId=BOT&endpointId=GROUP_OPENID&messageId=MSG_ID
+```
+
+The check only reads eligibility. Inspect `data.can_recall_member`. The bot needs `recall_others_message` and must have received the ordinary member's message in this group less than 120 seconds ago. Stop if the sender's role cannot be verified or the message has expired.
+
+After user confirmation, POST the following fields directly to the same path. The core rechecks eligibility. For the bot's own messages use `action: "recall"`, which maps to `qq_recall`.
+
+```json
+{
+  "action": "recallMember",
+  "adapterId": "BOT",
+  "endpointId": "GROUP_OPENID",
+  "messageId": "MSG_ID"
+}
+```
+
+### Passive reply quota for group messages
+
+Replies in a group and private replies using the same incoming group message share one `msg_seq` sequence. The adapter allocates numbers 1–50. QQ determines whether the developer qualifies for replies 6–50. The adapter stops using that message after a quota error.
 
 ### Global menu and panels
 
@@ -75,6 +115,7 @@ Based on the [official material management API](https://bot.q.qq.com/wiki/develo
 | `qq_material_prepare` | `body: { file_name, file_size, content_type, md5, sha1 }` | Request an upload, returning `upload_id` and `presigned_url` |
 | `qq_material_complete` | `body: { upload_id, md5 }` | Confirm the upload and get the material reference |
 | `qq_material_list` | Optional `cursor` | List this account's materials page by page |
+| `qq_material_pin` | Required `imageId`, optional `url` and `source` | Add or update the account’s local material index. Source defaults to `manual`. This neither uploads nor sends the image and does not extend its lifetime on QQ |
 | `qq_material_delete` | `imageId` | Delete a material |
 
 Between prepare and complete, the caller PUTs the file's binary to the presigned address returned by the platform, using the Content-Type from the request; this upload doesn't carry the QQ AccessToken. `qq_material_upload` does these three steps on the server automatically and only accepts the HTTPS COS upload address returned by the platform, never an arbitrary upload URL from the caller.

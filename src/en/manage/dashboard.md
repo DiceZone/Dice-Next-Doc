@@ -1,5 +1,7 @@
 # Web Panel Overview
 
+For the native client, see the [App Guide](/en/guide/app). In the App, use **Dashboard → Quick actions → Customize** to add, reorder or remove up to eight shortcuts. This page covers the web panel.
+
 Dice!Next comes with a web management panel: open the service address in a browser (`http://localhost:18088` by default) to enter. Almost everything can be configured in the panel without editing files.
 
 The server information on the home page shows CPU and memory usage for the last **10 minutes**, updated every **5 seconds**, keeping the raw value of each sample. The backend keeps the last hour of history, and the home page only plots the most recent 10 minutes of it; it starts accumulating again after the backend restarts. With less than 10 minutes of history, the actual samples are shown. The first load shows a loading placeholder, and when a refresh fails, the latest snapshot is kept with a notice. When an older backend has no history, the recent samples from this browser are used.

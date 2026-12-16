@@ -60,8 +60,8 @@
 | 指令字首 | [系統設定](/zh-hant/manage/settings) |
 | COC 房規（大成功 / 大失敗判定） | 群內 `.setcoc 0-7`，`.setcoc help` 檢視各編號定義，詳見[擲骰與檢定](/zh-hant/use/dice) |
 | 規則包附帶的幫助詞條 | 自動進入 `.help` 統一幫助與[幫助文件](/zh-hant/manage/help-docs)頁 |
-| 自訂關鍵詞回覆 | [高階回覆](/zh-hant/manage/replies) |
-| 黑白名單 / 信任 | [許可權設定](/zh-hant/manage/permissions) |
+| 自訂關鍵詞回覆 | [進階回覆](/zh-hant/manage/replies) |
+| 黑白名單 / 信任 | [權限設定](/zh-hant/manage/permissions) |
 
 ## 生效方式
 

@@ -2,6 +2,15 @@
 
 Dice!Next can record your sessions in a group. When you finish, it organizes the log, uploads it to the log site and sends it as a group file, so it's easy to look back at and archive.
 
+## Manage logs in the App
+
+Open **Data → Game Logs** and choose a page.
+
+- **Game logs** supports search, sorting and pagination. Preview a log and export TXT, CSV or HTML. A successful upload copies the link once. Use the copy button beside the read-only link in the dialog to copy it again.
+- **Cross-group sessions** lists sessions spanning multiple groups. Check the session and linked groups and save the logs you need before ending a session or deleting a record.
+
+Ask participants before uploading and consider who can access the link. The chat commands below also work directly in the group.
+
 ## Live cloud logs
 
 A bot owner or group admin can send `.log live Name` in the group. Configure a valid BDC bot key for this adapter first. The bot returns the log code and viewer URL as soon as the site creates the log. Tell participants before starting: anyone with the full link can watch. Send `.log live` again to retrieve the link.

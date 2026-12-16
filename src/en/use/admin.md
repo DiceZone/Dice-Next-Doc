@@ -75,6 +75,15 @@ Requires the bot to have **admin permission or above** in this group:
 
 Leave the keyword empty to turn that item off.
 
+## Group access requests with `.authorize`
+
+Once group requests are enabled under **Basic settings → Approvals & Event Responses**, a member can send `.authorize` in the group. The same group and bot account notify the bot master at most once per 24 hours.
+
+- The bot master can DM **the bot account that received the request** with `.authorize 123456` to approve a pending request. Replace `123456` with the group ID.
+- Send `.authorize revoke 123456` to revoke that account's grant or cancel the request. The group allowlist stays unchanged.
+
+See [Permissions](/en/manage/permissions) for trusted users and allowlist-only mode.
+
 ## Observers `.ob`
 
 ```

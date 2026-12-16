@@ -2,6 +2,8 @@
 
 **Web panel → Data → Permissions** manages user trust levels, allowlisted groups, bot detection and the blacklist, in three tabs.
 
+In the App, open **Data → Permissions → General** for allowlist-only mode. Check target groups or users under **All entries** before enabling it. Filter by **Ban**, **Allow**, **Dice bots** or **Trusted users and masters**. If loading fails, retry and verify the current value. The three tabs below refer to the web panel.
+
 ## The Trust Level Ladder
 
 DiceNext ports the original Dice!'s nTrust system, and every permission gate is based on it:

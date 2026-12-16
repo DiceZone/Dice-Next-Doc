@@ -85,6 +85,10 @@ The group member API returns at most 30 members per page. Dice!Next saves the pa
 
 The friend-add event `FRIEND_ADD` has no nickname field. If a nickname for the same OpenID already exists, or the `union_openid` provided by the platform matches a known nickname, the notification can reuse it; the first time a user appears with no known name, they are still shown as an unknown user. The unified ID is only used to reuse names; it never binds accounts, merges character sheets or shares permissions automatically.
 
+For a bot friend, the core can also fetch profile details in the background via `GET /v2/users/{user_openid}/info`. Access to the nickname, avatar and proactive message preference depends on platform permissions. The panel can request [`qq_user_info`](/en/develop/qq-official-api) when the adapter supports it.
+
+Group replies and private replies using the same group message share a quota. QQ decides whether the developer qualifies for replies 6–50. The adapter stops using the message when the platform limit is reached. See [Groups](/en/manage/groups) for announcements and member recalls.
+
 Group names are obtained from `group_name` in `GET /v2/groups/{group_openid}/info` and saved permanently in the group data. The group information, member list and member detail APIs require platform allowlist permission; without it they return `11253`. Queries run in the background; on failure the old name is kept and retried with back-off. Messages never wait for nicknames, and partial lists are never treated as complete.
 
 API references: [Group message event](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_message_create.html), [Friend add event](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/friend_add.html), [Group information](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_info.get.html), [Member list](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_members.get.html), [Member details](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_members_member_openid.get.html).

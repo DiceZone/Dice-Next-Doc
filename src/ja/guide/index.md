@@ -20,12 +20,13 @@ Dice!Next は Dice! を全面的に作り直したものです。CoolQ 向けの
 | <Icon name="puzzle" />拡張エコシステム | 元祖 Dice! の Lua mod と SealDice の JS プラグインに対応。ルールパックはワンクリックで導入 |
 | <Icon name="bot" />AI 機能 | 大規模言語モデルを任意で接続し、返信の調整、翻訳、会話、NPC ロールプレイ、ツール呼び出しに利用 |
 | <Icon name="package" />展開してすぐ使える | Windows 版はランタイムを同梱。ダブルクリックで起動し、タスクトレイに常駐、Windows 起動時の自動起動も可能 |
-| <Icon name="zap" />ホットリロード | 設定の変更は自動で反映され、パネルでの変更はすぐに保存されます |
+| <Icon name="zap" />ホットリロード | 多くのスイッチはすぐに反映されます。フォームは画面の案内に従って保存します |
 
 ## クイックリンク
 
 - [インストール](/ja/guide/install)：ダウンロード、起動、アップグレード
 - [クイックスタート](/ja/guide/quickstart)：5 分で Dice!Next を使い始める
+- [アプリの使い方](/ja/guide/app) — コアへの接続、よく使う操作の設定、スマートフォンと PC での管理
 - [データ移行](/ja/guide/migration)：旧版 Dice! からデータを移行する
 - [デプロイと運用](/ja/guide/deploy)：長期運用、バックアップ、セキュリティ
 - [トラブルシューティング](/ja/guide/troubleshooting)：開けない・接続できない・異常終了するときは

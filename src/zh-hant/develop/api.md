@@ -196,7 +196,7 @@ QQ/KOOK/Discord 的文本與卡片結構共用實際傳送序列化器，但這�
 
 `GET /api/replies` 不帶篩選時保留返回全部規則的舊介面契約。WebUI 的編輯集合使用 `?scope=global`、`?scope=adapter&target=onebot_v11` 或 `?scope=account&target=<适配器ID>`；全域性不能帶 target，區域性範圍必須有 target。篩選返回該範圍自己的規則，而非合併繼承檢視。
 
-新增 / 修改規則使用 `channelScope`（`global` / `adapter` / `account`）及 `channelTarget`；舊規則預設為全域性。執行時按訊息平臺及適配器 ID 過濾，非法範圍不能放寬為全域性。相同優先順序下賬號規則優先於平臺與全域性。戳一戳配置和關鍵詞規則的繼承 / 候選語義不同，見[高階回覆](/zh-hant/manage/replies#全域性、平臺與賬號範圍)。
+新增 / 修改規則使用 `channelScope`（`global` / `adapter` / `account`）及 `channelTarget`；舊規則預設為全域性。執行時按訊息平臺及適配器 ID 過濾，非法範圍不能放寬為全域性。相同優先順序下賬號規則優先於平臺與全域性。戳一戳配置和關鍵詞規則的繼承 / 候選語義不同，見[進階回覆](/zh-hant/manage/replies#全域性、平臺與賬號範圍)。
 
 ## 骰娘人格
 
@@ -282,7 +282,7 @@ QQ/KOOK/Discord 的文本與卡片結構共用實際傳送序列化器，但這�
 | POST | `…/setting` | 玩家設定項 |
 | POST | `…/luavar` · `…/luacard` | Lua 插件變數 / 卡片資料改刪 |
 | POST | `…/delete-friend` | 刪除好友 |
-| GET | `/api/friends` | 好友列表（各適配器彙總） |
+| GET | `/api/friends` | 好友清單（各適配器彙總） |
 
 ## 黑白名單與骰主
 

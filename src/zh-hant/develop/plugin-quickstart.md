@@ -10,7 +10,7 @@ Dice!Next 有四種擴展方式，按「想做什麼」選：
 
 | 想做什麼 | 用什麼 | 要寫程式碼嗎 | 參考 |
 | --- | --- | --- | --- |
-| 關鍵詞自動回覆、條件觸發、計數器 | 管理面板「高階回覆」（因果規則） | 不用 | [高階回覆](/zh-hant/manage/replies) |
+| 關鍵詞自動回覆、條件觸發、計數器 | 管理面板「進階回覆」（因果規則） | 不用 | [進階回覆](/zh-hant/manage/replies) |
 | 抽卡、隨機文本 | 牌堆 JSON | 不用 | [牌堆與隨機](/zh-hant/use/deck) |
 | 查詢詞條、規則速查 | 幫助文件 / 規則包 | 不用 | [幫助文件](/zh-hant/manage/help-docs)、[規則包編寫](/zh-hant/develop/rulepack) |
 | **自訂指令、邏輯、聯網、定時任務** | **JS 插件（推薦）** | JavaScript | 本頁 + [JS 插件 API](/zh-hant/develop/js-plugin-api) |

@@ -1,6 +1,6 @@
 # Installation
 
-Dice!Next is currently in public beta. Releases provide packages for Windows (amd64 / arm64), Linux (amd64 / arm64) and macOS (arm64 / amd64). For container deployment, see the Docker project's instructions.
+Releases provide packages for Windows (amd64 / arm64), Linux (amd64 / arm64) and macOS (arm64 / amd64). For container deployment, see the Docker project's instructions.
 
 ## Release channels {#release-channels}
 
@@ -16,7 +16,9 @@ The main project's Android releases offer WebView (`*-arm64-webview.apk`) and Fl
 
 ## Download and Run (Windows)
 
-1. Get the release package for your platform and architecture from [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases). Choose Stable for everyday use, or the existing public beta during the transition.
+These steps cover the core-only package. For a desktop bundle, follow the [App Guide](/en/guide/app) to avoid starting the core twice.
+
+1. Get the release package for your platform and architecture from [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases). Choose Stable for everyday use.
 2. **Extract the whole archive** to a permanent folder (preferably a path without special characters). Do not put it in a system temporary folder, and do not double-click the program from inside the archive.
 3. On Windows, double-click **`dice-next.exe`** to start. On Linux/macOS, run **`./start.sh`** from the package, which starts the core through the `dice-next` manager. The first launch creates `config/` and the data directories automatically.
 4. By default the program **shows no window and goes straight to the system tray** (a balloon notification appears in the lower-right corner). Right-click the tray icon to open the web panel, show the console, open the program folder, or exit.
@@ -43,9 +45,9 @@ On Windows, when Dice!Next App launches its bundled core, the App owns the tray 
 To run the **bot itself on the phone**, install the versioned `.apk` from [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases). No extraction is needed. It requires **Android 7.0 or later**: download the arm64 build for phones and tablets, armv7 for TV boxes with a 32-bit system, and x86_64 for Android emulators on a PC. TV boxes should use the App build (`DiceNext-App-*.apk`). The WebView build needs a system WebView of Chrome 113 or later, which boxes without Google Play often lack; it shows a notice at startup when the WebView is too old. Installing the panel from a browser only adds a shortcut to an existing instance.
 
 1. Open Dice!Next and wait for the local panel. Set a strong panel password under **System Settings → WebUI Settings** on the phone. Another device cannot set the initial password.
-2. To manage it from a computer on the same LAN, open the phone’s LAN address and panel port (for example, `http://192.168.1.5:18088`) and sign in with that password.
+2. From a computer on the same LAN, open the phone’s LAN address and the actual panel port in a browser and sign in. For example, if the phone is at `192.168.1.5` and the local connection shows `http://127.0.0.1:18089`, open `http://192.168.1.5:18089` on the computer.
 3. If the bot disconnects when the screen locks, open **System Settings → Basic Settings → Background Keep-Alive** on the phone. Follow the links to system settings for battery optimization, auto-start and background operation. Some vendors do not expose the current permission state. Look in Downloads for exported backups and decks.
-4. Under **About → Updates**, download and verify the APK, then choose **Install update** and confirm in Android’s installer. Downloading does not install the update. Use a release signed with the same key to upgrade in place.
+4. To update, open **System settings → Software Updates** in the native App or **About → Check & auto-update** in the WebView edition. Confirm installation in Android after the download. Use an APK of the same edition signed with the same key for an in-place upgrade.
 
 ## Verify the Installation
 
@@ -61,6 +63,20 @@ If the web panel opens, the service is running. We recommend setting a login pas
 You can turn on **start at login** in Web panel → System settings (starts automatically when you sign in to Windows; Windows only). There is no need to create a scheduled task by hand.
 
 ## Upgrading
+
+### App updates
+
+Open **System settings → Software Updates** in the [native App](/en/guide/app). Choose the version to check based on the package you installed.
+
+| Installation | What gets updated |
+| --- | --- |
+| Android or macOS bundle | The client and built-in core update together. The **built-in core version** determines availability. The client has its own version number |
+| Standalone client (including Android remote), or the Windows or Linux App | Client updates use the App version. Check the separate core under **Core Update** |
+| Connection to a remote core | **Core Update** acts on the selected server. Updating the local App leaves the remote core unchanged |
+
+Stable releases compare `major.minor.patch` first. The build numbers in parentheses break ties only if both are valid. For example, `3.0.8(0)` is newer than `3.0.7(1)`. If the built-in core version is unavailable, wait for the local core to start and check again.
+
+If a download fails and **Download in browser** appears, tap it to open the URL with the download source already applied. No mirror prefix is needed. Open the downloaded package and follow the system installer.
 
 ### Automatic updates from the web panel
 

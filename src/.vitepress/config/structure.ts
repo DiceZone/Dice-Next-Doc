@@ -20,6 +20,7 @@ export const SECTIONS: Section[] = [
       { text: t('概览', '概覽', 'Overview', '概要'), link: '/index' },
       { text: t('安装部署', '安裝部署', 'Installation', 'インストール'), link: '/install' },
       { text: t('快速开始', '快速開始', 'Quick Start', 'クイックスタート'), link: '/quickstart' },
+      { text: t('App 使用指南', 'App 使用指南', 'App Guide', 'アプリの使い方'), link: '/app' },
       { text: t('部署与运维', '部署與維運', 'Deployment & Operations', 'デプロイと運用'), link: '/deploy' },
       { text: t('数据迁移', '資料遷移', 'Data Migration', 'データ移行'), link: '/migration' },
       { text: t('常见问题 FAQ', '常見問題 FAQ', 'FAQ', 'よくある質問 FAQ'), link: '/faq' },

@@ -2,6 +2,12 @@
 
 **Web panel → Data → Groups** manages each group the bot is in, as a "list + details".
 
+## Group details in the App
+
+In **Data → Groups**, search by group name or ID and distinguish active groups from groups the bot has left. Select a group to change its settings, view members, manage plugins and group memory, or find its logs and files.
+
+For QQ Official Bot, select an account bound to the group. Open **Announcements** in group administration to page through available announcements. When you open the message menu in chat, the App checks recall eligibility. The bot must have received the ordinary member's message in this group less than 120 seconds ago and have permission to recall other users' messages. The core checks again on confirmation. See the [QQ Official API](/en/develop/qq-official-api).
+
 ## Group List
 
 - Two tabs: **Active groups / Left groups**. By default the list is on the left and the details on the right; the display buttons can still switch to cards / table. Supports search (group name / group ID / note) and filtering by adapter account.

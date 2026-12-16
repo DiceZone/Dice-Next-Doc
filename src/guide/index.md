@@ -20,12 +20,13 @@ Dice!Next 是 Dice! 的全新重构版本，从原有的 CoolQ 单体 DLL 架构
 | <Icon name="puzzle" />扩展生态 | 兼容原版 Dice! Lua mod 与海豹 SealDice JS 插件，规则包一键导入 |
 | <Icon name="bot" />AI 增强 | 可选接入大模型：回复润色、翻译、对话、NPC 扮演、工具调用 |
 | <Icon name="package" />解压即用 | Windows 包自带运行库，双击启动，托盘常驻，开机自启 |
-| <Icon name="zap" />热加载 | 配置变更自动生效；面板改设置即时保存 |
+| <Icon name="zap" />热加载 | 多数开关即时生效，编辑表单按页面提示保存 |
 
 ## 快速导航
 
 - [安装部署](/guide/install) — 下载、运行与升级
 - [快速开始](/guide/quickstart) — 5 分钟上手 Dice!Next
+- [App 使用指南](/guide/app) — 连接核心、自定义常用操作、在手机和电脑上管理骰娘
 - [数据迁移](/guide/migration) — 从旧版 Dice! 迁移数据
 - [部署与运维](/guide/deploy) — 长期运行、备份与安全
 - [故障排查](/guide/troubleshooting) — 打不开 / 连不上 / 闪退怎么办

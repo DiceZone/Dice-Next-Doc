@@ -1,6 +1,9 @@
 # Performance
 
-Open **System settings → Performance** in the web panel or App. If an action caused a slowdown, select **10 minutes**, then hover over or touch a chart to compare readings before and after the action. Switch to **30 or 60 minutes** to see whether usage fell again. Peaks cover only the selected interval.
+Open **System settings → Performance** and inspect the charts before and after a slowdown. Each peak covers only samples in the displayed interval.
+
+- **Web panel** offers the last 10, 30 or 60 minutes. Start with the short view, then widen the interval to see whether usage fell again.
+- **[Native App](/en/guide/app)** shows the last 60 minutes. A process that started less than an hour ago has a shorter history.
 
 ## Identify the device
 
@@ -8,9 +11,19 @@ Open **System settings → Performance** in the web panel or App. If an action c
 - **Core process** shows resident memory (RSS) and process swap where available.
 - **App on this device** appears only in the native client. Local readings stay on this device even when the core is remote. Adding RSS across processes can count shared pages twice.
 
-Select **Hardware** at the top of **Performance** to see the host OS, CPU model and core count, memory, swap, file system and free space on the database volume. Unavailable details are hidden. When the core is remote, **Local browser** describes the device running the web panel. Its reported logical processor count, memory estimate and screen details stay on that device.
+Select **Hardware** at the top of the web page or the bottom of the App page to see the host OS, CPU model and core count, memory, swap, file system and free space on the database volume. Unavailable details are hidden. When the core is remote, **Local browser** describes the device running the web panel. Its reported logical processor count, memory estimate and screen details stay on that device.
 
 On the web dashboard, three pairs of live readings sit above the data volume in the server information card. Core memory shows resident memory above virtual address space. Reserved and mapped regions can make the latter much larger than physical RAM. It does not measure swap use. Disk writes appear above reads, and uploads above downloads. Hover over a reading for its full units.
+
+## Check file sizes and free up space
+
+**Performance → File sizes** shows the core binary and data files separately. Data includes the data, configuration and update download directories, plus any separately configured database files. The disk chart covers the entire partition. When connected to a remote core, scanning and cleanup both run on that host.
+
+Open **Storage management** from Performance or the App’s system settings. Opening the page starts a scan. Select **Scan again** for a fresh list. Each category shows its file count and size. Nothing is selected by default.
+
+You can remove program logs older than seven days, temporary group downloads older than one hour, and temporary image exports and incomplete updates older than 24 hours. Keep any logs needed for troubleshooting. Databases, backups, session logs, chat and session images, and complete update packages are preserved.
+
+Select categories, review the estimated space, then choose **Clear selected** and confirm. Deletion is permanent. If the list changes, review it and select again. Restricted administrators have read-only access. If prompted, update the connected core first.
 
 ## Read the charts
 
@@ -33,4 +46,8 @@ The core and App each take a sample about every 5 seconds from startup and keep 
 
 **0** is a measured zero. **—** means no reading is available. On Linux and Android, process swap uses `VmSwap` for private anonymous pages and may include zRAM. Windows shows system paging file usage. macOS lists compressed memory separately. Process swap is unavailable on Windows and macOS.
 
-Note the time, action and process peak, then check **System settings → Error logs** in the App for matching entries. Take a screenshot before restarting if you need to keep a chart.
+## Download a diagnostic report in the App
+
+1. Note what you did, the time of the slowdown and your time zone. **Before restarting**, scroll to the bottom of Performance, tap **Download performance history** and save `DiceNext-performance-*.html`.
+2. Open the report offline in a browser. Compare the core and App versions, actual sampling intervals, trends, averages, peaks and peak times. Expand the details for individual samples. Times are in **UTC**. Hardware details depend on what the system provides.
+3. Download matching logs separately under **System settings → Error logs**. Review the device details and remove passwords, keys and session data from logs before sharing.

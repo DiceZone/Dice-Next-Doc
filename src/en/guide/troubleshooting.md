@@ -6,6 +6,8 @@ When something goes wrong, work through this page in order. When reporting a pro
 
 ## Find the Logs First
 
+In the **native App**, open **System settings → Error logs** to download or delete local error logs. Save the files you need first. For slowdowns, download the HTML diagnostic report from [Performance](/en/manage/performance) before restarting. For a remote core, also check the following logs on the server.
+
 | Content | Location |
 |------|------|
 | Runtime log | `data/logs/app/dice-<startup timestamp>-<process ID>_<date>.log` (a new file for every launch, split automatically at midnight) |

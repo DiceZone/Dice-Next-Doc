@@ -34,7 +34,7 @@ features:
     details: '相容原版 Dice! 的 Lua mod 與 SealDice 風格的 JS 插件；規則包用一個 zip 分發規則、幫助與卡模板，在面板中一鍵啟停。'
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>'
     title: 'AI 智慧（可選）'
-    details: '按用途為回覆、決策、潤色、翻譯等分配模型，支援負載均衡與失敗切換；提供對話記憶、知識庫檢索、真實擲骰工具、NPC 扮演以及影像與語音識別。預設關閉。'
+    details: '按用途為回覆、決策、潤色、翻譯等分配模型，支援負載均衡與失敗切換；提供對話記憶、知識庫檢索、真實擲骰工具、NPC 扮演以及影像與語音辨識。預設關閉。'
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>'
     title: '現代管理面板'
     details: '在網頁中統一管理適配器、群組、玩家、許可權、通知、定時任務與備份；支援設定全域性搜尋、指令測試臺，並可開放 MCP 服務。'

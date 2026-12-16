@@ -20,12 +20,13 @@ Dice!Next is a complete rewrite of Dice!. The original single-DLL CoolQ plugin h
 | <Icon name="puzzle" />Extension ecosystem | Compatible with original Dice! Lua mods and SealDice JS plugins; rule packs import in one step |
 | <Icon name="bot" />AI enhancements | Optionally connect a large language model for reply polishing, translation, conversation, NPC role-play and tool calling |
 | <Icon name="package" />Unzip and run | The Windows package ships its runtime libraries: double-click to start, stays in the system tray, can start with Windows |
-| <Icon name="zap" />Hot reload | Configuration changes take effect automatically; settings changed in the panel are saved immediately |
+| <Icon name="zap" />Hot reload | Most switches apply immediately. Save forms as indicated on the page |
 
 ## Quick Links
 
 - [Installation](/en/guide/install): download, run and upgrade
 - [Quick Start](/en/guide/quickstart): get going with Dice!Next in 5 minutes
+- [App Guide](/en/guide/app) — Connect to a core, customize quick actions and manage the bot on mobile or desktop
 - [Data Migration](/en/guide/migration): migrate data from the original Dice!
 - [Deployment & Operations](/en/guide/deploy): long-term operation, backups and security
 - [Troubleshooting](/en/guide/troubleshooting): what to do when the bot won't open, won't connect or crashes

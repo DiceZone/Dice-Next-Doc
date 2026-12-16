@@ -555,6 +555,24 @@
     ]
   },
   {
+    "cmd": ".authorize",
+    "title": {
+      "zh-Hans": "群使用许可",
+      "zh-Hant": "群使用許可",
+      "en": "Group access requests",
+      "ja": "グループの利用許可"
+    },
+    "category": "权限",
+    "sources": [
+      "Dice!Next"
+    ],
+    "example": ".authorize / .authorize 123456 / .authorize revoke 123456",
+    "descKey": "group_license.usage",
+    "replyPrefixes": [
+      "group_license."
+    ]
+  },
+  {
     "cmd": ".ob",
     "title": {
       "zh-Hans": "旁观",

@@ -1,5 +1,10 @@
 # Files & Image Resources
 
+In the App, choose an image source under **Data → File Management**.
+
+- **Image Resources** manages files on the selected core. The directories and backup rules below apply here.
+- **Official bot images** manages QQ Official Bot images. Choose the account before previewing an image or copying its reference. **Advanced Replies → [Cards & Buttons](/en/manage/cards-buttons) → Image materials** uses the same account library. Check existing replies for references before deleting an image.
+
 Entry: **Data → Files → Image resources**.
 
 The file list only shows the name, path, size and modification time, without loading thumbnails. Click "Preview" when you want to see an image; "Copy image code" gives code you can use directly in replies, roll texts, decks and so on.

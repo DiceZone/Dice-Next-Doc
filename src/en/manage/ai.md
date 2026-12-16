@@ -1,5 +1,27 @@
 # AI
 
+## Settings in the App
+
+Choose a page under **AI**. Tap an entry on a phone or switch categories within the page on wider screens.
+
+| Page | Tasks |
+| --- | --- |
+| Models & Routing | Enable AI. Set up **Providers → Models → Usage routing** in order and assign models to chat, vision and other uses. Shared request settings are under **Global parameters** |
+| Chat Settings | Configure chat triggers, image recognition, speech recognition and memory settings separately |
+| NPC Roles | Create or edit characters and their trigger words |
+| Tools & Access | Configure tool calls and the access allowlist |
+| Memory | Manage existing short-term memory, long-term memory and group aliases. To change how future memories are created, open **Chat Settings → Memory settings** |
+| Knowledge Base | Edit entries, adjust retrieval settings and test what a query finds |
+| Polish & Translate | Set up reply polishing and translation separately |
+
+### Save changes and restore prompts
+
+Most individual switches and choices apply immediately. Sliders submit when released. Save keys, prompts and forms with a Save button explicitly. Changing a switch leaves text drafts untouched.
+
+When a prompt inherits the core default, the editor displays the full default text. Edit it and save to customize it. To follow the core's defaults again, choose **Restore default prompt**, review the text and save the page. Future default changes will then apply automatically.
+
+## Settings in the web panel
+
 **Web panel → AI** configures conversation, NPCs, knowledge, polishing, translation, vision and speech. Switches outside Models save immediately. Save text and parameter changes on the current page; drafts on other pages are not submitted. Knowledge is enabled by default, while explicit opt-outs are preserved and the AI master switch still applies.
 
 Separate chat keywords, translation keywords, and NPC triggers with either kind of comma, for example `hello, help，roll`. When you leave a page with unsaved changes, choose **Keep editing** to return to your draft or **Discard changes** to restore the last saved settings.

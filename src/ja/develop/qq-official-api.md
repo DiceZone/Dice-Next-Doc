@@ -43,6 +43,8 @@ GET は現在のアカウントが対応する `actions` と `capabilities` を�
 | 機能 | アクション |
 | --- | --- |
 | グループ情報、メンバー、ボットの役割 | `qq_group_info`、`qq_bot_state`、`qq_group_members`、`qq_group_member` |
+| ボットの友達の基本情報 | `qq_user_info` |
+| グループのお知らせ | `qq_group_announces` |
 | ミュート | `qq_get_mute`、`qq_set_mute` |
 | 参加の承認 | `qq_join_requests`、`qq_approve_join` |
 | 自動承認のポリシー | `qq_list_join_strategies`、`qq_create_join_strategy`、`qq_update_join_strategy`、`qq_delete_join_strategy`、`qq_execute_join_strategy`、`qq_update_join_whitelist` |
@@ -53,11 +55,49 @@ GET は現在のアカウントが対応する `actions` と `capabilities` を�
 | グローバルメニュー | `qq_get_menu`、`qq_set_menu` |
 | コマンドパネル | `qq_list_panels`、`qq_create_panel`、`qq_get_panel`、`qq_update_panel`、`qq_delete_panel`、`qq_panel_target` |
 | リッチメディアと分割アップロード | `qq_media_files`、`qq_upload_prepare`、`qq_upload_part_finish` |
-| Markdown の画像素材 | `qq_material_prepare`、`qq_material_complete`、`qq_material_list`、`qq_material_delete` |
+| Markdown の画像素材 | `qq_material_upload`、`qq_material_prepare`、`qq_material_complete`、`qq_material_list`、`qq_material_pin`、`qq_material_delete` |
 | チャンネルとボットのプロフィール | `qq_me`、`qq_my_guilds`、`qq_guild`、`qq_guild_channels`、`qq_create_channel`、`qq_channel`、`qq_update_channel`、`qq_delete_channel`、`qq_gateway` |
 | インタラクションへの応答 | `qq_interaction` |
 
 基本のパラメーターには `groupId`、`userOpenId`、`memberOpenId`、`strategyId`、`panelId`、`guildId`、`channelId`、`interactionId`、`messageId` などの項目を使います。プラットフォームの設定全体を送る必要があるアクション（メニュー、パネル、ポリシー、ストリーミングのメッセージ、メッセージ、アップロード）は、公式ドキュメントのオブジェクトを `params.body` で送ります。プラットフォームの範囲、権限、頻度制限、項目の制限は引き続き有効です。
+
+### 友達の情報とグループのお知らせ
+
+以下の友達情報、お知らせ、メンバーのメッセージの取り消しは、コアのメインブランチ（`api_level = 4`）で対応しています。コア `v3.0.9`（`api_level = 3`）では利用できません。
+
+まずアダプターの `actions` を取得し、一覧にある汎用アクションだけを使用してください。取得できる情報はアカウントの権限によります。
+
+- `qq_user_info` に `params.userOpenId` を渡すと、ボットの友達のニックネーム、アバター、ボットからのメッセージの受信設定を取得できます。グループ内の情報は `qq_group_member` で取得します。
+- `qq_group_announces` には `params.groupId` を渡します。`limit`（既定 10、最大 50）と前ページの `cursor` は任意です。グループ管理 API の `section=announces` でも取得できます。
+
+```json
+{ "action": "qq_group_announces", "params": { "groupId": "GROUP_OPENID", "limit": 10 } }
+```
+
+### グループメンバーのメッセージの確認と取り消し
+
+メンバーのメッセージを取り消すにはグループ管理 API を使います。`qq_check_recall` と `qq_recall_member` はアダプター内部のアクション名です。`{groupId}` はグループのレコード ID、`BOT` は選択したアダプター ID、`GROUP_OPENID` はそのアカウントのグループの接続先 ID、`MSG_ID` はプラットフォームのメッセージ ID に置き換えます。
+
+```http
+GET /api/groups/qq_official/{groupId}/qq-official-admin?section=recallCheck&adapterId=BOT&endpointId=GROUP_OPENID&messageId=MSG_ID
+```
+
+確認では `data.can_recall_member` で取り消しの可否だけを取得します。ボットに `recall_others_message` 権限があり、このグループで一般メンバーのメッセージを受信してから 120 秒未満である必要があります。送信者の役割を確認できない場合や期限切れの場合は中止します。
+
+ユーザーの確認後、同じパスに次の項目を直接 POST します。コアは条件を再確認します。ボット自身のメッセージには `qq_recall` に対応する `action: "recall"` を使います。
+
+```json
+{
+  "action": "recallMember",
+  "adapterId": "BOT",
+  "endpointId": "GROUP_OPENID",
+  "messageId": "MSG_ID"
+}
+```
+
+### グループメッセージへの返信回数
+
+同じグループメッセージを使うグループ内の返信と個別返信は `msg_seq` を共有します。アダプターが割り当てる番号は 1～50 です。6～50 回目を利用できるかは QQ が開発者の資格に応じて判断します。上限超過の応答を受けると、そのメッセージの利用を停止します。
 
 ### グローバルメニューとパネル
 
@@ -75,6 +115,7 @@ GET は現在のアカウントが対応する `actions` と `capabilities` を�
 | `qq_material_prepare` | `body: { file_name, file_size, content_type, md5, sha1 }` | アップロードを申請し、`upload_id` と `presigned_url` を返す |
 | `qq_material_complete` | `body: { upload_id, md5 }` | アップロードを確定し、素材の参照を得る |
 | `qq_material_list` | 任意の `cursor` | このアカウントの素材をページごとに一覧表示 |
+| `qq_material_pin` | `imageId` は必須、`url` と `source` は任意 | 当該アカウントのローカル素材索引に登録または更新します。出所の既定値は `manual` です。画像のアップロードや送信は行わず、QQ 側の有効期限も変わりません |
 | `qq_material_delete` | `imageId` | 指定した素材を削除 |
 
 呼び出し側は prepare と complete のあいだに、プラットフォームが返した署名付きのアドレスへ、申請時の Content-Type でファイルのバイナリを PUT します。このアップロードには QQ の AccessToken を付けません。`qq_material_upload` はサーバーがこの 3 段階を自動で行い、プラットフォームが返した HTTPS の COS のアップロード先だけを受け付け、呼び出し側が指定する任意のアップロード先の URL は受け付けません。

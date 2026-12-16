@@ -87,6 +87,10 @@ Dice!Next 採用插件式適配器架構。請在 [管理面板 → 適配器管
 
 好友新增事件 `FRIEND_ADD` 本身沒有暱稱欄位。若已有相同 OpenID 的暱稱，或平臺提供的 `union_openid` 對應已有暱稱，通知可直接複用；首次出現且沒有任何已知名稱時仍顯示未知使用者。統一標識僅用於複用名字，不自動繫結賬號、合併人物卡或共享許可權。
 
+對於機器人的好友，核心還可以在後臺通過 `GET /v2/users/{user_openid}/info` 補充資料。介面返回的暱稱、頭像和主動訊息接收設定取決於平臺授權。管理端可在適配器支援時呼叫 [`qq_user_info`](/zh-hant/develop/qq-official-api)。
+
+同一條群訊息觸發的群內回覆與借用它的私聊回覆共享額度。第 6 至 50 次能否傳送取決於 QQ 對開發者資格的判定，達到平臺上限後會停止使用該訊息。群公告與成員訊息撤回的操作條件見[群組管理](/zh-hant/manage/groups)。
+
 群名稱通過 `GET /v2/groups/{group_openid}/info` 的 `group_name` 獲取，並持久儲存到群資料。群資訊、成員列表和成員詳情介面需要平臺白名單許可權；未獲許可權時會返回 `11253`。查詢在後臺進行，失敗保留舊名稱並退避重試，不阻塞訊息等待暱稱，也不把部分名單當作完整名單。
 
 介面依據：[群訊息事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_message_create.html)、[好友新增事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/friend_add.html)、[群資訊](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_info.get.html)、[成員列表](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_members.get.html)、[成員詳情](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_members_member_openid.get.html)。
