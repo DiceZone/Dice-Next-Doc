@@ -3,6 +3,12 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.1.1",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.1",
+      "published_at": "2026-12-16T20:48:31Z",
+      "body": "相较于 [v3.1.0](https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.0)，本次包含以下改动。\n\n## 新增功能\n\n- 存储管理支持清理旧程序日志、过期的群文件下载与图片导出临时文件，以及未完成的更新下载。文件清单变化时需重新确认。（[主程序 · d8286dc](https://github.com/DiceZone/Dice-Next/commit/d8286dc53acbe4a9542960dc9627a7941de49806)）\n- App 的性能统计增加文件占用，宽屏侧栏展开新分组时自动收起上一组。（[主程序 · d8286dc](https://github.com/DiceZone/Dice-Next/commit/d8286dc53acbe4a9542960dc9627a7941de49806)）\n- 在性能统计中查看核心程序与数据文件占用，打开存储管理可分项检查文件数量、大小和可释放空间。（[WebUI · 3086db1](https://github.com/DiceZone/Dice-Next-WebUI/commit/3086db1773e29084d2f5e2a7a672454d09145f00)）\n\n## 问题修复\n\n- 修复 App 数据统计页遇到在线历史时间格式不兼容时无法显示、窄屏图表溢出的问题。（[主程序 · d8286dc](https://github.com/DiceZone/Dice-Next/commit/d8286dc53acbe4a9542960dc9627a7941de49806)）\n- Android 同时运行 App 和 WebView 版时，App 跟随自身核心的实际端口，切回前台时同步更新连接列表。（[主程序 · d8286dc](https://github.com/DiceZone/Dice-Next/commit/d8286dc53acbe4a9542960dc9627a7941de49806)）\n- 恢复 Android 横屏内容区顶部圆角和与侧栏连通的背景，适配挖孔屏与手势区域。（[主程序 · d8286dc](https://github.com/DiceZone/Dice-Next/commit/d8286dc53acbe4a9542960dc9627a7941de49806)）"
+    },
+    {
       "tag_name": "v3.1.0",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.0",
       "published_at": "2026-12-16T04:26:15Z",
@@ -25,12 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.7",
       "published_at": "2026-12-14T04:07:56Z",
       "body": "相较于 [v3.0.6](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.6)，本次包含以下改动。\n\n## 新增功能\n\n- 提供进程内存、交换空间、负载与磁盘网络历史采样（[主程序 · 4f81548](https://github.com/DiceZone/Dice-Next/commit/4f815483e87a85309811c56c500565552bd24858)）\n- 在系统信息快照中提供核心进程虚拟内存用量（[主程序 · fb9c329](https://github.com/DiceZone/Dice-Next/commit/fb9c329c663e37423b6e2f9540c7c2818853b634)）\n- 新增性能统计页面与系统和核心进程历史曲线（[WebUI · 963b7f1](https://github.com/DiceZone/Dice-Next-WebUI/commit/963b7f151385096971f45947a6b79561cc3c686b)）\n- 补充运行概览实时读数并同步性能统计排序和硬件信息页（[WebUI · fbd25ff](https://github.com/DiceZone/Dice-Next-WebUI/commit/fbd25ffcbf2c0490ae0baa63ea213f02baa2b2fc)）\n\n## 其他改进\n\n- style\\(webui\\): 按 Biome 格式整理性能统计与运行概览测试（[WebUI · 6652206](https://github.com/DiceZone/Dice-Next-WebUI/commit/66522063d689a24d8bbfdc2b1a4f51f845c477df)）"
-    },
-    {
-      "tag_name": "v3.0.6",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.6",
-      "published_at": "2026-12-11T21:27:23Z",
-      "body": "相较于 [v3.0.5](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.5)，本次包含以下改动。\n\n## 新增功能\n\n- 心跳带上设备信息（系统、CPU 架构、是否在容器里）（[主程序 · d6a9644](https://github.com/DiceZone/Dice-Next/commit/d6a9644fc537f99f1121cb3135de8cf4f3544405)）\n- 增加名片自动同步默认设置并修复 DND 属性读取（[主程序 · 08a226c](https://github.com/DiceZone/Dice-Next/commit/08a226c45d0de6574baa0f4dc01929e2ce818b22)）\n- App 契约加入群名片自动同步开关接口，API 等级升到 2（[主程序 · dd5f3ff](https://github.com/DiceZone/Dice-Next/commit/dd5f3ff090b6e57312da3528d93d8baf624bc853)）\n- 增加默认自动同步群名片开关（[WebUI · 452f8b3](https://github.com/DiceZone/Dice-Next-WebUI/commit/452f8b398423891fd711f6f276850e8c528f2953)）\n\n## 其他改进\n\n- style\\(webui\\): 按 Biome 格式整理群名片自动同步开关的测试（[WebUI · 441a14f](https://github.com/DiceZone/Dice-Next-WebUI/commit/441a14f027bde86cbedb37268d8d957ea2d4cf67)）"
     }
   ]
 }
