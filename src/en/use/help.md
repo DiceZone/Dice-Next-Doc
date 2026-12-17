@@ -38,7 +38,8 @@ DND 钱币支持 pp/gp/ep/sp/cp，扣款自动换开。
 
 Each of the four interface languages maintains its own copy of these texts, and switching language (see `.lang` below) switches the help language as well.
 
-- Entries support **fuzzy matching**: a single match is shown directly; several candidates are listed for you to choose from; nothing found gives a notice.
+- Exact titles take priority, followed by prefixes and contiguous substrings. If none match, the bot compares shared words, characters and adjacent pairs, suggesting up to five topics. A single high-confidence match opens directly with its title shown.
+  For example, if the current help library includes “Demon Banish” and “Banish a Demon”, try `.help Banish Demon`. Send one of the suggested commands to open the topic. Suggestions respect the group’s help scope.
 - Help sources (gathered into the unified registry, with duplicate names removed automatically):
   1. **Built-in** command descriptions;
   2. **Custom entries** (including help imported from the old `CustomHelp.json`);

@@ -1346,9 +1346,9 @@
     ],
     "example": ".help / .help ra / .help on / .help off",
     "desc": {
-      "zh-Hans": "查看指令总览，或在内置、规则包、插件和自定义帮助中搜索具体词条。",
-      "zh-Hant": "查看指令總覽，或在內建、規則包、插件和自定義幫助中搜尋具體詞條。",
-      "en": "Show the command overview or search built-in, rule-pack, plugin, and custom help topics."
+      "zh-Hans": "查看指令总览，或搜索内置、规则包、插件和自定义帮助。找不到时会推荐相近词条。",
+      "zh-Hant": "查看指令總覽，或搜尋內建、規則包、插件和自訂幫助。找不到時會推薦相近詞條。",
+      "en": "Show the command overview or search built-in, rule-pack, plugin, and custom help topics. Get suggestions for similar titles when a search misses."
     },
     "replyPrefixes": [
       "help."
