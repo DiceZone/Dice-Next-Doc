@@ -642,7 +642,11 @@
       "log.off",
       "log.ended",
       "log.exists",
-      "log.resumed"
+      "log.resumed",
+      "log.already_on",
+      "log.halted",
+      "log.status",
+      "log.paused_status"
     ],
     "replyExamples": {
       "log.new": ".log new",
@@ -650,7 +654,11 @@
       "log.off": ".log off",
       "log.ended": ".log end",
       "log.exists": ".log new",
-      "log.resumed": ".log on 上次日志"
+      "log.resumed": ".log on 上次日志",
+      "log.already_on": ".log on",
+      "log.halted": ".log halt",
+      "log.status": ".log",
+      "log.paused_status": ".log"
     },
     "replyPrefixes": [
       "log."

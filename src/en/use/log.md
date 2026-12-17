@@ -54,6 +54,21 @@ Subcommands without a name act on the group's most recent log.
 
 A group can only have one log in progress at a time; if a session goes wrong and you don't want to keep it, stop it with `.log halt`.
 
+### Custom log replies
+
+Search for `log_name` in the reply editor, open a log reply and select **Insert variable**. The following variables work when starting, resuming, pausing, ending or checking a log.
+
+| Variable | Meaning | Example |
+| --- | --- | --- |
+| `{log_name}` | Session title, generated if left blank | Chapter One |
+| `{log_id}` | Local log ID, distinct from the cloud viewing code | 128 |
+| `{nick}` | Nickname of the person issuing the command | Robin |
+| `{count}` | Number of messages recorded | 36 |
+
+For example, use `{nick} paused “{log_name}” after {count} messages.` To show the log name every time recording resumes, edit both `log.on` and `log.resumed`. The latter applies when the bot can quote the pause message.
+
+Existing templates keep the original meaning of `{name}`. It refers to the log title when starting, resuming or checking status, and to the operator’s display name when pausing or ending. Importing legacy `strLogNew`, `strLogOn` or `strLogOff` converts `{game.log_name}` to `{log_name}`.
+
 ## What Gets Recorded
 
 Whether recording happens is decided together by **the group master switch, the log feature switch and the log session state**. `.bot off` or `.bot log off` stop recording and the timer while keeping the session; after turning them back on, a log that was in progress continues recording, but a log paused by hand with `.log off` doesn't resume automatically. Messages sent while it was off are never added afterwards, and full disabling and blacklist restrictions still apply.
