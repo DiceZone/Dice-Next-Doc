@@ -19,7 +19,8 @@ jobs:
           ref: main
       - uses: actions/setup-node@v4
         with:
-          node-version: '26.12.x'
+          node-version: '26.x'
+          check-latest: true
       - name: Refresh complete published releases
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,5 +1,5 @@
 // CI follows the latest Node 26 release, but must never accept an old cached
-// runtime below the October 2026 security release. Keep this dependency-free.
+// runtime below the December 2026 security release. Keep this dependency-free.
 // The docs hosting platform only offers Node 24 (up to 24.18), so the 24 LTS
 // line is accepted from 24.18.0 as well.
 import { readFileSync } from 'node:fs';
