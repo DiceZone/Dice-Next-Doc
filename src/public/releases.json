@@ -3,6 +3,12 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.1.3",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.3",
+      "published_at": "2026-12-19T05:21:12Z",
+      "body": "相较于 [v3.1.2](https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.2)，本次包含以下改动。\n\n## 问题修复\n\n- 修复 .rx 心理学暗骰未优先显示被检定者人物卡名的问题（[主程序 · c31cb48](https://github.com/DiceZone/Dice-Next/commit/c31cb486154c77dd488617ece4da9aa216b37fbd)）\n- 统一本人掷骰与代骰的角色取名、属性读取和暗骰回执（[主程序 · 12cce6f](https://github.com/DiceZone/Dice-Next/commit/12cce6f30c9ec8bdcb465938db10e677a5435f76)）"
+    },
+    {
       "tag_name": "v3.1.2",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.2",
       "published_at": "2026-12-17T16:37:27Z",
@@ -25,12 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.9",
       "published_at": "2026-12-14T21:29:48Z",
       "body": "相较于 [v3.0.8](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.8)，本次包含以下改动。\n\n## 问题修复\n\n- 本次发布 3.0.9 是为了解决 3.0.7 无法正常升级的问题。部分 Android 和 macOS 一体包明明有新版却仍显示“已是最新”，现在可以从「系统设置 → 软件更新」直接升级到 3.0.9。（[主程序 · 482e667](https://github.com/DiceZone/Dice-Next/commit/482e667491379a31657a97b345b0e6dac08f959d)）\n- 安装包内的核心与更新清单均使用 3.0.9（构建号 1），避免因构建号不一致而重复更新。升级后，一体包会先比较核心版本号，版本号相同时再比较构建号。（[主程序 · 482e667](https://github.com/DiceZone/Dice-Next/commit/482e667491379a31657a97b345b0e6dac08f959d)）"
-    },
-    {
-      "tag_name": "v3.0.8",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.8",
-      "published_at": "2026-12-14T13:00:33Z",
-      "body": "相较于 [v3.0.7](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.7)，本次包含以下改动。\n\n## 新增功能\n\n- 隐藏 Android 核心不可用性能读数与空曲线并补充提示（[WebUI · f9e64eb](https://github.com/DiceZone/Dice-Next-WebUI/commit/f9e64eb7e362b6975d89b6ae93de2676e8a9aed5)）"
     }
   ]
 }
