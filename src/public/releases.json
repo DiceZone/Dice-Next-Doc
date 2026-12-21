@@ -3,6 +3,12 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.1.4",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.4",
+      "published_at": "2026-12-21T19:19:49Z",
+      "body": "相较于 [v3.1.3](https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.3)，本次包含以下改动。\n\n## 新增功能\n\n- OneBot 发言经平台确认后才记入聊天窗口，面板发送可查询确认结果（[主程序 · 946bfd6](https://github.com/DiceZone/Dice-Next/commit/946bfd6f1b4b29ba29cba536dbaa63b556a13db5)）\n- 新增诊断包接口，供 App 错误日志页导出（[主程序 · 20a0070](https://github.com/DiceZone/Dice-Next/commit/20a0070cfd4f014d55e799bbf19fca4486b7b81d)）\n- 增加玩家反馈指令、开发团队收件服务与修复通知（[主程序 · 699d08e](https://github.com/DiceZone/Dice-Next/commit/699d08e762ae443e6e2aa68158b1ca578a93f100)）\n- 增加反馈收件箱与转交开发团队的预览操作（[WebUI · 9aad814](https://github.com/DiceZone/Dice-Next-WebUI/commit/9aad8145eb36440c7b9ae04a8554654a17002620)）\n\n## 问题修复\n\n- 面板发送放宽确认等待，并记录骰娘账号在其他客户端发的消息（[主程序 · 7a54f62](https://github.com/DiceZone/Dice-Next/commit/7a54f6228e9e14e56fdf63a3dbf77c4c6852a1ae)）\n- 服务器拒收的反馈不再无限重试，按语言转达修复通知（[主程序 · 9278109](https://github.com/DiceZone/Dice-Next/commit/92781099b16256a70d9de2a83b6bb74a3b3b2eca)）\n\n## 其他改进\n\n- 移除独立反馈服务和发版回调，保留客户端接口（[主程序 · 4e73203](https://github.com/DiceZone/Dice-Next/commit/4e732035604366fad10f6b3e45a73e62c9d97848)）"
+    },
+    {
       "tag_name": "v3.1.3",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.3",
       "published_at": "2026-12-19T05:21:12Z",
@@ -25,12 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.0",
       "published_at": "2026-12-16T04:26:15Z",
       "body": "相较于 [v3.0.9](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.9)，本次包含以下改动。\n\n## 新增功能\n\n- 同步官方群权限和公告，支持成员消息撤回与群回复额度（[主程序 · faa08d4](https://github.com/DiceZone/Dice-Next/commit/faa08d4a3eb5adf945ab84cf9879b003a9e92d1d)）\n- 接入官方「获取用户基本信息」（[主程序 · 9b561ff](https://github.com/DiceZone/Dice-Next/commit/9b561ffff1aa0fa7efd654b20adbca33d981e900)）\n- 补充 App 契约中的 AI、人设、模板、帮助、OpenOPQ 与群组端点（[主程序 · 3fd9703](https://github.com/DiceZone/Dice-Next/commit/3fd970378d6aa29663bce3b646e514b334f5414f)）\n\n## 问题修复\n\n- 启动横幅显示实际版本并更新字符画与英文标语（[主程序 · 4a0c42e](https://github.com/DiceZone/Dice-Next/commit/4a0c42e61e51020148c8a0dfe8ab012f92921d6e)）\n- 将逢 9 自动进位版本规则改为 .0（[主程序 · 7ea99b5](https://github.com/DiceZone/Dice-Next/commit/7ea99b5c05e7ce56e989a1f0414ede46fce68fbf)）\n\n## 其他改进\n\n- style\\(core\\): 将启动横幅改为斜切立体的 Dice\\!Next 字符画（[主程序 · c820a24](https://github.com/DiceZone/Dice-Next/commit/c820a24c7ab2e7b7ccfd724cc19ece60555022ac)）"
-    },
-    {
-      "tag_name": "v3.0.9",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.9",
-      "published_at": "2026-12-14T21:29:48Z",
-      "body": "相较于 [v3.0.8](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.8)，本次包含以下改动。\n\n## 问题修复\n\n- 本次发布 3.0.9 是为了解决 3.0.7 无法正常升级的问题。部分 Android 和 macOS 一体包明明有新版却仍显示“已是最新”，现在可以从「系统设置 → 软件更新」直接升级到 3.0.9。（[主程序 · 482e667](https://github.com/DiceZone/Dice-Next/commit/482e667491379a31657a97b345b0e6dac08f959d)）\n- 安装包内的核心与更新清单均使用 3.0.9（构建号 1），避免因构建号不一致而重复更新。升级后，一体包会先比较核心版本号，版本号相同时再比较构建号。（[主程序 · 482e667](https://github.com/DiceZone/Dice-Next/commit/482e667491379a31657a97b345b0e6dac08f959d)）"
     }
   ]
 }
