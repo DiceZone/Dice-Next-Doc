@@ -315,3 +315,11 @@ There is only one panel interface (the former V2 became the official version, an
 The recorded level controls logs written to the console and files from then on; the home page's "minimum displayed level" only filters records in the current browser. Lowering the displayed level can't bring back DEBUG / TRACE output that was never saved. For the format, plugin sources and message correlation, see [Program logs](/en/manage/dashboard#program-logs).
 
 The settings workspace is split into tabs by function, and saving still follows each item's button or the immediate save notice. For installing the panel as a standalone browser window, see [Installation → Install the Web Panel as an App](/en/guide/install#install-the-web-panel-as-an-app).
+
+## Feedback
+
+In **System settings → Feedback**, filter the connected core's inbox, check unread items, reply, ignore, resolve or delete reports. Remove identifying information before forwarding. Only reviewed content and selected attachments are sent. Relay ordinary team replies yourself. Players can receive a private notification after a tagged fix ships and syncs.
+
+The App can send directly even if the core is offline. Review screenshots, the latest error log and available performance samples from the past hour before sending. Common sensitive text is masked where possible. Mask screenshots yourself. Up to five files, 3 MB total.
+
+Direct access keys stay on the submitting device. Web and forwarded reports are stored by the connected core. Disabling its developer channel does not disable direct App submissions. Local deletion does not recall sent data. Official delivery requires a deployed feedback service.

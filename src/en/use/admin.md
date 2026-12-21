@@ -121,6 +121,17 @@ Forward messages between two chats (cross-group links / listening in; requires t
 .link list / state      → all links / this chat's state
 ```
 
+## Feedback `.feedback`
+
+Send `.fb The bot sometimes stops responding` to the current owner. The report includes your account, display name and source group. M means saved in this core's inbox even if private delivery fails. The existing `.send` command still forwards a message directly.
+
+Use `.fb dev Describe the problem` for developers. Check the text and send `.fb confirm CODE` within five minutes for each new report. D means a developer report. A queued report is still awaiting delivery. The core attaches its build, OS, architecture and adapter version. It does not attach chat history, account or group IDs. Follow-ups go directly to the same recipient.
+
+- DM the same bot with `.fb list` for the last ten reports or `.fb ID` for the status and last six messages.
+- Use `.fb reply ID text` to follow up or `.fb close ID` to close. Owners can reply to M reports in a DM.
+- `.feedback` and `.fb` work interchangeably. Group commands are public. Never send secrets.
+- Disabling the developer channel pauses official deliveries and updates. If DMs cannot be pushed, check from the original account.
+
 ## Messages to the Dice Master `.send`
 
 ```
