@@ -26,7 +26,7 @@
 | 跨群链接 | `conf/LinkList.json` | 新版 `.link` 消息转发：迁入普通 QQ 群之间的 `with/to/from` 链接及暂停状态 |
 | 通知窗口 | `conf/NoticeList.json` | 所选账号的 QQ 私聊/群聊通知及原级别掩码；旧共享窗口可用 `.notice status/off` 管理 |
 | 自定义敏感词 | `conf/CustomCensor.json` | 系统设置中的敏感词拦截：保留 Ignore–Critical 数字等级；有规则时自动启用 |
-| 团务会话 | `user/session/*.json` | 生成随机 16 位团号并记录来源；同源重导复用，早期记录或目录副本需确认衔接，轮盘只恢复剩余池 |
+| 跨群团务 | `user/session/*.json` | 生成随机 16 位团号并记录来源；同源重导复用，早期记录或目录副本需确认衔接，轮盘只恢复剩余池 |
 | 跑团日志 | `user/log/*.txt` 与 session 内日志状态 | 新版日志库：迁入文本记录，恢复进行中 / 暂停 / 已结束状态 |
 
 ::: tip 说明

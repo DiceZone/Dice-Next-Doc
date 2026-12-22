@@ -15,7 +15,7 @@ For QQ Official Bot, select an account bound to the group. Open **Announcements*
 - Group records appear automatically when the bot joins a group or after `.bot` / `.group` has been used, and you can also add one by entering the group ID manually.
 - Shows the group name, group ID, note labels and the bot's role in the group (owner / admin / member).
 - **Last command**: the list, cards, table and details all show the last time a command was actually handled; ordinary chat and custom replies don't count. The all-adapters view summarizes the accounts in a group, while filtering by account shows only that account's record; you can sort by most recently used or longest unused.
-- Old records that only have a date are labeled "date only", and those with no record show "no command record yet"; the time of an upgrade or of opening the page is never treated as a historical command time. Exact times are shown in the browser's local time zone.
+- Old records that only have a date are labeled "date only", and those with no record show "no command record yet"; the time of an upgrade or of opening the page is never treated as a historical command time. Exact times are shown in the time zone chosen in [System Settings](/en/manage/settings).
 - **Enable / disable**: equivalent to a remote `.bot on/off`.
 - **Fully disable / re-enable**: silences a group completely (stronger than `.bot off`: nobody in the group can turn it back on, and it can only be restored from this page).
 
@@ -97,7 +97,7 @@ View the group's session logs (name / creator / start time / last recorded / mes
 - Browse group files and folders (name / size / uploader / upload time).
 - **Download**: downloads directly from the QQ direct link first, keeping the real file name.
 - **Upload**: upload a file to the group (up to 30 MB); it appears in the list after QQ processes it.
-- Requires a connected NapCat / go-cqhttp adapter.
+- Requires a connected protocol client that provides group file APIs, such as NapCat or go-cqhttp.
 
 ### Chat simulator
 
@@ -108,5 +108,5 @@ See the group's messages in real time and send directly, without switching to QQ
 - Messages show **avatars** and sender names (the group card name if there is one; the bot shows the name it was given).
 - Send **text, images and stickers** (uploaded images are saved as local stickers you can send with a click) and **pokes**.
 - Recalled messages are marked "recalled"; quoted messages appear as bubbles; file messages can be downloaded directly.
-- "Fetch history (NapCat)" back-fills older messages; scrolling up isn't interrupted by new messages, and "Back to latest" jumps down in one click.
+- "Fetch history from the protocol client" back-fills older messages; scrolling up isn't interrupted by new messages, and "Back to latest" jumps down in one click.
 - Chat history is saved in `chat.db`, and the retention period is configured in [System settings → Chat history retention](/en/manage/settings).

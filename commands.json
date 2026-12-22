@@ -667,9 +667,9 @@
   {
     "cmd": ".game",
     "title": {
-      "zh-Hans": "团务管理",
-      "zh-Hant": "團務管理",
-      "en": "Game Session"
+      "zh-Hans": "跨群团务",
+      "zh-Hant": "跨群團務",
+      "en": "Cross-group Session"
     },
     "category": "团务",
     "sources": [

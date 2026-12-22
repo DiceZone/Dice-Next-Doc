@@ -265,7 +265,7 @@ QQ/KOOK/Discord 的文本與卡片結構共用實際傳送序列化器，但這�
 | GET / POST | `/api/groups/{platform}/{group}/messages` | 模擬聊天視窗（讀記錄 / 發訊息） |
 | GET | `/api/chat/recent` | 按最近訊息時間倒序返回群聊與私聊。`limit` 預設 100（1–500）；`adapterAccount` 為適配器賬號 ID，在該賬號所在平臺過濾其他已標明來源的賬號記錄，不排除其他平臺或無賬號標記的舊記錄。`data` 是會話陣列；`preview` 為最近訊息摘要，`times` 為最近至多 100 條未撤回入站訊息的 Unix 秒時間戳，可與客戶端已讀時間比較，不是服務端未讀數。 |
 | POST | `/api/groups/{platform}/{group}/poke` | 戳一戳 |
-| POST | `/api/groups/{platform}/{group}/fetch-history` | 拉取歷史訊息（NapCat） |
+| POST | `/api/groups/{platform}/{group}/fetch-history` | 從協議端拉取歷史訊息 |
 | GET | `/api/groups/{platform}/{group}/files` | 群檔案列表 |
 | GET | `/api/groups/{platform}/{group}/file-url` · `/file-download` | 群檔案直鏈 / 代理下載 |
 | POST | `/api/groups/{platform}/{group}/file-upload` | 上傳群檔案 |

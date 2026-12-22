@@ -1,6 +1,6 @@
-# Campaign Management (.game)
+# Cross-group Sessions (.game)
 
-`.game` is the campaign system ported from the original Dice!: "open a game" in a group to create a game area, manage the GM and player lists and campaign variables, and use roulette dice to prevent reroll fishing. All campaign commands only work in **group chats**.
+`.game` is the cross-group session system ported from the original Dice!: "open a game" in a group to create a game area, manage the GM and player lists and campaign variables, and use roulette dice to prevent reroll fishing. All campaign commands only work in **group chats**.
 
 ## Command Overview
 

@@ -218,7 +218,7 @@ Custom tray names are supported since build 926 and saved as `tray_text` in `con
 
 ## Image Settings
 
-- **Image sending**: images inserted in replies are saved as `[img,file=local path]` and converted when sending into embedded base64 (default, works across devices) or an HTTP link (NapCat must be able to reach this machine).
+- **Image sending**: images inserted in replies are saved as `[img,file=local path]` and converted when sending into embedded base64 (default, works across devices) or an HTTP link (the protocol client must be able to reach this machine).
 ### Images in session logs
 
 Select an image source in **Basic settings → Images and data → Image hosting**:

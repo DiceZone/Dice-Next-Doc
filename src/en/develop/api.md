@@ -263,7 +263,7 @@ Documents attached to rule packs keep `source` as `helpdoc:<rule pack>/<doc pack
 | GET / POST | `/api/groups/{platform}/{group}/messages` | Simulated chat window (read records / send messages) |
 | GET | `/api/chat/recent` | Group and private conversations, newest activity first. `limit` defaults to 100 (1–500). `adapterAccount` is an adapter account ID: on its platform, records attributed to another account are filtered out; other platforms and older unattributed records remain. Each entry in `data` has a last-message `preview` and `times`, up to 100 Unix timestamps in seconds for incoming, non-recalled messages. Compare these with the client's last-read time; they are not an unread count. |
 | POST | `/api/groups/{platform}/{group}/poke` | Poke |
-| POST | `/api/groups/{platform}/{group}/fetch-history` | Fetch message history (NapCat) |
+| POST | `/api/groups/{platform}/{group}/fetch-history` | Fetch message history from the protocol client |
 | GET | `/api/groups/{platform}/{group}/files` | Group file list |
 | GET | `/api/groups/{platform}/{group}/file-url` · `/file-download` | Group file direct link / proxied download |
 | POST | `/api/groups/{platform}/{group}/file-upload` | Upload a group file |

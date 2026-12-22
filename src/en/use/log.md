@@ -137,9 +137,9 @@ In the web panel under **Data → Session logs → Log management** you can:
 
 The panel's group management also offers **group file viewing and downloading**, so you can get log files sent during sessions back from there directly.
 
-### Sessions
+### Cross-group sessions
 
-The **Sessions** tab on the same page lists cross-group game sessions, 20 per page:
+The **Cross-group sessions** tab on the same page lists all cross-group game sessions, 20 per page:
 
 - Search by session name, session code, the name / ID of a joined group, GM or player; the search covers all sessions, not just the current page.
 - Sort by status (in-progress sessions first by default), name, code, creation time or number of logs.

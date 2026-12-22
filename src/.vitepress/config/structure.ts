@@ -44,7 +44,7 @@ export const SECTIONS: Section[] = [
       { text: t('规则速查', '規則速查', 'Rules Reference', 'ルール早見'), link: '/rules' },
       { text: t('CoC7 Keeper Companion', 'CoC7 Keeper Companion', 'CoC7 Keeper Companion', 'CoC7 Keeper Companion'), link: '/coc7r' },
       { text: t('娱乐与互动', '娛樂與互動', 'Fun & Interaction', '娯楽と交流'), link: '/fun' },
-      { text: t('团务管理', '團務管理', 'Campaign Management', 'セッション管理'), link: '/game' },
+      { text: t('跨群团务', '跨群團務', 'Cross-group Sessions', 'グループ横断セッション'), link: '/game' },
       { text: t('跑团记录', '跑團記錄', 'Session Logs', 'セッションログ'), link: '/log' },
       { text: t('关键词回复', '關鍵字回覆', 'Keyword Replies', 'キーワード返信'), link: '/reply' },
       { text: t('群管与系统', '群管與系統', 'Group & System Admin', 'グループ管理とシステム'), link: '/admin' },
