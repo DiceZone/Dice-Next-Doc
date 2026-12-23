@@ -3,6 +3,12 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.1.5",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.5",
+      "published_at": "2026-12-22T22:12:30Z",
+      "body": "相较于 [v3.1.4](https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.4)，本次包含以下改动。\n\n## 新增功能\n\n- .fb dev 附带骰娘账号、硬件信息与近期错误日志（[主程序 · 3893fbf](https://github.com/DiceZone/Dice-Next/commit/3893fbfa3b64dc19fbaf41a9f35b9e2bc08bca25)）\n- 旧口令含非标准字符时登录前告知，并可直接更换（[主程序 · e47a81f](https://github.com/DiceZone/Dice-Next/commit/e47a81ffcdc69f2aa576230c8528b03d8a859fc7)）\n- 通知中的用户名与群名以 &lt;&gt; 包裹，查不到时写明未知（[主程序 · d097872](https://github.com/DiceZone/Dice-Next/commit/d0978721f0f07e2113ae95841935808844524163)）\n- App 可使用第三方登录，提示文字统一为密码与跨群团务（[主程序 · c35f8f3](https://github.com/DiceZone/Dice-Next/commit/c35f8f31eda3611c28166411315d3f39c37ae703)）\n- 登录框只收标准字符，旧口令不合规时改为更换口令页（[WebUI · 7123b31](https://github.com/DiceZone/Dice-Next-WebUI/commit/7123b3199a0ea5df48d6bb25682066bb295c4f5a)）\n- 补全项目介绍中的技术栈（[WebUI · 37a5b84](https://github.com/DiceZone/Dice-Next-WebUI/commit/37a5b8448dc1ca4de4088ce657a593995cc77788)）\n\n## 问题修复\n\n- 内置登录下管理员的指令不再误报没有权限（[主程序 · 66cc33b](https://github.com/DiceZone/Dice-Next/commit/66cc33bc6a510669a7d92609a2fa7497c531906c)）\n- 统一面板文案，修正翻译缺失、错译与含义不清的说法（[WebUI · deb8742](https://github.com/DiceZone/Dice-Next-WebUI/commit/deb87423f0c1f3a39adb33aba254aa2cd2f14775)）"
+    },
+    {
       "tag_name": "v3.1.4",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.4",
       "published_at": "2026-12-21T19:19:49Z",
@@ -25,12 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.1",
       "published_at": "2026-12-16T20:48:31Z",
       "body": "相较于 [v3.1.0](https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.0)，本次包含以下改动。\n\n## 新增功能\n\n- 存储管理支持清理旧程序日志、过期的群文件下载与图片导出临时文件，以及未完成的更新下载。文件清单变化时需重新确认。（[主程序 · d8286dc](https://github.com/DiceZone/Dice-Next/commit/d8286dc53acbe4a9542960dc9627a7941de49806)）\n- App 的性能统计增加文件占用，宽屏侧栏展开新分组时自动收起上一组。（[主程序 · d8286dc](https://github.com/DiceZone/Dice-Next/commit/d8286dc53acbe4a9542960dc9627a7941de49806)）\n- 在性能统计中查看核心程序与数据文件占用，打开存储管理可分项检查文件数量、大小和可释放空间。（[WebUI · 3086db1](https://github.com/DiceZone/Dice-Next-WebUI/commit/3086db1773e29084d2f5e2a7a672454d09145f00)）\n\n## 问题修复\n\n- 修复 App 数据统计页遇到在线历史时间格式不兼容时无法显示、窄屏图表溢出的问题。（[主程序 · d8286dc](https://github.com/DiceZone/Dice-Next/commit/d8286dc53acbe4a9542960dc9627a7941de49806)）\n- Android 同时运行 App 和 WebView 版时，App 跟随自身核心的实际端口，切回前台时同步更新连接列表。（[主程序 · d8286dc](https://github.com/DiceZone/Dice-Next/commit/d8286dc53acbe4a9542960dc9627a7941de49806)）\n- 恢复 Android 横屏内容区顶部圆角和与侧栏连通的背景，适配挖孔屏与手势区域。（[主程序 · d8286dc](https://github.com/DiceZone/Dice-Next/commit/d8286dc53acbe4a9542960dc9627a7941de49806)）"
-    },
-    {
-      "tag_name": "v3.1.0",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.0",
-      "published_at": "2026-12-16T04:26:15Z",
-      "body": "相较于 [v3.0.9](https://github.com/DiceZone/Dice-Next/releases/tag/v3.0.9)，本次包含以下改动。\n\n## 新增功能\n\n- 同步官方群权限和公告，支持成员消息撤回与群回复额度（[主程序 · faa08d4](https://github.com/DiceZone/Dice-Next/commit/faa08d4a3eb5adf945ab84cf9879b003a9e92d1d)）\n- 接入官方「获取用户基本信息」（[主程序 · 9b561ff](https://github.com/DiceZone/Dice-Next/commit/9b561ffff1aa0fa7efd654b20adbca33d981e900)）\n- 补充 App 契约中的 AI、人设、模板、帮助、OpenOPQ 与群组端点（[主程序 · 3fd9703](https://github.com/DiceZone/Dice-Next/commit/3fd970378d6aa29663bce3b646e514b334f5414f)）\n\n## 问题修复\n\n- 启动横幅显示实际版本并更新字符画与英文标语（[主程序 · 4a0c42e](https://github.com/DiceZone/Dice-Next/commit/4a0c42e61e51020148c8a0dfe8ab012f92921d6e)）\n- 将逢 9 自动进位版本规则改为 .0（[主程序 · 7ea99b5](https://github.com/DiceZone/Dice-Next/commit/7ea99b5c05e7ce56e989a1f0414ede46fce68fbf)）\n\n## 其他改进\n\n- style\\(core\\): 将启动横幅改为斜切立体的 Dice\\!Next 字符画（[主程序 · c820a24](https://github.com/DiceZone/Dice-Next/commit/c820a24c7ab2e7b7ccfd724cc19ece60555022ac)）"
     }
   ]
 }
