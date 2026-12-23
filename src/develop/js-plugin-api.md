@@ -46,7 +46,7 @@ Dice!Next 内嵌 quickjs-ng 引擎（支持现代 ES 语法与 `async/await`）�
 | `enableExecuteTimesParse` | `false` | 允许解析 `3#指令` 连续执行前缀（次数在 `cmdArgs.specialExecuteTimes`） |
 | `raw` / `checkCurrentBotOn` / `checkMentionOthers` | — | 兼容字段 |
 
-指令匹配为**首词精确匹配**（`.hello world` 匹配 `cmdMap['hello']`）。派发前会先过「按群启停」开关（管理面板群详情 → 插件），被关掉的群不会触发。
+指令按首词匹配（`.hello world` 匹配 `cmdMap['hello']`），省略空格的 `.helloworld` 同样匹配，此时 `cmdArgs.command` 为 `hello`，参数为 `world`。多个指令名都符合时取最长的一个；内置指令、Lua 规则与自定义回复优先于省略空格的写法。派发前会先过「按群启停」开关（管理面板群详情 → 插件），被关掉的群不会触发。
 
 ## 事件钩子
 
@@ -60,7 +60,7 @@ onMessageReceived → 内置指令或 cmd.solve → 清空异步任务 → onCom
 | --- | --- |
 | `ext.onLoad()` | 全部脚本注册完毕、`ext.isLoaded` 设为 `true` 后调用一次 |
 | `ext.onMessageReceived(ctx, msg)` | 每条被接收的消息进入指令处理前调用；它是观察钩子，不会压掉后续内置 / 插件指令 |
-| `ext.onCommandReceived(ctx, msg, cmdArgs)` | 指令求解与其中的 Promise 任务完成后调用；内置指令、JS 指令和已解析但未知的指令都会触发 |
+| `ext.onCommandReceived(ctx, msg, cmdArgs)` | 指令求解与其中的 Promise 任务完成后调用；内置指令、JS 指令和已解析但未知的指令都会触发。`cmdArgs.command` 不含参数，如 `.ra侦查60` 为 `ra` |
 | `ext.onNotCommandReceived(ctx, msg)` | 消息未产生指令、Lua / 因果 / 自定义回复时，作为非指令兜底调用 |
 | `ext.onMessageSend(ctx, msg, flag)` | Dice!Next 的最终回复实际投递后调用；`msg` 是已发送消息 |
 | `ext.onGroupJoined(ctx, msg)` | 骰子自身加入普通群 |
@@ -98,7 +98,7 @@ QQ 官方适配器另外提供互动、订阅授权与其他官方事件的原�
 | 字段 | 说明 |
 | --- | --- |
 | `ctx.player.userId` | 发送者 ID |
-| `ctx.player.name` | 显示名（群名片优先，回退平台昵称） |
+| `ctx.player.name` | 骰娘回复中的称呼：人物卡名 → `.nn` 昵称 → 群名片 → 平台昵称 |
 | `ctx.player.card` | 群名片 |
 | `ctx.group.groupId` | 群号（私聊为空） |
 | `ctx.group.logOn` / `ctx.group.logCurName` | 当前群跑团日志状态 / 日志名 |

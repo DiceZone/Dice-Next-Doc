@@ -33,7 +33,8 @@ When switching bots, check that the last message appears in the original viewer.
 | `.log list [page]` | List the group's logs (paged) |
 | `.log get [name]` | Upload a log again and get its replay link |
 | `.log del <name>` | Delete a log |
-| `.log stat [name]` | Statistics (messages / participants / time span / most active speaker) |
+| `.log stat [name]` | Message overview, plus the number of checks, success rate and per-skill results of your current character |
+| `.log stat [name] --all` | Same, for every character in the log |
 | `.log export [name]` | Only send the log as a group file (no log site upload) |
 | `.log type txt/html` | Set the group file format (group admin or above) |
 | `.log time` / `.log timer` | Session timer |

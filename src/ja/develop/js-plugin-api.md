@@ -46,7 +46,7 @@ Dice!Next は quickjs-ng のエンジン（モダンな ES の構文と `async/a
 | `enableExecuteTimesParse` | `false` | `3#コマンド` の連続実行の接頭辞を解析できるようにする（回数は `cmdArgs.specialExecuteTimes`） |
 | `raw` / `checkCurrentBotOn` / `checkMentionOthers` | — | 互換用の項目 |
 
-コマンドの一致は **最初の語の完全一致** です（`.hello world` は `cmdMap['hello']` に一致）。振り分けの前に「グループごとのオン・オフ」のスイッチ（管理パネルのグループの詳細 → プラグイン）を確認し、オフにしたグループでは反応しません。
+コマンドは最初の語で一致します（`.hello world` は `cmdMap['hello']` に一致）。空白を省いた `.helloworld` も一致し、このとき `cmdArgs.command` は `hello`、引数は `world` です。複数の名前が当てはまる場合は最も長いものを使います。空白を省いた書き方より、内蔵のコマンド、Lua のルール、カスタム返信を優先します。振り分けの前に「グループごとのオン・オフ」のスイッチ（管理パネルのグループの詳細 → プラグイン）を確認し、オフにしたグループでは反応しません。
 
 ## イベントフック
 
@@ -60,7 +60,7 @@ onMessageReceived → 内蔵のコマンドまたは cmd.solve → 非同期の�
 | --- | --- |
 | `ext.onLoad()` | すべてのスクリプトの登録が終わり、`ext.isLoaded` が `true` になった後に 1 回呼ばれる |
 | `ext.onMessageReceived(ctx, msg)` | 受け取った各メッセージがコマンドの処理に入る前に呼ばれる。観察用のフックで、その後の内蔵 / プラグインのコマンドを止めない |
-| `ext.onCommandReceived(ctx, msg, cmdArgs)` | コマンドの処理とその中の Promise の処理が終わった後に呼ばれる。内蔵のコマンド、JS のコマンド、解析はできたが不明なコマンドのいずれでも呼ばれる |
+| `ext.onCommandReceived(ctx, msg, cmdArgs)` | コマンドの処理とその中の Promise の処理が終わった後に呼ばれる。内蔵のコマンド、JS のコマンド、解析はできたが不明なコマンドのいずれでも呼ばれる。`cmdArgs.command` に引数は含まれない（`.ra侦查60` なら `ra`） |
 | `ext.onNotCommandReceived(ctx, msg)` | メッセージからコマンド、Lua / 因果 / カスタム返信が生まれなかったときに、コマンド以外の最後の受け皿として呼ばれる |
 | `ext.onMessageSend(ctx, msg, flag)` | Dice!Next の最終的な返信が実際に届けられた後に呼ばれる。`msg` は送信済みのメッセージ |
 | `ext.onGroupJoined(ctx, msg)` | ボット自身が通常のグループに参加した |
@@ -98,7 +98,7 @@ QQ 公式アダプターには、インタラクション、購読の認可、�
 | 項目 | 説明 |
 | --- | --- |
 | `ctx.player.userId` | 送信者の ID |
-| `ctx.player.name` | 表示名（グループ内の名前を優先し、なければプラットフォームのニックネーム） |
+| `ctx.player.name` | ダイスボットの返信で使う呼び名：キャラクターシート名 → `.nn` のニックネーム → グループ内の名前 → プラットフォームのニックネーム |
 | `ctx.player.card` | グループ内の名前 |
 | `ctx.group.groupId` | グループ番号（個人チャットでは空） |
 | `ctx.group.logOn` / `ctx.group.logCurName` | 現在のグループのセッションログの状態 / ログ名 |

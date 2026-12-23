@@ -46,7 +46,7 @@ Dice!Next embeds the quickjs-ng engine (supporting modern ES syntax and `async/a
 | `enableExecuteTimesParse` | `false` | Allow parsing the `3#command` repeat prefix (the count is in `cmdArgs.specialExecuteTimes`) |
 | `raw` / `checkCurrentBotOn` / `checkMentionOthers` | — | Compatibility fields |
 
-Commands match **the first word exactly** (`.hello world` matches `cmdMap['hello']`). Before dispatch, the "per-group on/off" switch (group details → Plugins in the web panel) is checked, and groups where it's off don't trigger it.
+Commands match on the first word (`.hello world` matches `cmdMap['hello']`). `.helloworld`, without the space, also matches: `cmdArgs.command` is then `hello` and the argument is `world`. When several names fit, the longest wins. Built-in commands, Lua rules and custom replies take priority over the form without a space. Before dispatch, the "per-group on/off" switch (group details → Plugins in the web panel) is checked, and groups where it's off don't trigger it.
 
 ## Event Hooks
 
@@ -60,7 +60,7 @@ onMessageReceived → built-in command or cmd.solve → drain async tasks → on
 | --- | --- |
 | `ext.onLoad()` | Called once after all scripts have registered and `ext.isLoaded` is set to `true` |
 | `ext.onMessageReceived(ctx, msg)` | Called for each received message before command processing; it's an observing hook and doesn't suppress later built-in / plugin commands |
-| `ext.onCommandReceived(ctx, msg, cmdArgs)` | Called after the command is solved and its Promise tasks complete; triggered for built-in commands, JS commands and parsed but unknown commands |
+| `ext.onCommandReceived(ctx, msg, cmdArgs)` | Called after the command is solved and its Promise tasks complete; triggered for built-in commands, JS commands and parsed but unknown commands. `cmdArgs.command` never includes arguments: it is `ra` for `.ra侦查60` |
 | `ext.onNotCommandReceived(ctx, msg)` | Called as the non-command fallback when the message produced no command, Lua / causal / custom reply |
 | `ext.onMessageSend(ctx, msg, flag)` | Called after Dice!Next's final reply is actually delivered; `msg` is the sent message |
 | `ext.onGroupJoined(ctx, msg)` | The bot itself joined an ordinary group |
@@ -98,7 +98,7 @@ Join-request approval is also a Dice!Next extension: the hook is `ext.onGroupReq
 | Field | Description |
 | --- | --- |
 | `ctx.player.userId` | Sender ID |
-| `ctx.player.name` | Display name (group card name first, falling back to the platform nickname) |
+| `ctx.player.name` | The name used in the bot's replies: character card name → `.nn` nickname → group card name → platform nickname |
 | `ctx.player.card` | Group card name |
 | `ctx.group.groupId` | Group ID (empty in private chats) |
 | `ctx.group.logOn` / `ctx.group.logCurName` | The current group's session log state / log name |

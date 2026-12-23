@@ -32,6 +32,7 @@ Checks read the names recorded on your character sheet. The examples use the Chi
 .rd6               → roll a d6
 .r 1d3+db          → db expands to the damage bonus formula on your character sheet
 .r 他带着西服去干洗店 → text that isn't an expression becomes the reason; rolls the default die
+.r侦查             → "侦查" is the reason; rolls the default die and ignores the skill value. Use .ra for skill checks
 .r 1次掷骰          → when digits are followed directly by text, the whole thing is the reason; rolls the default die
 .rd 1次掷骰         → same; when d is followed by a space, d means the default die
 ```
@@ -401,5 +402,5 @@ Death saves follow the DND5e rules: 3 accumulated successes stabilize, 3 failure
 
 - Use half-width (ASCII) punctuation; `[required]`, `(optional)`.
 - Use the `N#` prefix for several rounds of checks to avoid flooding the chat.
-- **The space between a command and its arguments can be omitted** (as in the original Dice!): `.help指令`, `.ri+2` and `.rd6` are all valid. When names overlap, the longest command wins (for example `.rapass23` = `.rap ass 23`); to give letter arguments to a shorter command, separate them with a space.
+- **The space between a command and its arguments can be omitted** (as in the original Dice!): `.help指令`, `.ri+2` and `.rd6` are all valid. When names overlap, the longest command wins (for example `.rapass23` = `.rap ass 23`); to give letter arguments to a shorter command, separate them with a space. A subcommand can also be followed directly by a Chinese or Japanese name, such as `.log new第一章`. Subcommands that affect the whole session, such as `.game over`, still need the space.
 - When you hit a rate limit there is a cooldown; please wait.
