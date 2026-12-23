@@ -33,11 +33,14 @@ Checks read the names recorded on your character sheet. The examples use the Chi
 .r 1d3+db          → db expands to the damage bonus formula on your character sheet
 .r 他带着西服去干洗店 → text that isn't an expression becomes the reason; rolls the default die
 .r侦查             → "侦查" is the reason; rolls the default die and ignores the skill value. Use .ra for skill checks
+.r 1d手枪          → the name is replaced by the value on your sheet: with 手枪 60 this rolls 1d60; 手枪+1d10 works too
 .r 1次掷骰          → when digits are followed directly by text, the whole thing is the reason; rolls the default die
 .rd 1次掷骰         → same; when d is followed by a space, d means the default die
 ```
 
 Text after `.r` that isn't a dice expression is treated as the reason and the default die is rolled, as in the original Dice!. A start that has only digits and no dice (such as "1次掷骰" or "3次攻击", "roll once" / "3 attacks") is also treated as part of the reason; to roll a fixed expression, write the dice explicitly, such as `.r 1d6 打了3次`. The dice master can turn on "Disable roll reasons" in [Settings](/en/manage/settings); then only the result is shown, without any reason.
+
+A name in an expression is replaced by its value on your sheet only when the expression contains dice. Without dice (such as `.r 手枪` or `.r 手枪+1`) the whole text is the reason and the default die is rolled. Names that are not on your sheet are also treated as the reason. Write the expression without spaces inside it; the space after the command is optional.
 
 `db` (damage bonus) in an expression is replaced automatically with the formula recorded on your character sheet. If none was recorded, it is computed from STR + SIZ under the COC7 rules. See [Character Sheets](/en/use/card).
 

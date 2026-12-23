@@ -48,7 +48,7 @@ Dice!Next 內嵌 quickjs-ng 引擎（支援現代 ES 語法與 `async/await`）�
 | `enableExecuteTimesParse` | `false` | 允許解析 `3#指令` 連續執行字首（次數在 `cmdArgs.specialExecuteTimes`） |
 | `raw` / `checkCurrentBotOn` / `checkMentionOthers` | — | 相容欄位 |
 
-指令按首詞匹配（`.hello world` 匹配 `cmdMap['hello']`），省略空格的 `.helloworld` 同樣匹配，此時 `cmdArgs.command` 為 `hello`，引數為 `world`。多個指令名都符合時取最長的一個；內建指令、Lua 規則與自定義回覆優先於省略空格的寫法。派發前會先過「按群啟停」開關（管理面板群詳情 → 插件），被關掉的群不會觸發。
+指令按首詞匹配（`.hello world` 匹配 `cmdMap['hello']`），省略空格的 `.helloworld` 同樣匹配，此時 `cmdArgs.command` 為 `hello`，引數為 `world`。多個指令名都符合時取最長的一個；內建指令、Lua 規則與自訂回覆優先於省略空格的寫法。派發前會先過「按群啟停」開關（管理面板群詳情 → 插件），被關掉的群不會觸發。
 
 ## 事件鉤子
 
