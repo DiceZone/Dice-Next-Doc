@@ -56,7 +56,18 @@ Ordinary `.r` still uses the "single expression" entry, so it can reliably separ
 Fallback probing uses the full VM's parse-only interface: it doesn't execute expressions, access host variables or consume random numbers. The next engine is only used when the full syntax isn't supported; errors after evaluation has started never cause a re-roll.
 :::
 
-In custom mode, drag the handle at the start of a row to reorder; **top to bottom is the actual priority**, effective after saving. You can also click the up / down arrows, or focus the handle and use the up / down keys; disabled engines are listed below and don't take part in parsing. Each engine keeps its own process format; for example, in OneDice's `1d6[4]=4` the `[4]` is that die's value, while the native engine uses `1D6=4`.
+In custom mode, drag the handle at the start of a row to reorder; **top to bottom is the actual priority**, effective after saving. You can also click the up / down arrows, or focus the handle and use the up / down keys; disabled engines are listed below and don't take part in parsing. Each engine keeps its own process format; for example, for `2d6` the native engine shows `2D6=3+1=4`, OneDice shows `2D6={3+1}(4)=4`, and DiceScript shows `2d6=4[2d6=3+1]=4`.
+
+The engine at the top also decides how the text after a command is read. `.r`, `.ww`, `.dx`, `.st`, `.sc`, `.ri`, `.en` and other commands all use it. Suppose 力量 (STR) on the character sheet is 60:
+
+| Input | Dice!Next first | OneDice first | DiceScript first |
+|------|----------------|--------------|------------------|
+| `.r 力量+1` | All of it is the reason; rolls the default die | Calculated, result 61 | Calculated, result 61 |
+| `.r 力量` | All of it is the reason; rolls the default die | Shows 60 | All of it is the reason; rolls the default die |
+| `.r 1d力量` | Rolls 1d60 | Rolls 1d60 | Rolls `1d`, with 力量 as the reason |
+| `.ww 5` | Explodes on 10, succeeds on 8 | Same as `5a10` | Same as `5a10k8m10` |
+
+If you are used to SealDice, put DiceScript first; if you are used to OlivaDice, put OneDice first; if you are used to the original Dice!, use the original mode.
 
 ::: tip Fallback never consumes random numbers early
 The system first checks, without consuming the real random source, whether a compatibility engine can fully parse the expression, then performs the actual roll. So when an earlier engine rejects the syntax, it never quietly uses up dice or changes the result of the later engine.

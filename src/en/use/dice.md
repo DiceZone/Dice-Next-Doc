@@ -31,6 +31,11 @@ Checks read the names recorded on your character sheet. The examples use the Chi
 .rd                → roll the default die (d100 if not set)
 .rd6               → roll a d6
 .r 1d3+db          → db expands to the damage bonus formula on your character sheet
+.r 4d6k3           → roll 4d6 and keep the highest 3; without the number it keeps 1
+.r 3d6x2           → multiply the total by 2; x is the same as *
+.r 2d+3            → without the number of faces, the default die is used
+.r b2              → one d100 with 2 bonus dice; write p2 for penalty dice
+.r 4df+3           → 4 Fate dice plus 3
 .r 他带着西服去干洗店 → text that isn't an expression becomes the reason; rolls the default die
 .r侦查             → "侦查" is the reason; rolls the default die and ignores the skill value. Use .ra for skill checks
 .r 1d手枪          → the name is replaced by the value on your sheet: with 手枪 60 this rolls 1d60; 手枪+1d10 works too
@@ -70,7 +75,10 @@ For the Keeper only: the detailed result, including the success level, is **sent
 .ww 8              → roll 8 d10s; each ≥8 is a success, 10s add an extra die
 .ww 8 7            → change the success threshold to 7
 .ww8测试           → a reason ("测试") can follow the dice right away
-.ww 8a10c7 攻击    → custom explode / success thresholds, with the reason "攻击"
+.ww 8a10c7 攻击    → custom explode / success thresholds, with the reason "攻击"; c7 can also be written k7
+.ww 3#5            → roll a pool of 5 three times
+.w 8               → same as .ww, showing only the result
+.wwh 8             → hidden roll, result sent privately; .dxh works the same way
 ```
 
 Unlike `.r`, `.ww` counts **successes** rather than the total of the dice.
@@ -93,7 +101,7 @@ Unlike `.r`, `.ww` counts **successes** rather than the total of the dice.
 .r 4dF             → roll 4 Fate (FUDGE) dice
 ```
 
-`.rs` reproduces the short-result behavior of the original Dice!; Fate dice are still provided by the `NdF` expression. Each Fate die shows `+`, `0` or `-` (that is +1 / 0 / −1), and the full result looks like `4dF=[+ − 0 +]=1`.
+`.rs` reproduces the short-result behavior of the original Dice!; Fate dice are still provided by the `NdF` expression. Each Fate die shows `+`, `0` or `-` (that is +1 / 0 / −1), and the full result looks like `4DF=[+ - 0 +]=1`.
 
 ### `.set` default die and rule system
 
@@ -159,10 +167,11 @@ The success chance can be written as an expression. Checks, opposed checks and a
 .ra 力量70+10         → the inline value replaces the sheet value before the arithmetic
 .rav 力量+10 敏捷-5    → also works on both sides of an opposed check
 .rc 力量+2-1          → in DND mode, applies to the modifier
-.st hp-1d6+2         → everything after the sign is one amount: deducts (1d6+2), so you can copy a weapon's damage formula directly
+.st hp-1d6+2         → left to right: subtracts 1d6, then adds 2
+.st hp-(1d6+2)       → subtracts all of it: write it this way when the weapon damage is 1d6+2
 ```
 
-For `.st`, everything after `+` / `-` is treated as one amount (as in the original Dice!), so a low roll never turns damage into healing; to calculate parts separately, add parentheses or split it into several commands. Check modifiers (such as `.ra 力量+20-30`) are a series of additions and subtractions on the skill value.
+`.st` works as in the original Dice!: the current value and the text after it form one expression, calculated from left to right. To subtract a whole damage formula, put it in parentheses. Check modifiers (such as `.ra 力量+20-30`) are a series of additions and subtractions on the skill value.
 
 Intermediate values are real numbers and the final result is rounded down; the minimum success chance for a check is 1. Referring to an attribute that isn't recorded tells you its name. Syntax errors, division by 0 and values out of range (such as `10^1000`) produce an error immediately instead of a guessed result. To prevent abuse, a single expression is limited to 512 bytes, nesting depth and the number of terms are capped, and an expression can roll at most 1000 dice.
 
@@ -341,6 +350,8 @@ In DND mode `.rc` becomes a d20 check. For the six abilities, the ability score 
 .rc 优势 力量+2     → advantage (two d20s, keep the higher), plus 2 (优势 = advantage)
 .rc 劣势 敏捷       → disadvantage (keep the lower) (劣势 = disadvantage)
 .rc 5 攻击         → give the modifier 5 directly
+.rc 运动           → uses the STR modifier when 运动 (Athletics) has not been recorded
+.rc 力量豁免       → STR modifier; adds the proficiency bonus if `力量豁免*:0` has been recorded
 ```
 
 ### Modifier checks `.rdc`
@@ -373,6 +384,7 @@ Buffs count toward DND-mode `.rc` checks and attribute reads.
 .ri +2 哥布林       → join under a given name (哥布林 = goblin)
 .ri +1d4 哥布林     → roll d20+1d4; the modifier dice are not taken as a name
 .ri 1d6 哥布林      → use the given initiative expression
+.ri 优势+2 哥布林   → rolls two d20, keeps the higher and adds 2; 劣势 keeps the lower
 .ri 1d6 3#哥布林    → three separate initiative entries, each rolling d6, numbered
 .init              → show the list sorted by initiative
 .init clr          → clear the initiative list
@@ -397,6 +409,7 @@ Buffs count toward DND-mode `.rc` checks and attribute reads.
 ```
 .longrest          → restore HP to maximum and all spell slots (also .长休)
 .ds                → death saving throw (also .死亡豁免); requires HP 0
+.ds 优势+1         → rolls two d20, keeps the higher and adds 1; 劣势 keeps the lower
 ```
 
 Death saves follow the DND5e rules: 3 accumulated successes stabilize, 3 failures mean death; a natural 20 restores 1 HP, and a natural 1 counts as 2 failures. A long rest requires setting maximum HP first with `.st hpmax:<value>`.
