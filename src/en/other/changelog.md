@@ -1,12 +1,20 @@
 # Changelog
 
-## 2026-11-04 · Random source fallback, install as app and global command search (unreleased)
+The version history of Dice!Next. For complete feature progress, see the [Roadmap](/en/other/roadmap).
+
+## Recent releases
+
+The 5 most recent versions are listed below and updated automatically with each release; the notes are in Simplified Chinese. For earlier versions, see [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases).
+
+<ReleaseNotes />
+
+## 2026-11-04 · Random source fallback, install as app and global command search (released)
 
 - **Dice random source**: when the selected source is unavailable, another secure random source is used in turn, and only when all are unavailable is the emergency pseudo-random generator (xoshiro256**) used; the program log reports it and switches back automatically after recovery, so rolling is no longer interrupted. New CPU hardware entropy source: on x86-64 it reads RDSEED and XORs it with the system random source, about 1 microsecond each time with no extra memory. The setting moved to [Basic settings](/en/manage/settings#dice-random-source); the old "Dice rules" page was removed and redirects.
 - **Install as app**: the manifest now uses relative addresses and supports reverse proxy subpaths; a new Service Worker that only handles page navigation and caches nothing lets the browser show the install prompt; WebUI settings gain an install entry explaining why HTTP LAN addresses can't be installed. See [Install the web panel as an app](/en/guide/install#install-the-web-panel-as-an-app). The root cause of the address bar never showing an install icon before was that the backend's static file allowlist didn't include `.json`, so `manifest.json` was refused; it's now served separately as `application/manifest+json`. When the browser allows installation, the top bar shows an "Install app" button.
 - **Command list**: new [global search](/en/manage/commands#global-search) across all categories, with hit counts on category tabs.
 - **QQ Official**: fixed occasional QR code 404s when the scan session ID contained `/`; the "application has no API access permission" log of the internal invite API was lowered to DEBUG; [session logs](/en/use/log#qq-official-sn-status-line) no longer record SN status lines; SN "small red text" became "colored text", with a color palette or picker to choose the color.
-- **Check arithmetic**: fixed multi-level modifiers such as `.ra 力量+20-30` only counting the first term; checks, opposed rolls, DND checks and `.st` share the arithmetic rules, supporting multiplication and division, powers, parentheses, dice rolls, several attributes and common functions; see [Success chance arithmetic](/en/use/dice#success-chance-arithmetic). `.st hp-1d6+2` subtracts 1d6+2.
+- **Check arithmetic**: fixed multi-level modifiers such as `.ra 力量+20-30` only counting the first term; checks, opposed rolls, DND checks and `.st` share the arithmetic rules, supporting multiplication and division, powers, parentheses, dice rolls, several attributes and common functions; see [Success chance arithmetic](/en/use/dice#success-chance-arithmetic). At the time, `.st hp-1d6+2` subtracted 1d6+2; since v3.1.6 it is calculated from left to right: subtract 1d6, then add 2.
 - **Home**: the CPU and memory charts now show the last hour as recorded by the backend; status cards can be clicked to open the matching page; see [Dashboard](/en/manage/dashboard).
 - **Interface**: the command playground replies in the interface language by default; the backup page's items and hints are complete in all four languages; the dashboard no longer shows the database path; macOS system icons were added; the About page's project introduction was rewritten and the explanatory sentence of the changelog removed.
 
@@ -19,8 +27,6 @@
 
 - Fixed groups still appearing in "Left groups" or "Active groups" after leaving and cleaning up, covering shared old records, cached group lists, in-flight messages and restart recovery.
 - Bulk leaving gains "Also clean up group management records", and "Left groups" gains bulk cleanup. Only confirmed accounts are processed; character sheets and session logs are kept; failed items can be reviewed and retried.
-
-The version history of Dice!Next. For complete feature progress, see the [Roadmap](/en/other/roadmap).
 
 Records up to **2026-10-05**. This update is archived as **v3.0.0-beta.926 / build 926**; installers and actual release times follow [GitHub Releases](https://github.com/DiceZone/Dice-Next/releases). Cross-platform builds and acceptance on real machines are recorded separately; test counts and "in development" status in historical entries keep the context of the time.
 

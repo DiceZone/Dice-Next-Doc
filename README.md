@@ -57,7 +57,7 @@ The full development environment also includes `Dice-Next`, `Dice-Next-WebUI` an
 ## Documentation Maintenance
 
 - Completed historical requirements are kept as compact tables, so the roadmap doesn't turn into a long development log.
-- New features are appended to the changelog by date and build number, without overwriting existing dated entries.
+- Release entries on the changelog page come from `src/public/releases.json` automatically and are not written by hand; existing dated entries are not overwritten.
 - User-facing docs should describe the behavior that actually works, avoiding internal implementation details or temporary ticket numbers.
 
 ## Feedback

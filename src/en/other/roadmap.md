@@ -18,7 +18,7 @@
 - Install as app: fixed the backend refusing to serve `manifest.json` (the static allowlist didn't include `.json`), which meant browsers never offered installation; the manifest now uses relative addresses, and a navigation-level Service Worker that caches no content was added; when the browser allows installation the top bar shows an "Install app" button, and WebUI settings explain the HTTPS requirement.
 - The command list gains cross-category global search; the command playground replies in the interface language by default; the backup page is complete in all four languages.
 - QQ Official: fixed occasional QR code 404s, lowered the internal invite API's no-permission log to DEBUG, session logs no longer record SN status lines, and the SN "colored text" color can be picked with a palette or a screen color picker.
-- Checks and attribute changes share one arithmetic module: fixed multi-level modifiers only counting the first term, with support for multiplication and division, powers, parentheses, dice rolls, several attributes and common functions; `.st` additions and subtractions are calculated as a whole.
+- Checks and attribute changes share one arithmetic module: fixed multi-level modifiers only counting the first term, with support for multiplication and division, powers, parentheses, dice rolls, several attributes and common functions; `.st` additions and subtractions are calculated from left to right.
 - The home page charts now use a 1-hour history sampled by the backend, and status cards can be clicked to jump to their pages.
 - The dashboard no longer shows the database path, macOS system icons were added, and the About page's project introduction was rewritten.
 
