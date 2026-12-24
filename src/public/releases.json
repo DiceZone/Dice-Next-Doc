@@ -3,6 +3,12 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.2.0",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.2.0",
+      "published_at": "2026-12-24T10:27:45Z",
+      "body": "相较于 [v3.1.6](https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.6)，本次包含以下改动。\n\n## 新增功能\n\n- 新增界面皮肤与皮肤规范，内置「工业」皮肤（[WebUI · 7b44b09](https://github.com/DiceZone/Dice-Next-WebUI/commit/7b44b0994d007dc4079823203d076c4631333027)）\n- 新增「街头」「战术」皮肤，补充等高线、网点与装饰文字（[WebUI · 3ba1945](https://github.com/DiceZone/Dice-Next-WebUI/commit/3ba19458e467db8dbf2f994274c1371264edb131)）\n- 新增皮肤编辑器与皮肤包导入导出（[WebUI · e15d93f](https://github.com/DiceZone/Dice-Next-WebUI/commit/e15d93f18fc9267a38e4aab7e27367c703893fba)）\n- 登录页、载入与动效纳入皮肤，新增「停止特效」（[WebUI · 4744304](https://github.com/DiceZone/Dice-Next-WebUI/commit/4744304b4b0418f9515adac224a9691e3c9b6f5f)）\n- 新增「旷野」皮肤与滚动后半透明的顶栏，更换背景动效（[WebUI · 34ea801](https://github.com/DiceZone/Dice-Next-WebUI/commit/34ea801a23d68a0193c3b7639b83847b370679d7)）\n- 新增「终端」皮肤与滚动条外观，更换背景动效（[WebUI · cd0385d](https://github.com/DiceZone/Dice-Next-WebUI/commit/cd0385d0275997669ebd97eeb0f8f9ea264bb9c0)）\n- 移除进度条的光带动效（[WebUI · 144ac8d](https://github.com/DiceZone/Dice-Next-WebUI/commit/144ac8d0c42c7b02aa63796e62e3500afe3e858c)）\n- 重做进度条与载入动画，占用率与折线颜色可由皮肤指定（[WebUI · daa45dc](https://github.com/DiceZone/Dice-Next-WebUI/commit/daa45dc28883c675f30538d09e6ac29810536b19)）\n\n## 问题修复\n\n- 首次启动时也检查面板端口是否被占用（[主程序 · ef3b481](https://github.com/DiceZone/Dice-Next/commit/ef3b481b1e6d6ce3612d02b7468d0647004996dc)）"
+    },
+    {
       "tag_name": "v3.1.6",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.6",
       "published_at": "2026-12-23T22:04:08Z",
@@ -25,12 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.3",
       "published_at": "2026-12-19T05:21:12Z",
       "body": "相较于 [v3.1.2](https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.2)，本次包含以下改动。\n\n## 问题修复\n\n- 修复 .rx 心理学暗骰未优先显示被检定者人物卡名的问题（[主程序 · c31cb48](https://github.com/DiceZone/Dice-Next/commit/c31cb486154c77dd488617ece4da9aa216b37fbd)）\n- 统一本人掷骰与代骰的角色取名、属性读取和暗骰回执（[主程序 · 12cce6f](https://github.com/DiceZone/Dice-Next/commit/12cce6f30c9ec8bdcb465938db10e677a5435f76)）"
-    },
-    {
-      "tag_name": "v3.1.2",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.2",
-      "published_at": "2026-12-17T16:37:27Z",
-      "body": "相较于 [v3.1.1](https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.1)，本次包含以下改动。\n\n## 新增功能\n\n- 支持词序变化和错字检索并提供快捷查询（[主程序 · 4720a2f](https://github.com/DiceZone/Dice-Next/commit/4720a2fe407c9002585d832941bbe8ff369fabd4)）\n\n## 问题修复\n\n- 修复心理学暗骰、代骰和查卡等指令显示账号或误用发起人名片的问题。（[主程序 · 8c410ae](https://github.com/DiceZone/Dice-Next/commit/8c410aeb05a34c576eab99c57445c1a8122a8521)）\n- 对抗检定分别读取双方人物卡，代掷暗骰的详细结果仅私发给发起人。（[主程序 · 8c410ae](https://github.com/DiceZone/Dice-Next/commit/8c410aeb05a34c576eab99c57445c1a8122a8521)）\n- 修复按机器人账号设置的骰主无法使用信任管理指令的问题。（[主程序 · 8c410ae](https://github.com/DiceZone/Dice-Next/commit/8c410aeb05a34c576eab99c57445c1a8122a8521)）\n- QQ 官方机器人入群通知会等待群名和邀请人昵称查询，查不到时明确标注未知并保留编号。（[主程序 · 8c410ae](https://github.com/DiceZone/Dice-Next/commit/8c410aeb05a34c576eab99c57445c1a8122a8521)）\n- 下载源速度过慢时改用下一个下载源（[主程序 · 679f0e6](https://github.com/DiceZone/Dice-Next/commit/679f0e65e271f15857b54c46dcd7361acbfc75f5)）\n- 统一跑团日志回复的名称、编号和消息计数变量（[主程序 · 0cafd8c](https://github.com/DiceZone/Dice-Next/commit/0cafd8c13a72363b028cf0ed08cc4e224b386298)）\n- 支持搜索跑团日志变量并区分可选字段和恢复场景（[WebUI · a8007a9](https://github.com/DiceZone/Dice-Next-WebUI/commit/a8007a95508021e198b14856b4c4a6ce51102634)）\n- 统一骰子之间 API Key 名称并补齐帮助和搜索提示（[WebUI · e9c013c](https://github.com/DiceZone/Dice-Next-WebUI/commit/e9c013ca4053c76a3bb3e8d9c4ec83be1c1c080a)）"
     }
   ]
 }
