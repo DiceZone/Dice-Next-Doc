@@ -3,6 +3,12 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.2.1",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.2.1",
+      "published_at": "2026-12-25T00:35:56Z",
+      "body": "相较于 [v3.2.0](https://github.com/DiceZone/Dice-Next/releases/tag/v3.2.0)，本次包含以下改动。\n\n## 新增功能\n\n- 下载更新前读取官方镜像推荐的第三方镜像顺序（[主程序 · 5093230](https://github.com/DiceZone/Dice-Next/commit/5093230db3f7ea4bff42ddbf582875c8acd49cc4)）\n- 「街头」改名「潮酷」并重做外观，动效与登录卡片可在编辑器里设置（[WebUI · dda15fc](https://github.com/DiceZone/Dice-Next-WebUI/commit/dda15fc66a41559f3db34b15f77fb9368bb29f62)）\n- 皮肤可以自带图形与字体（[WebUI · 520730b](https://github.com/DiceZone/Dice-Next-WebUI/commit/520730b9807b36a2aebb95909bdc2d4d031bb030)）\n\n## 问题修复\n\n- 撤销一条云黑记录时，仍被其他骰娘上报的对象不再被解除拉黑（[主程序 · 1e1c86e](https://github.com/DiceZone/Dice-Next/commit/1e1c86e369d24c0601954b7545da12cd103dd9bb)）\n- 准备安装时更新文件被其他程序占用，等待后重试而不是直接失败（[主程序 · 0196187](https://github.com/DiceZone/Dice-Next/commit/019618733aedf375fe53815e456d97945823f62e)）\n\n## 其他改进\n\n- style\\(skin\\): 潮酷的开关与编辑按钮改用更明显的灰色外框（[WebUI · ede5d03](https://github.com/DiceZone/Dice-Next-WebUI/commit/ede5d034c456ef070f9ca4e44493dbd7801f0779)）"
+    },
+    {
       "tag_name": "v3.2.0",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.2.0",
       "published_at": "2026-12-24T10:27:45Z",
@@ -25,12 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.4",
       "published_at": "2026-12-21T19:19:49Z",
       "body": "相较于 [v3.1.3](https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.3)，本次包含以下改动。\n\n## 新增功能\n\n- OneBot 发言经平台确认后才记入聊天窗口，面板发送可查询确认结果（[主程序 · 946bfd6](https://github.com/DiceZone/Dice-Next/commit/946bfd6f1b4b29ba29cba536dbaa63b556a13db5)）\n- 新增诊断包接口，供 App 错误日志页导出（[主程序 · 20a0070](https://github.com/DiceZone/Dice-Next/commit/20a0070cfd4f014d55e799bbf19fca4486b7b81d)）\n- 增加玩家反馈指令、开发团队收件服务与修复通知（[主程序 · 699d08e](https://github.com/DiceZone/Dice-Next/commit/699d08e762ae443e6e2aa68158b1ca578a93f100)）\n- 增加反馈收件箱与转交开发团队的预览操作（[WebUI · 9aad814](https://github.com/DiceZone/Dice-Next-WebUI/commit/9aad8145eb36440c7b9ae04a8554654a17002620)）\n\n## 问题修复\n\n- 面板发送放宽确认等待，并记录骰娘账号在其他客户端发的消息（[主程序 · 7a54f62](https://github.com/DiceZone/Dice-Next/commit/7a54f6228e9e14e56fdf63a3dbf77c4c6852a1ae)）\n- 服务器拒收的反馈不再无限重试，按语言转达修复通知（[主程序 · 9278109](https://github.com/DiceZone/Dice-Next/commit/92781099b16256a70d9de2a83b6bb74a3b3b2eca)）\n\n## 其他改进\n\n- 移除独立反馈服务和发版回调，保留客户端接口（[主程序 · 4e73203](https://github.com/DiceZone/Dice-Next/commit/4e732035604366fad10f6b3e45a73e62c9d97848)）"
-    },
-    {
-      "tag_name": "v3.1.3",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.3",
-      "published_at": "2026-12-19T05:21:12Z",
-      "body": "相较于 [v3.1.2](https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.2)，本次包含以下改动。\n\n## 问题修复\n\n- 修复 .rx 心理学暗骰未优先显示被检定者人物卡名的问题（[主程序 · c31cb48](https://github.com/DiceZone/Dice-Next/commit/c31cb486154c77dd488617ece4da9aa216b37fbd)）\n- 统一本人掷骰与代骰的角色取名、属性读取和暗骰回执（[主程序 · 12cce6f](https://github.com/DiceZone/Dice-Next/commit/12cce6f30c9ec8bdcb465938db10e677a5435f76)）"
     }
   ]
 }
