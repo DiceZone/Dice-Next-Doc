@@ -2,6 +2,8 @@
 
 ## QQ Official Bot in the App
 
+In the App and WebUI, you can add suggestions to direct messages in plain text or Markdown. Enter up to three lines of 20 characters each, for example `.r 1d20` and `.jrrp`. Switching to a group or a graphic card leaves suggestions out of the request.
+
 Open **Advanced Replies → Cards & Buttons** and choose the bot account first. On phones, open an editor from the list and preview separately. On wide screens, switch between these sections on the page.
 
 - **Global menu** replaces the account's entire direct chat menu when published. Retry failed reads. If the menu changed before publishing, reload it and review the other edits. Publishing an empty menu clears the old one.

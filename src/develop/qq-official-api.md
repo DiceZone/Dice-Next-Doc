@@ -149,6 +149,28 @@ QQ 消息按钮标题最多 10 个字符。Next 会从操作说明中去掉逗�
 
 `qq_stream_message` 仅用于私聊，`body` 保留 `input_mode`、`input_state`、`index`、`content_type`、`content_raw`、`stream_msg_id` 等官方字段。首片返回的 `id` 用于后续分片；调用方负责维护顺序和内容前缀。这是接口能力，不表示现有 AI 聊天默认改为流式发送。
 
+单聊文本和 Markdown 消息可在 `body.suggest_prompt` 中提供 1 至 3 条建议。每条 `text` 须非空，最多 20 个字符。下例使用收到的消息 ID 和序号进行被动回复。
+
+~~~json
+{
+  "action": "qq_send_message",
+  "params": {
+    "userOpenId": "USER_OPENID",
+    "body": {
+      "msg_type": 0,
+      "content": ".help",
+      "msg_id": "MESSAGE_ID",
+      "msg_seq": 1,
+      "suggest_prompt": [{ "text": ".r 1d20" }, { "text": ".jrrp" }]
+    }
+  }
+}
+~~~
+
+需要自动建议时，流式正文结束后跳过 `input_state=10`，可用 `11` 表示正在生成建议，仅在最后的 `20` 分片携带 `suggest_prompt`。
+
+戳一戳通过 `message_type=104` 和 `nudge` 识别。指向当前机器人的戳一戳进入原有的 `onPoke` 和戳一戳回复流程，使用消息 ID 回复。展示文案不参与指令匹配。群消息接收范围变更则使用 `GROUP_BOT_RECV_SCOPE_CHANGE` 的 `event_id`。消息被拒后不会换成主动消息重发。符合重试条件的被动回复复用原 `msg_id` 和 `msg_seq`。
+
 ## JS 原生事件钩子
 
 以下是 **Dice!Next 新增的原生钩子**，不是对 SealDice 标准接口的声明。原有海豹风格事件接口保持原有签名。

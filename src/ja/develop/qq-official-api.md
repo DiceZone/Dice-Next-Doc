@@ -149,6 +149,28 @@ QQ のメッセージのボタンのタイトルは最大 10 文字です。Next
 
 `qq_stream_message` は個人チャット専用で、`body` には `input_mode`、`input_state`、`index`、`content_type`、`content_raw`、`stream_msg_id` などの公式の項目をそのまま入れます。最初の断片で返された `id` を後続の断片に使い、順序と内容の先頭部分の管理は呼び出し側が行います。これは API の機能であり、既存の AI の会話が既定でストリーミングで送られるようになるという意味ではありません。
 
+個人チャットのテキストと Markdown では、`body.suggest_prompt` に 1～3 件の提案を指定できます。各 `text` は 1～20 文字です。次の例では、受信したメッセージの ID と返信の連番を使います。
+
+~~~json
+{
+  "action": "qq_send_message",
+  "params": {
+    "userOpenId": "USER_OPENID",
+    "body": {
+      "msg_type": 0,
+      "content": ".help",
+      "msg_id": "MESSAGE_ID",
+      "msg_seq": 1,
+      "suggest_prompt": [{ "text": ".r 1d20" }, { "text": ".jrrp" }]
+    }
+  }
+}
+~~~
+
+ストリーミングで提案を送る場合は本文の終了時に `input_state=10` を送らず、提案の生成中は `11` を使えます。`suggest_prompt` は最後の `20` のチャンクだけに付けます。
+
+ボットがつつかれると、`message_type=104` と `nudge` を識別し、既存の `onPoke` と返信ルールで処理します。返信にはメッセージ ID を使い、表示文をコマンドとして実行しません。グループの受信範囲変更には `GROUP_BOT_RECV_SCOPE_CHANGE` の `event_id` を使います。拒否された返信を能動メッセージとして再送することはありません。再試行できる返信では同じ `msg_id` と `msg_seq` を使います。
+
 ## JS のネイティブのイベントフック
 
 以下は **Dice!Next が追加したネイティブのフック** で、SealDice の標準のインターフェースの宣言ではありません。既存の SealDice 形式のイベントのインターフェースは元のシグネチャのままです。

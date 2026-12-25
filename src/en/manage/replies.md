@@ -45,6 +45,8 @@ Old reply references are normalized when imported; ambiguous content is never re
 
 ### Poke replies
 
+QQ Official Bot uses these rules when someone pokes the current bot in a direct chat, a group mention or a full group message feed. Configure a text reply or map the poke to a command such as `.jrrp`. Pokes between members do not trigger a reply. The bot does not poke back.
+
 Click the "Poke reply" button to the left of "Add broadcast". It is a single event trigger: it needs no keyword and doesn't take part in the priority ordering of keyword rules.
 
 - It also supports several weighted replies, variables, images, trigger probability, cooldown, daily limit and group / user restrictions.

@@ -151,6 +151,28 @@ QQ 訊息按鈕標題最多 10 個字元。Next 會從操作說明中去掉逗�
 
 `qq_stream_message` 僅用於私聊，`body` 保留 `input_mode`、`input_state`、`index`、`content_type`、`content_raw`、`stream_msg_id` 等官方欄位。首片返回的 `id` 用於後續分片；呼叫方負責維護順序和內容字首。這是介面能力，不表示現有 AI 聊天預設改為流式傳送。
 
+單聊文本和 Markdown 訊息可在 `body.suggest_prompt` 中提供 1 至 3 條建議。每條 `text` 須非空，最多 20 個字元。下例使用收到的訊息 ID 和序號進行被動回覆。
+
+~~~json
+{
+  "action": "qq_send_message",
+  "params": {
+    "userOpenId": "USER_OPENID",
+    "body": {
+      "msg_type": 0,
+      "content": ".help",
+      "msg_id": "MESSAGE_ID",
+      "msg_seq": 1,
+      "suggest_prompt": [{ "text": ".r 1d20" }, { "text": ".jrrp" }]
+    }
+  }
+}
+~~~
+
+需要自動建議時，流式正文結束後跳過 `input_state=10`，可用 `11` 表示正在生成建議，僅在最後的 `20` 分片攜帶 `suggest_prompt`。
+
+戳一戳通過 `message_type=104` 和 `nudge` 識別。指向當前機器人的戳一戳進入原有的 `onPoke` 和戳一戳回覆流程，使用訊息 ID 回覆。展示文案不參與指令匹配。群訊息接收範圍變更則使用 `GROUP_BOT_RECV_SCOPE_CHANGE` 的 `event_id`。訊息被拒後不會換成主動訊息重發。符合重試條件的被動回覆複用原 `msg_id` 和 `msg_seq`。
+
 ## JS 原生事件鉤子
 
 以下是 **Dice!Next 新增的原生鉤子**，不是對 SealDice 標準介面的宣告。原有海豹風格事件介面保持原有簽名。

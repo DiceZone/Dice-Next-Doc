@@ -149,6 +149,28 @@ Private chats only, lasting 1–60 seconds. Use either `msg_id` for ordinary mes
 
 `qq_stream_message` is for private chats only; `body` keeps official fields such as `input_mode`, `input_state`, `index`, `content_type`, `content_raw` and `stream_msg_id`. The `id` returned by the first chunk is used for later chunks; the caller maintains the order and content prefix. This is an API capability and doesn't mean the existing AI chat switches to streaming by default.
 
+Direct text and Markdown messages accept one to three suggestions in `body.suggest_prompt`. Each `text` must contain 1 to 20 characters. This example replies using the incoming message ID and a reply sequence number.
+
+~~~json
+{
+  "action": "qq_send_message",
+  "params": {
+    "userOpenId": "USER_OPENID",
+    "body": {
+      "msg_type": 0,
+      "content": ".help",
+      "msg_id": "MESSAGE_ID",
+      "msg_seq": 1,
+      "suggest_prompt": [{ "text": ".r 1d20" }, { "text": ".jrrp" }]
+    }
+  }
+}
+~~~
+
+When including suggestions in a stream, skip `input_state=10` after the body. You can use `11` while generating suggestions. Include `suggest_prompt` only in the final chunk with state `20`.
+
+A poke targeting this bot (`message_type=104`, `nudge`) goes through the existing `onPoke` hook and poke reply rules. Replies use the message ID. Display text never runs as a command. Group reception changes use the `event_id` of `GROUP_BOT_RECV_SCOPE_CHANGE`. The adapter does not resend rejected replies as proactive messages. Eligible retries reuse the original `msg_id` and `msg_seq`.
+
 ## Native JS Event Hooks
 
 The following are **native hooks added by Dice!Next**, not declarations of SealDice standard interfaces. The existing SealDice-style event interfaces keep their original signatures.
