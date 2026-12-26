@@ -293,7 +293,7 @@ Reproduces the original Dice!'s console global configuration, managed in groups:
 |------|------|
 | Response switches | Global silence; globally disable `.jrrp` / `.me` / `.deck` / `.draw` / `.send` / `.help` |
 | Decks / display | Whether to hide deck `_` metadata keys |
-| Event responses | Group join requests / join feedback (welcome messages) / friend requests / friend added / leave groups with blacklisted users automatically / ban automatically when kicked / ban and leave automatically when muted / also ban the inviter |
+| Event responses | Group and friend requests, welcome messages, blacklisting and leaving groups |
 | Cloud / network | Cloud visibility and so on (items labeled "record" are reserved for now) |
 | External requests | The custom reply `{api:URL}` switch and timeout (off by default, private network addresses blocked automatically) |
 | Automatic maintenance | Local user / group record retention periods, friend / group command inactivity cleanup, per-round leave limit (see above) |
@@ -308,6 +308,21 @@ Globally disabling a command only applies to ordinary users; trust level 4 and a
 ::: info Dice master notifications have moved to the "Notifications" page
 Notification windows, event subscriptions, SMTP / webhook delivery and audit logs are now all managed on the [Notifications](/en/manage/notice) page.
 :::
+
+### Blacklisting and leaving groups
+
+Choose a scope in **Basic settings → Group and friend event responses** in the WebUI or **System settings → Feature settings → Event responses** in the App. All seven switches default to off and save immediately. Account settings override adapter settings, which override global settings. Use the reset button beside a switch to inherit just that value.
+
+| Event | Independent actions |
+| --- | --- |
+| This bot is kicked | Blacklist the operator, blacklist the inviter |
+| Another dice bot is kicked | Blacklist the operator |
+| This bot is muted | Blacklist the operator, leave, blacklist the inviter |
+| A blacklisted member is detected | Leave according to the group’s blacklist threshold |
+
+Enable only “Leave the group when this bot is muted” to leave silently without blacklisting anyone. Group-wide mutes and unmuting do not trigger these rules. The platform must identify a different user as the operator. Inviter actions require a recorded inviter. Group exemptions, allowlists, dice masters and trust protections still apply.
+
+Only OneBot and Milky support automatic blacklisting. Witnessed kicks count only for known dice bots confirmed to use ordinary QQ accounts. Kicks of official bots and accounts of unknown type are only logged. Manual blacklisting works across platforms.
 
 ## WebUI Settings Page
 

@@ -44,7 +44,7 @@ Chat notifications omit the adapter footer when sent by the same bot account tha
 
 An active leave is split into "request submitted, waiting for the platform to confirm" and the platform's actual receipt. A kick receipt that names someone else, and a disband receipt, take priority over an earlier leave request. A "kick" receipt with no other operator (the operator is empty, 0 or the bot itself) that matches a leave request this program just submitted is confirmed as an active leave and is not written to the blacklist or cloud blacklist.
 
-Automatic banning on kick / mute is configured in [System settings → Original global settings → Event responses](/en/manage/settings#original-global-settings) and is off by default on new installations. Only a kick that names someone else bans the operator; the leave receipts described above never trigger a ban. When the reason is unknown, it says so explicitly rather than guessing from the operator's account.
+[Set kick, mute and blacklist actions independently](/en/manage/settings#blacklisting-and-leaving-groups). Notification subscriptions do not control these actions. Voluntary departure confirmations never trigger blacklisting.
 
 Friend and group requests state the requester, the group, the decision and its basis. Approval calls only say "automatic accept / reject submitted"; the relationship is confirmed by the actual platform event.
 

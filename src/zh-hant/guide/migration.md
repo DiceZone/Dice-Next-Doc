@@ -193,4 +193,6 @@ JS 插件的相容來源是 **SealDice（海豹）`sealdice-core`**，不是舊 
 
 `GroupClearLimit` 對應每輪退群數量上限；舊群配置的“免清”會對映為清理豁免，“忽略”保持徹底停用並免清，“免黑”對映為拉黑豁免。適用的 `GroupInvalidSize`、`LeaveBlackQQ`、`ListenGroupKick`、`ListenGroupBan`、`KickedBanInviter`、`BannedBanInviter` 設定按已有相容方式匯入。控制台檔案裡沒有寫出的項保持 Dice!Next 預設（被踢/禁言自動拉黑預設關）。未允許覆蓋資料時，已有設定優先。
 
+升級時保留各作用域原有的實際行為。`ListenGroupKick` 對應被踢與目擊時的操作者規則，`ListenGroupBan` 對應禁言後的操作者規則和退群。舊版中因主開關關閉而未生效的邀請人處罰會保持關閉。此後七項都可[獨立調整](/zh-hant/manage/settings#拉黑與退群)。
+
 早期 Dice!Next 曾把 `InactiveUserLine` 誤對映為刪好友天數。新版修正後續匯入，不會猜測並重置已經儲存的刪好友設定；用舊版遷移過的骰主請核對“好友未使用指令期限”，無需刪好友時設為 0。既有“自動退群”定時任務不會被遷移器重新設定、停用或刪除。
