@@ -622,6 +622,28 @@
     ]
   },
   {
+    "cmd": ".feedback/.fb",
+    "title": {
+      "zh-Hans": "反馈",
+      "zh-Hant": "回饋",
+      "en": "Feedback",
+      "ja": "フィードバック"
+    },
+    "category": "互动",
+    "sources": [
+      "Dice!Next"
+    ],
+    "example": ".fb 内容",
+    "descKey": "help.topic.feedback",
+    "replyKeys": [
+      "feedback.help",
+      "feedback.confirm"
+    ],
+    "replyPrefixes": [
+      "feedback."
+    ]
+  },
+  {
     "cmd": ".log",
     "title": {
       "zh-Hans": "跑团日志",
@@ -1912,29 +1934,6 @@
     },
     "replyPrefixes": [
       "fun.rulecmd."
-    ]
-  },
-  {
-    "cmd": "",
-    "title": {
-      "zh-Hans": "授权通知",
-      "zh-Hant": "授權通知",
-      "en": "Authorization notices",
-      "ja": "認証の通知"
-    },
-    "category": "系统",
-    "sources": [
-      "Dice!Next"
-    ],
-    "example": "",
-    "desc": {
-      "zh-Hans": "授权操作的共用通知。",
-      "zh-Hant": "授權操作的共用通知。",
-      "en": "Shared authorization notices.",
-      "ja": "認証操作の共通通知。"
-    },
-    "replyPrefixes": [
-      "authorize."
     ]
   }
 ]
