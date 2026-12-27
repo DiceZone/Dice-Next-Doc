@@ -3,6 +3,12 @@
   "repository": "DiceZone/Dice-Next",
   "releases": [
     {
+      "tag_name": "v3.2.2",
+      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.2.2",
+      "published_at": "2026-12-27T21:02:13Z",
+      "body": "相较于 [v3.2.1](https://github.com/DiceZone/Dice-Next/releases/tag/v3.2.1)，本次包含以下改动。\n\n## 新增功能\n\n- 接入 QQ 官方机器人戳一戳回复并修正消息重试与群事件处理（[主程序 · 73bbf7a](https://github.com/DiceZone/Dice-Next/commit/73bbf7a117077ea087547aaa14e2ff78f20544b5)）\n- 拆分群事件自动拉黑与退群规则并迁移旧配置（[主程序 · a686076](https://github.com/DiceZone/Dice-Next/commit/a686076c554909e8a4f27f9a6746c1c286e2dfb1)）\n- 支持自定义导航标志、面包屑和危险导航项并新增海豹经典皮肤（[WebUI · 4fc0df3](https://github.com/DiceZone/Dice-Next-WebUI/commit/4fc0df3d8f87f1fb436e60b4da53814a6c21c65d)）\n- 支持 QQ 官机纯文本消息和单聊自动建议（[WebUI · 99ab1f1](https://github.com/DiceZone/Dice-Next-WebUI/commit/99ab1f177616b4d7a75806fcf7b3d7ef845360cd)）\n- 支持七项拉黑与退群规则独立设置和单项恢复继承（[WebUI · 9010a7c](https://github.com/DiceZone/Dice-Next-WebUI/commit/9010a7c8fa4c8e84a1deea684c9880d8aaa22b98)）\n- 添加连接默认选择 QQ 官方机器人，并精简表单（[WebUI · 03f5e37](https://github.com/DiceZone/Dice-Next-WebUI/commit/03f5e373fd552cf47354bc297774a6321dc3d0e6)）\n\n## 问题修复\n\n- 仅 OneBot 和 Milky 的被踢、目击及禁言事件可触发自动拉黑。目击官机或身份不明的骰娘被移除时仅记录，手动拉黑不受影响。（[主程序 · 281e14c](https://github.com/DiceZone/Dice-Next/commit/281e14c23a6b18d378b3c3023eb4ae8ee00f2e4d)）\n- 嵌套过深的掷骰表达式返回错误（[主程序 · b1cbbce](https://github.com/DiceZone/Dice-Next/commit/b1cbbce634c5b3b337dc617ad70e8f76423dffab)）\n- 停用的规则包也显示正确的公式数量（[主程序 · 01905b6](https://github.com/DiceZone/Dice-Next/commit/01905b6aae283af6d5e3c79c274ce16c71fd2649)）\n- 群内关闭回复时测试台不再生成 AI 回复（[主程序 · c3c267a](https://github.com/DiceZone/Dice-Next/commit/c3c267a1443c0e6b2cdddd3fa80efa804330c1f2)）\n- 使用皮肤时不再遮住搜索框的图标，皮肤卡片的缩略图靠上对齐（[WebUI · 669dc64](https://github.com/DiceZone/Dice-Next-WebUI/commit/669dc648841f5437cb2a902e7aaec6fe888b4e14)）\n\n## 其他改进\n\n- 移除未使用的掷骰规则、消息格式化和辅助函数（[主程序 · 97e44b0](https://github.com/DiceZone/Dice-Next/commit/97e44b032d342ab73b355982a37a9b06f9f843ef)）\n- 移除未使用的组件、文案和依赖（[WebUI · a808282](https://github.com/DiceZone/Dice-Next-WebUI/commit/a8082822ca0ba511b9dd7ad0a49f0b2be70f5545)）\n- 拆出各面板自己的部分，供 CatOfficial 共用（[WebUI · 357bf62](https://github.com/DiceZone/Dice-Next-WebUI/commit/357bf6276d193c5a021238e507c544fe44270dab)）"
+    },
+    {
       "tag_name": "v3.2.1",
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.2.1",
       "published_at": "2026-12-25T00:35:56Z",
@@ -25,12 +31,6 @@
       "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.5",
       "published_at": "2026-12-22T22:12:30Z",
       "body": "相较于 [v3.1.4](https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.4)，本次包含以下改动。\n\n## 新增功能\n\n- .fb dev 附带骰娘账号、硬件信息与近期错误日志（[主程序 · 3893fbf](https://github.com/DiceZone/Dice-Next/commit/3893fbfa3b64dc19fbaf41a9f35b9e2bc08bca25)）\n- 旧口令含非标准字符时登录前告知，并可直接更换（[主程序 · e47a81f](https://github.com/DiceZone/Dice-Next/commit/e47a81ffcdc69f2aa576230c8528b03d8a859fc7)）\n- 通知中的用户名与群名以 &lt;&gt; 包裹，查不到时写明未知（[主程序 · d097872](https://github.com/DiceZone/Dice-Next/commit/d0978721f0f07e2113ae95841935808844524163)）\n- App 可使用第三方登录，提示文字统一为密码与跨群团务（[主程序 · c35f8f3](https://github.com/DiceZone/Dice-Next/commit/c35f8f31eda3611c28166411315d3f39c37ae703)）\n- 登录框只收标准字符，旧口令不合规时改为更换口令页（[WebUI · 7123b31](https://github.com/DiceZone/Dice-Next-WebUI/commit/7123b3199a0ea5df48d6bb25682066bb295c4f5a)）\n- 补全项目介绍中的技术栈（[WebUI · 37a5b84](https://github.com/DiceZone/Dice-Next-WebUI/commit/37a5b8448dc1ca4de4088ce657a593995cc77788)）\n\n## 问题修复\n\n- 内置登录下管理员的指令不再误报没有权限（[主程序 · 66cc33b](https://github.com/DiceZone/Dice-Next/commit/66cc33bc6a510669a7d92609a2fa7497c531906c)）\n- 统一面板文案，修正翻译缺失、错译与含义不清的说法（[WebUI · deb8742](https://github.com/DiceZone/Dice-Next-WebUI/commit/deb87423f0c1f3a39adb33aba254aa2cd2f14775)）"
-    },
-    {
-      "tag_name": "v3.1.4",
-      "html_url": "https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.4",
-      "published_at": "2026-12-21T19:19:49Z",
-      "body": "相较于 [v3.1.3](https://github.com/DiceZone/Dice-Next/releases/tag/v3.1.3)，本次包含以下改动。\n\n## 新增功能\n\n- OneBot 发言经平台确认后才记入聊天窗口，面板发送可查询确认结果（[主程序 · 946bfd6](https://github.com/DiceZone/Dice-Next/commit/946bfd6f1b4b29ba29cba536dbaa63b556a13db5)）\n- 新增诊断包接口，供 App 错误日志页导出（[主程序 · 20a0070](https://github.com/DiceZone/Dice-Next/commit/20a0070cfd4f014d55e799bbf19fca4486b7b81d)）\n- 增加玩家反馈指令、开发团队收件服务与修复通知（[主程序 · 699d08e](https://github.com/DiceZone/Dice-Next/commit/699d08e762ae443e6e2aa68158b1ca578a93f100)）\n- 增加反馈收件箱与转交开发团队的预览操作（[WebUI · 9aad814](https://github.com/DiceZone/Dice-Next-WebUI/commit/9aad8145eb36440c7b9ae04a8554654a17002620)）\n\n## 问题修复\n\n- 面板发送放宽确认等待，并记录骰娘账号在其他客户端发的消息（[主程序 · 7a54f62](https://github.com/DiceZone/Dice-Next/commit/7a54f6228e9e14e56fdf63a3dbf77c4c6852a1ae)）\n- 服务器拒收的反馈不再无限重试，按语言转达修复通知（[主程序 · 9278109](https://github.com/DiceZone/Dice-Next/commit/92781099b16256a70d9de2a83b6bb74a3b3b2eca)）\n\n## 其他改进\n\n- 移除独立反馈服务和发版回调，保留客户端接口（[主程序 · 4e73203](https://github.com/DiceZone/Dice-Next/commit/4e732035604366fad10f6b3e45a73e62c9d97848)）"
     }
   ]
 }
