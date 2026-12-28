@@ -1,5 +1,12 @@
 # Roadmap
 
+## Done · SealDice Data Import and More Complete Migration of Old Data (2026-12-29, unreleased)
+
+- "Import old Dice! or SealDice data" reads a SealDice program directory, `data` folder or backup archive: character sheets, group and personal settings, variables, lists, logs, texts, custom replies, decks, help, sensitive words, JS plugins with their data, and rule templates.
+- Custom replies gained "Evaluate content as a SealDice template", sharing variables with JS plugins.
+- Added for the original Dice!: timed on / off and Lua clock tasks, licenses, inviters, blacklist entries for groups and related people, word lists in `conf/censor/`, sheet templates, Lua code replies and variable conditions.
+- Scheduled tasks can turn global silent mode on or off. See [Data Migration](/en/guide/migration).
+
 ## Done · Command-by-Command Comparison with the Original (2026-12-28, unreleased)
 
 - Compared how each command works in the original Dice! and strengthened the weaker ones: `.ra` difficulties and named sheets, built-in weapon damage, `.ww` reading attributes, `.draw` with several different cards, decks without replacement outside a campaign, and `.pc new preset:name`.

@@ -194,6 +194,8 @@ Preview also supports variants and accepts an args object (such as {nick: "测�
 
 `GET /api/replies` without filters keeps the old contract of returning all rules. The WebUI's edit collections use `?scope=global`, `?scope=adapter&target=onebot_v11` or `?scope=account&target=<adapter ID>`; global can't take a target, and local scopes must have one. Filtering returns that scope's own rules, not a merged inherited view.
 
+When `sealTemplate` is `true`, the reply content is evaluated as a SealDice template; the default is `false`.
+
 Creating / changing rules uses `channelScope` (`global` / `adapter` / `account`) and `channelTarget`; old rules default to global. At runtime they are filtered by message platform and adapter ID, and invalid scopes can't be widened to global. At equal priority, account rules take precedence over platform and global ones. Poke configuration and keyword rules have different inheritance / candidate semantics; see [Advanced Replies](/en/manage/replies#global-platform-and-account-scopes).
 
 ## Bot Personas
@@ -295,7 +297,7 @@ Documents attached to rule packs keep `source` as `helpdoc:<rule pack>/<doc pack
 
 | Method | Path | Description |
 |------|------|------|
-| GET / POST | `/api/schedules` | Scheduled task list / create (with condition / action) |
+| GET / POST | `/api/schedules` | Scheduled task list / create (with condition / action; `silence` / `unsilence` affect the whole account and need no target) |
 | PUT / DELETE | `/api/schedules/{id}` | Update / delete |
 | GET / POST / DELETE | `/api/broadcast` | Triggered broadcasts |
 
@@ -348,7 +350,7 @@ Documents attached to rule packs keep `source` as `helpdoc:<rule pack>/<doc pack
 | Method | Path | Description |
 |------|------|------|
 | POST | `/api/assets/upload` · GET `/api/assets/{name}` | Image assets |
-| POST | `/api/legacy/import` | Original V2 data migration (request body `{ "dir": "path" }`; the database is backed up automatically before importing) |
+| POST | `/api/legacy/import` | Migration of original Dice! V2 or SealDice data (request body `{ "dir": "path" }`; the source is recognized from the content, and the database is backed up automatically before importing); see [Data Migration](/en/guide/migration) |
 
 ## Test Endpoint
 

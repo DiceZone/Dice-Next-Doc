@@ -194,6 +194,8 @@ QQ/KOOK/Discord 的文本与卡片结构共用实际发送序列化器，但这�
 
 `GET /api/replies` 不带筛选时保留返回全部规则的旧接口契约。WebUI 的编辑集合使用 `?scope=global`、`?scope=adapter&target=onebot_v11` 或 `?scope=account&target=<适配器ID>`；全局不能带 target，局部范围必须有 target。筛选返回该范围自己的规则，而非合并继承视图。
 
+`sealTemplate` 为 `true` 时，回复内容按海豹模板求值，缺省为 `false`。
+
 新增 / 修改规则使用 `channelScope`（`global` / `adapter` / `account`）及 `channelTarget`；旧规则缺省为全局。运行时按消息平台及适配器 ID 过滤，非法范围不能放宽为全局。相同优先级下账号规则优先于平台与全局。戳一戳配置和关键词规则的继承 / 候选语义不同，见[高级回复](/manage/replies#全局、平台与账号范围)。
 
 ## 骰娘人格
@@ -295,7 +297,7 @@ QQ/KOOK/Discord 的文本与卡片结构共用实际发送序列化器，但这�
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| GET / POST | `/api/schedules` | 定时任务列表 / 新建（含 condition / action） |
+| GET / POST | `/api/schedules` | 定时任务列表 / 新建（含 condition / action；`silence` / `unsilence` 作用于整个账号，不需要目标） |
 | PUT / DELETE | `/api/schedules/{id}` | 更新 / 删除 |
 | GET / POST / DELETE | `/api/broadcast` | 触发式广播 |
 
@@ -348,7 +350,7 @@ QQ/KOOK/Discord 的文本与卡片结构共用实际发送序列化器，但这�
 | 方法 | 路径 | 说明 |
 |------|------|------|
 | POST | `/api/assets/upload` · GET `/api/assets/{name}` | 图片资源 |
-| POST | `/api/legacy/import` | 原版 V2 数据迁移（请求体 `{ "dir": "路径" }`，导入前自动备份数据库） |
+| POST | `/api/legacy/import` | 旧版 Dice! V2 或海豹数据迁移（请求体 `{ "dir": "路径" }`，按内容识别来源，导入前自动备份数据库），见[数据迁移](/guide/migration) |
 
 ## 测试接口
 

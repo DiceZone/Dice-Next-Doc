@@ -281,9 +281,9 @@ Dice masters and trusted / allowlisted users are exempt; allowlisted groups, old
 
 The configuration, enabled state and execution of existing scheduled tasks don't change. If you previously set up automatic leaving through scheduled tasks, check them first so you don't run two identical policies at once.
 
-## Import Legacy Data
+## Import Old Dice! or SealDice Data
 
-Enter the path of the original Dice!'s data directory to migrate character sheets, player profiles, the blacklist, custom replies, decks, mods and more in one step, optionally overwriting data with the same name. See [Data Migration](/en/guide/migration).
+Enter the path of the original Dice!'s data directory, or of SealDice's `data` folder or backup archive, to migrate character sheets, player profiles, the blacklist, custom replies, decks, plugins and more in one step, optionally overwriting data with the same name. See [Data Migration](/en/guide/migration).
 
 ## Original Global Settings
 

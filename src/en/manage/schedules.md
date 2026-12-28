@@ -13,7 +13,7 @@ The main page shows a search box, an "Add" button and the existing tasks by defa
 | Target type | Group / private chat |
 | Target ID | Group ID / QQ number |
 | Days | Choose any of Monday–Sunday; none selected = every day |
-| Action | **Send message** / **Run plugin command** / **Leave group** |
+| Action | **Send message** / **Run plugin command** / **Leave group** / **Turn global silent mode on or off** |
 | Trigger condition | Empty = trigger on time unconditionally; `inactive>=7` means trigger only when the group has had no commands for ≥7 days. `>=` `>` `<=` `<` `==` are supported |
 | Content / plugin command / farewell | For the send action, the text to push; for the plugin action, the full trigger command; for the leave action, an optional farewell before leaving |
 
@@ -22,6 +22,10 @@ Content supports variables and function rendering: `{self}`, `{group}`, `{date}`
 ::: tip Cause-and-effect example: leaving inactive groups automatically
 Choose "Leave group" as the action and `inactive>=7` as the condition. This means "check at the set time; if nobody in the group has used a command for 7 days or more, send the farewell and leave"; if someone has used a command, that day is skipped.
 :::
+
+## Turning Global Silent Mode On or Off on a Schedule
+
+With the action "Turn on global silent mode" or "Turn off global silent mode", a task only needs an account and a time, and it affects the whole account. While silent, only the owner and trust level 4 (admins) get replies; everyone else can only use `.bot`. To silence the bot from 01:00 to 09:00 every day, create two tasks.
 
 ## Running Plugin Commands
 

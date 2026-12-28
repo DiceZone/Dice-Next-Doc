@@ -56,7 +56,7 @@ QQ 官群不會根據映射出的 QQ 號匹配信任等級或使用者白名單�
 - 列表帶頭像、目標型別標籤、原因與新增時間，支援按 QQ / 群號 / 原因搜尋和分頁。
 
 ::: tip 舊版資料遷移
-原版 Dice! 的 `BlackList.json` 可通過「系統設定 → 匯入舊版資料」一鍵遷入，詳見[資料遷移](/zh-hant/guide/migration)。
+原版 Dice! 的 `BlackList.json` 可通過「系統設定 → 備份恢復 → 匯入舊版 Dice! 或海豹資料」一鍵遷入，詳見[資料遷移](/zh-hant/guide/migration)。
 :::
 
 ## 雲黑名單

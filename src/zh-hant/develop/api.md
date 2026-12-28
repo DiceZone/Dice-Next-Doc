@@ -196,6 +196,8 @@ QQ/KOOK/Discord 的文本與卡片結構共用實際傳送序列化器，但這�
 
 `GET /api/replies` 不帶篩選時保留返回全部規則的舊介面契約。WebUI 的編輯集合使用 `?scope=global`、`?scope=adapter&target=onebot_v11` 或 `?scope=account&target=<适配器ID>`；全域性不能帶 target，區域性範圍必須有 target。篩選返回該範圍自己的規則，而非合併繼承檢視。
 
+`sealTemplate` 為 `true` 時，回覆內容按海豹模板求值，預設為 `false`。
+
 新增 / 修改規則使用 `channelScope`（`global` / `adapter` / `account`）及 `channelTarget`；舊規則預設為全域性。執行時按訊息平臺及適配器 ID 過濾，非法範圍不能放寬為全域性。相同優先順序下賬號規則優先於平臺與全域性。戳一戳配置和關鍵詞規則的繼承 / 候選語義不同，見[進階回覆](/zh-hant/manage/replies#全域性、平臺與賬號範圍)。
 
 ## 骰娘人格
@@ -297,7 +299,7 @@ QQ/KOOK/Discord 的文本與卡片結構共用實際傳送序列化器，但這�
 
 | 方法 | 路徑 | 說明 |
 |------|------|------|
-| GET / POST | `/api/schedules` | 定時任務列表 / 新建（含 condition / action） |
+| GET / POST | `/api/schedules` | 定時任務列表 / 新建（含 condition / action；`silence` / `unsilence` 作用於整個賬號，不需要目標） |
 | PUT / DELETE | `/api/schedules/{id}` | 更新 / 刪除 |
 | GET / POST / DELETE | `/api/broadcast` | 觸發式廣播 |
 
@@ -350,7 +352,7 @@ QQ/KOOK/Discord 的文本與卡片結構共用實際傳送序列化器，但這�
 | 方法 | 路徑 | 說明 |
 |------|------|------|
 | POST | `/api/assets/upload` · GET `/api/assets/{name}` | 圖片資源 |
-| POST | `/api/legacy/import` | 原版 V2 資料遷移（請求體 `{ "dir": "路径" }`，匯入前自動備份資料庫） |
+| POST | `/api/legacy/import` | 舊版 Dice! V2 或海豹資料遷移（請求體 `{ "dir": "路径" }`，按內容識別來源，匯入前自動備份資料庫），見[資料遷移](/zh-hant/guide/migration) |
 
 ## 測試介面
 
