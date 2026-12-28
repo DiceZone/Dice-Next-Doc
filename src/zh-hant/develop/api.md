@@ -308,6 +308,8 @@ QQ/KOOK/Discord 的文本與卡片結構共用實際傳送序列化器，但這�
 | GET / POST | `/api/logs` | 記錄列表 / 操作 |
 | DELETE | `/api/logs/{id}` | 刪除記錄（同步清理快取圖片） |
 | GET | `/api/logs/{id}/export?format=txt\|csv\|html` | 匯出（txt 與日誌站上傳內容一致；html 自包含帶圖） |
+| GET | `/api/logs/{id}/items` · `/api/game-sessions/{code}/items` | 逐條訊息，供日誌預覽使用；`?after=编号` 只取之後的新訊息，`total` 為訊息總數 |
+| GET | `/api/logs/image-keys` | 顯示新版 QQ 圖床圖片所需的臨時金鑰 |
 | POST | `/api/logs/{id}/upload` | 上傳日誌站（SealDice V1 協議） |
 | GET | `/api/logs/images/{file}` · `/api/chat/images/{file}` | 日誌 / 聊天快取圖片 |
 

@@ -306,6 +306,8 @@ QQ/KOOK/Discord の文章とカードの構造は実際の送信のシリアラ�
 | GET / POST | `/api/logs` | 記録の一覧 / 操作 |
 | DELETE | `/api/logs/{id}` | 記録を削除（キャッシュの画像も同時に整理） |
 | GET | `/api/logs/{id}/export?format=txt\|csv\|html` | 書き出し（txt はログサイトにアップロードする内容と同じ、html は画像付きで単体で完結） |
+| GET | `/api/logs/{id}/items` · `/api/game-sessions/{code}/items` | ログプレビュー用のメッセージ一覧。`?after=番号` でそれより新しいメッセージだけを取得、`total` はメッセージの総数 |
+| GET | `/api/logs/image-keys` | 新しい QQ 画像ホストの画像を表示するための一時的なキー |
 | POST | `/api/logs/{id}/upload` | ログサイトにアップロード（SealDice V1 のプロトコル） |
 | GET | `/api/logs/images/{file}` · `/api/chat/images/{file}` | ログ / チャットのキャッシュの画像 |
 

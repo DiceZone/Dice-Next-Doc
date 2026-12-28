@@ -256,7 +256,7 @@ const resp = await fetch(url, { method: 'POST', headers: {...}, body: {...} });
 | `seal.memberBan(ctx, groupId, userId, duration)` | 禁言（秒） |
 | `seal.memberKick(ctx, groupId, userId)` | 踢人 |
 | `seal.setPlayerGroupCard(ctx, template)` | 設傳送者群名片 |
-| `seal.ban.addBan(ctx, id, place, reason)` | 加黑名單（接骰孃的黑白名單系統） |
+| `seal.ban.addBan(ctx, id, place, reason)` | 加黑名單（接骰娘的黑白名單系統） |
 | `seal.ban.addTrust(ctx, id, place, reason)` | 加白名單 |
 | `seal.ban.remove(ctx, id)` | 移出名單 |
 | `seal.ban.getList()` / `seal.ban.getUser(id)` | 查詢名單 |

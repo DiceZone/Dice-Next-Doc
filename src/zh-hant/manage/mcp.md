@@ -108,7 +108,7 @@ MCP 專用憑據不能代替 WebUI Cookie、BDC 金鑰或管理 API Key；反過
 
 主機名忽略大小寫；瀏覽器來源會統一大小寫併合並 HTTP／HTTPS 預設埠（80／443）。這不會放寬子域名或非預設埠限制，例如 `https://ai.example.com:8443` 仍須單獨授權。
 
-管理頁面的跨站防護與 MCP 客戶端來源白名單相互獨立：授權 AI 網頁訪問 `/mcp`，不等於授權它修改骰孃的 MCP 設定。反代請保留瀏覽器的 `Origin`、`Sec-Fetch-Site` 及 `X-Dice-MCP-Request` 請求頭，不要為 `/api/system/mcp` 開放跨來源寫入。原生管理 API Key 呼叫仍可使用 JSON 請求。
+管理頁面的跨站防護與 MCP 客戶端來源白名單相互獨立：授權 AI 網頁訪問 `/mcp`，不等於授權它修改骰娘的 MCP 設定。反代請保留瀏覽器的 `Origin`、`Sec-Fetch-Site` 及 `X-Dice-MCP-Request` 請求頭，不要為 `/api/system/mcp` 開放跨來源寫入。原生管理 API Key 呼叫仍可使用 JSON 請求。
 
 ## 呼叫記錄與限制
 

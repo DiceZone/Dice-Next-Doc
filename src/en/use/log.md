@@ -6,7 +6,7 @@ Dice!Next can record your sessions in a group. When you finish, it organizes the
 
 Open **Data → Game Logs** and choose a page.
 
-- **Game logs** supports search, sorting and pagination. Preview a log and export TXT, CSV or HTML. A successful upload copies the link once. Use the copy button beside the read-only link in the dialog to copy it again.
+- **Game logs** supports search, sorting and pagination. [Preview](#log-preview) a log and export TXT, CSV or HTML. A successful upload copies the link once. Use the copy button beside the read-only link in the dialog to copy it again.
 - **Cross-group sessions** lists sessions spanning multiple groups. Check the session and linked groups and save the logs you need before ending a session or deleting a record.
 
 Ask participants before uploading and consider who can access the link. The chat commands below also work directly in the group.
@@ -141,6 +141,18 @@ In the web panel under **Data → Session logs → Log management** you can:
 - Upload to the log site manually to get a link, or delete a record after a styled confirmation; deleting also removes the log messages and locally cached images
 
 The panel's group management also offers **group file viewing and downloading**, so you can get log files sent during sessions back from there directly.
+
+### Log preview
+
+Choose **Preview** for a session log, a cross-group session or a log in group management to read it without uploading it to the log site. It is available in the web panel and in the App.
+
+- **Preview** gives each character a color. **Chat** shows message bubbles, renders Markdown and formulas in bot replies, and lets you edit or delete single messages. **Edit** changes the log text directly.
+- New messages are added while the log is being recorded. Turn off **Auto-scroll** to stay at the current position, or choose **Pause updates**.
+- **Characters** sets names, types, colors and avatars, hides the messages of a character, or links several accounts of one person as one character.
+- **Display options** hides commands, images, out-of-character lines, times, account IDs and more.
+- **Import file** opens logs exported by other programs, including SealDice JSON, QQ TXT exports, SinaNya and Foundry VTT. **Export text** saves the current content of the page.
+
+Changes on this page are not written back to the saved log and do not affect uploads. Character colors, avatars and display options are saved in the browser or on the device you use.
 
 ### Cross-group sessions
 

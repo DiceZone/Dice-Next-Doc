@@ -173,7 +173,7 @@ DailyNews 一類插件使用的 `eventMsg(".admin notice group/QQ … +8")` 與 
 
 ### 以骰娘身份執行指令
 
-`eventMsg` 的 `uid` 寫骰娘自己的賬號時，指令以骰孃的身份執行，許可權與原版一樣為最高階。舊輪盤等插件的禁言寫法可直接使用：
+`eventMsg` 的 `uid` 寫骰娘自己的賬號時，指令以骰娘的身份執行，許可權與原版一樣為最高階。舊輪盤等插件的禁言寫法可直接使用：
 
 ```lua
 eventMsg(".group " .. msg.fromGroup .. " ban " .. msg.fromQQ .. " 1", 0, getDiceQQ())

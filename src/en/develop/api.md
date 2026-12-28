@@ -306,6 +306,8 @@ Documents attached to rule packs keep `source` as `helpdoc:<rule pack>/<doc pack
 | GET / POST | `/api/logs` | Log list / operations |
 | DELETE | `/api/logs/{id}` | Delete a log (also cleans up cached images) |
 | GET | `/api/logs/{id}/export?format=txt\|csv\|html` | Export (txt matches what is uploaded to the log site; html is self-contained with images) |
+| GET | `/api/logs/{id}/items` · `/api/game-sessions/{code}/items` | Messages one by one, for the log preview; `?after=id` returns only newer ones, `total` is the number of messages |
+| GET | `/api/logs/image-keys` | Temporary keys needed to show images on the newer QQ image host |
 | POST | `/api/logs/{id}/upload` | Upload to the log site (SealDice V1 protocol) |
 | GET | `/api/logs/images/{file}` · `/api/chat/images/{file}` | Cached log / chat images |
 

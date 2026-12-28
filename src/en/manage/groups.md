@@ -45,7 +45,7 @@ After an explicit leave, leftover group list caches on the platform, messages in
 | AI | The group's AI switch and group memory management |
 | Plugins | Enable / disable plugins / mods for this group only |
 | Members | Member list and group admin actions such as mute / kick |
-| Logs | Export / upload / delete session logs |
+| Logs | Preview / export / upload / delete session logs |
 | Group files | View, download and upload group files |
 | Chat simulator | See group messages in real time and speak directly |
 
@@ -88,6 +88,7 @@ When the bot has group admin permission, group admins can configure automation i
 
 View the group's session logs (name / creator / start time / last recorded / message count):
 
+- **Preview**: read the colored log without uploading it; see [Log preview](/en/use/log#log-preview).
 - **Export**: TXT / Excel / web page (HTML; with "Save log images" on, images are embedded).
 - **Upload**: upload to the log site and copy the share link automatically. The log site address and upload protocol are configured in [System settings → Cloud services → Log site](/en/manage/cloud-services#log-site).
 - **Delete**: delete a log (its locally cached images are cleaned up too).
