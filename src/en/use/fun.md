@@ -33,13 +33,15 @@ Luck values are generated deterministically from the user and the date, so repea
 ## Random Names `.name` / `.nnn`
 
 ```
-.name              → one random name (each name randomly Chinese / English / Japanese)
-.name en 3         → 3 English names (cn / en / jp; at most 10 at a time)
+.name              → one random name (a mix of Chinese / English / Japanese / translated English)
+.name en 3         → 3 English names (cn / en / jp / enzh; at most 10 at a time)
 .nnn               → pick a random name and set it as your nickname right away
-.nnn jp            → rename with a Japanese name (cn / en / jp)
+.nnn jp            → rename with a Japanese name (cn / en / jp / enzh)
 ```
 
-Without a country, each name is randomly chosen from Chinese / English / Japanese (matching the original's mixed "random name" deck). Like `.nn`, `.nnn` also renames the character sheet currently bound.
+`enzh` gives English names translated into Chinese, such as 亚伦·阿德米林德. Like `.nn`, `.nnn` also renames the character sheet currently bound.
+
+Names are drawn from decks: `随机姓名` without a type, or `随机姓名_cn`, `随机姓名_en` and so on with one. [Copy them as user decks](/en/use/deck) and edit the copies to customise the names; after adding a deck named `随机姓名_ru`, `.name ru` works too.
 
 ## Narration `.me`
 

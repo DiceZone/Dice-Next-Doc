@@ -140,8 +140,8 @@ Useful when the Keeper asks for sheets to be locked, so they can't be changed in
 ```
 .nn 阿强           → set your dice nickname to "阿强"
 .nn                → clear the nickname
-.nnn               → pick a random name and set it as your nickname (random Chinese / English / Japanese name)
-.nnn jp            → a Japanese name (cn / en / jp)
+.nnn               → pick a random name and set it as your nickname (a mix of Chinese / English / Japanese / translated English)
+.nnn jp            → a Japanese name (cn / en / jp / enzh)
 ```
 
 When a sheet is bound, `.nn` / `.nnn` also rename the bound sheet, so the two names stay the same.
