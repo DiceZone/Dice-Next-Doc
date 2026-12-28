@@ -812,9 +812,9 @@
   {
     "cmd": ".set",
     "title": {
-      "zh-Hans": "默认骰面",
-      "zh-Hant": "預設骰面",
-      "en": "Default Die"
+      "zh-Hans": "默认骰与规则",
+      "zh-Hant": "預設骰與規則",
+      "en": "Default Die and Rule"
     },
     "category": "掷骰",
     "sources": [
@@ -822,7 +822,7 @@
       "青果",
       "海豹"
     ],
-    "example": ".set 20 / .set",
+    "example": ".set 20 / .set list / .set coc7 / .set off",
     "descKey": "help.topic.set",
     "replyKeys": [
       "fun.set.done"
@@ -1090,6 +1090,36 @@
     ],
     "replyPrefixes": [
       "dismiss."
+    ]
+  },
+  {
+    "cmd": ".setrule",
+    "title": {
+      "zh-Hans": "修改本群规则",
+      "zh-Hant": "修改本群規則",
+      "en": "Change Group Rule",
+      "ja": "グループのルールの変更"
+    },
+    "category": "工具",
+    "sources": [
+      "Dice!Next"
+    ],
+    "example": ".setrule def 侦查=40 / .setrule export",
+    "descKey": "help.topic.setrule",
+    "replyKeys": [
+      "rule.custom.title",
+      "rule.custom.saved",
+      "rule.custom.exported",
+      "rule.custom.imported"
+    ],
+    "replyExamples": {
+      "rule.custom.title": ".setrule",
+      "rule.custom.saved": ".setrule def 侦查=40",
+      "rule.custom.exported": ".setrule export",
+      "rule.custom.imported": ".setrule import DNRULE1.…"
+    },
+    "replyPrefixes": [
+      "rule.custom."
     ]
   },
   {

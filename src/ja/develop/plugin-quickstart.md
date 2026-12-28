@@ -10,10 +10,10 @@ Dice!Next には 4 種類の拡張方法があり、「何をしたいか」で�
 | --- | --- | --- | --- |
 | キーワードの自動返信、条件による反応、カウンター | 管理パネルの「高度な返信」（因果ルール） | 不要 | [高度な返信](/ja/manage/replies) |
 | カードを引く、ランダムな文章 | デッキの JSON | 不要 | [デッキとランダム](/ja/use/deck) |
-| 項目の検索、ルール早見 | ヘルプ文書 / ルールパック | 不要 | [ヘルプ文書](/ja/manage/help-docs)、[ルールパックの作成](/ja/develop/rulepack) |
+| 項目の検索、ルール早見 | ヘルプ文書 / ルールパック | 不要 | [ヘルプ文書](/ja/manage/help-docs)、[ルールの作成](/ja/develop/rulepack) |
 | **カスタムのコマンド、処理、ネットワーク、定期タスク** | **JS プラグイン（推奨）** | JavaScript | このページ + [JS プラグイン API](/ja/develop/js-plugin-api) |
 | 元祖 Dice! の mod / Lua スクリプトを使い続ける | Lua mod | Lua | [Lua mod リファレンス](/ja/develop/lua-mod) |
-| ルール一式（能力値、コマンド、ヘルプ、スクリプト）をまとめる | ルールパックのバンドル | 任意 | [ルールパックの作成](/ja/develop/rulepack) |
+| ルール一式（能力値、コマンド、ヘルプ、スクリプト）をまとめる | ルールパックのバンドル | 任意 | [ルールの作成](/ja/develop/rulepack) |
 
 ::: tip ひとことで言うと
 **処理** を書くなら JS プラグイン、**内容** を配るならルールパックかデッキ、**古い mod** を移すなら Lua です。ルールパックは本質的に「入れ物」で、中に JS や Lua も入れられます。
@@ -132,5 +132,5 @@ ext.onNotCommandReceived = (ctx, msg) => {
 
 - 完全な API（`ctx`/`msg`/`cmdArgs` の各項目、すべての `seal.*` の関数、現在の制限の一覧）：[JS プラグイン API](/ja/develop/js-plugin-api)
 - 古い Dice! の mod をそのまま使う、または手を加える：[Lua mod リファレンス](/ja/develop/lua-mod)
-- 能力値のテンプレート、ヘルプ、スクリプトを 1 つのパックにまとめて公開する：[ルールパックの作成](/ja/develop/rulepack)
+- 能力値のテンプレート、ヘルプ、スクリプトを 1 つのパックにまとめて公開する：[ルールの作成](/ja/develop/rulepack)
 - HTTP でボットを操作する（外部のツールを作る）：[API リファレンス](/ja/develop/api)

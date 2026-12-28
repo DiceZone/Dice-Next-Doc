@@ -1,285 +1,330 @@
-# Writing Rule Packs
+# Writing Rules
 
-A rule pack is how Dice!Next bundles **rules, help documents and plugins** into one unit that can be **installed / enabled / disabled / deleted as a whole**. The dice master uploads a zip in the panel, players activate it in a group with `.set`, and the whole rule set takes effect in that group.
+A rule describes a game system: its attributes, how checks are rolled and judged, its commands, and its reference entries. Groups switch to it with `.set <rule>`, and only those groups are affected.
 
-> In one sentence: **one zip = one folder + one `pack.json` manifest + resources laid out by directory**. Convention over configuration: just put files in the matching subdirectories and the system finds them automatically, with no file list to write by hand.
+There are three ways to write a rule, and their contents are interchangeable:
 
----
+| Method | Suited to | Where |
+| --- | --- | --- |
+| Rule editor | Creating a rule and trying it as you go | Web panel → Extensions → Rules → New rule |
+| `.setrule` in chat | Changing a few items during a session | Groups and private chats, see [Rules](/en/use/rules#changing-this-group-s-rule) |
+| JSON file | Working in a text editor or keeping it in Git | This page |
 
-## 1. Directory Structure
-
-```
-my-rule-pack/
-├── pack.json          ← required: pack metadata (name / version / author / activation keys)
-├── rules/             ← rule files (attribute aliases / default die / custom commands / help)
-│   └── xxx.json
-├── helpdoc/           ← help lookups (entry → content, searchable with .help)
-│   └── xxx.json
-├── lua/               ← Lua plugins (original Dice! mods, directories or single files)
-│   ├── some-module/
-│   └── some-file.lua
-└── js/                ← JS plugins (SealDice compatible)
-    └── some-plugin.js
-```
-
-Every subdirectory is **optional**: you can include only `rules/` (purely declarative rules), only `lua/` (purely plugin rules), or any combination. Zip the whole folder to distribute it.
-
-::: tip Install and remove as a whole
-Deleting / disabling a pack = deleting / renaming this folder (done in one click in the panel). Every resource in the pack is registered or unregistered with it, leaving nothing behind.
-:::
-
----
-
-## 2. `pack.json` (Manifest)
-
-Only metadata; **no need** to list files one by one:
+## A Minimal Example
 
 ```json
 {
-  "name": "My Cthulhu Extension",
-  "id": "my-coc-extension",
-  "version": "1.0.0",
-  "author": "Jane Doe (QQ:12345678)",
-  "description": "A one-line summary shown on the rule card",
-  "setKeys": ["mycoc"]
+  "name": "pocket",
+  "fullName": "Pocket Rules",
+  "set": { "keys": ["pocket"], "diceSides": 20 },
+  "attributes": [
+    { "name": "Strength", "alias": ["str"], "value": 10 },
+    { "name": "Athletics", "value": "Strength/2" },
+    { "name": "Vigor", "alias": ["hp"], "value": "Strength", "max": "Strength" }
+  ],
+  "check": {
+    "dice": "1d20",
+    "total": "roll + skill",
+    "levels": [
+      { "name": "Success", "when": "total >= dc", "grade": "success" },
+      { "name": "Failure", "grade": "failure" }
+    ]
+  },
+  "commands": {
+    "add": {
+      "breather": { "script": "{% Vigor = Vigor + 1d6 %}{nick} takes a breather. Vigor {Vigor}", "help": "Recover 1d6 Vigor" }
+    }
+  }
+}
+```
+
+Import this file on the Rules page, then in a group:
+
+```
+.set pocket        → switch to Pocket Rules
+.st Strength14
+.ra Athletics 12   → roll 1d20 plus Athletics against 12
+.breather          → recover Vigor
+```
+
+## Basics
+
+| Field | Description |
+| --- | --- |
+| `name` | Required. Used as the file name and when other rules refer to this one; letters and digits are recommended |
+| `fullName` | The name shown in lists and when switching |
+| `version` `author` `description` | Version, author and description. Keep the original author when converting someone else's work |
+| `set.keys` | Keywords. `["pocket"]` means `.set pocket`; there can be several |
+| `set.diceSides` | The group's default die after switching |
+| `set.tip` | A message added to the reply when switching |
+| `extends` | The rule this one is based on, see below |
+
+### Base Rule
+
+When `extends` names another rule, everything in that rule is kept and your own content takes precedence. Attributes and commands with the same name are merged item by item. To remove a command, entry or deck of the base rule, set it to `null`; to remove an attribute, write `{ "name": "Strength", "removed": true }`.
+
+| Value | Effect |
+| --- | --- |
+| `"extends": "coc7"` | Builds on COC7 and keeps its base skill values, synonyms and automatic calculation |
+| `"extends": "none"` | An independent rule that uses nothing from COC7 |
+| Omitted | Independent if the rule has its own check, otherwise based on COC7 |
+
+## Attributes
+
+`attributes` is a list. The character sheet follows its order and groups.
+
+```json
+"attributes": [
+  { "name": "Strength", "alias": ["str", "STR"], "group": "Abilities", "value": 10, "create": "4d6kh3" },
+  { "name": "VigorMax", "value": "Strength*2", "hidden": true },
+  { "name": "Vigor", "group": "Status", "value": "VigorMax", "max": "VigorMax", "show": "{Vigor}/{VigorMax}" }
+]
+```
+
+| Field | Description |
+| --- | --- |
+| `name` | Name |
+| `alias` | Synonyms, recognized by `.st`, checks and commands |
+| `group` | Heading on the character sheet |
+| `value` | Used when the sheet has no value: a number or a formula such as `Strength/2` |
+| `max` | Upper limit, a number or a formula. `.st` changes and commands do not exceed it |
+| `create` | Dice rolled by `.pc build`. When set, the attribute is listed on the sheet even if it was not recorded |
+| `show` | Text shown in place of the value; formulas go inside `{ }`. When set, the attribute is listed on the sheet even if it was not recorded |
+| `hidden` | `true` leaves the attribute off the sheet |
+
+Division rounds down. Formulas can also call functions defined in `script`.
+
+## Checks
+
+When `check.dice` or `check.levels` is present, `.ra` and `.rc` roll and judge by these settings. Otherwise COC7 checks are used.
+
+```json
+"check": {
+  "dice": "1d20",
+  "bonus": "2d20kh1",
+  "penalty": "2d20kl1",
+  "total": "roll + skill",
+  "dc": "10",
+  "levels": [
+    { "name": "Critical", "when": "roll == 20", "grade": "critical", "text": "{nick} performs flawlessly." },
+    { "name": "Success", "when": "total >= dc", "grade": "success" },
+    { "name": "Failure", "grade": "failure" }
+  ],
+  "commands": ["test"]
 }
 ```
 
 | Field | Description |
 | --- | --- |
-| `name` | Display name of the pack |
-| `id` | Optional stable directory identifier using only safe file name characters; when omitted, the zip file name or the single root directory name is used |
-| `version` | Version number, such as `1.0.0` |
-| `author` | **Author**. When converting someone else's work, **always keep the original author** |
-| `description` | Summary |
-| `setKeys` | Array of activation keys. Players activate the pack with `.set <key>`; for example `["mycoc"]` → `.set mycoc` |
+| `dice` | The roll, such as `1d100`, `2d6` or `(skill)a11k5m6` |
+| `bonus` `penalty` | The roll with a bonus (advantage) or penalty (disadvantage). Omit them if the rule has none |
+| `total` | Turns the roll into the total. When omitted, the total is the roll itself |
+| `dc` | Difficulty used when the player gives none. With neither, only the total is shown and success is not judged |
+| `levels` | Success levels; the first one that holds applies. Omit `when` on the last one so it covers everything else |
+| `reply` | Template for the whole reply. When omitted, the default format is used |
+| `commands` | Command names that make checks in addition to `.ra` and `.rc` |
 
-> If `rules/*.json` in the pack declares its own `set.keys`, `setKeys` can be omitted (the rule's activation keys are used automatically).
+`grade` is used for statistics and development and can be `critical`, `extreme`, `hard`, `success`, `failure` or `fumble`. `text` is an extra line shown when the level is reached.
 
-::: warning Importing and updating
-An import must include a valid `pack.json`. The system first checks ZIP paths, file count and extracted size, rejecting path traversal, symbolic links and abnormal archives. A rule pack with the same `id` (or directory identifier) is never overwritten silently; `.set` activation keys, JS file names or Lua mod names that duplicate existing rules are also rejected explicitly. Delete the old pack before updating. If hot reload fails during import, enabling, disabling or deletion, the file operations are rolled back automatically.
-:::
+### Variables in Checks
 
----
-
-## 3. `rules/`: Rule Files
-
-Rule files are ordinary JSON defining the rule system's attributes, commands, default die and so on. Once activated they **take priority over built-in commands**, and help entries with the same name override the built-in ones too.
-
-```json
-{
-  "name": "My Cthulhu Extension",
-  "id": "my-coc-extension",
-  "set": {
-    "keys": ["mycoc"],
-    "diceSides": 100
-  },
-  "alias": {
-    "侦查": ["侦察", "观察", "spot"],
-    "力量": ["str", "STR"]
-  },
-  "computed": {
-    "理智上限": "99 - 克苏鲁神话"
-  },
-  "commands": {
-    "disable": ["jrrp"],
-    "alias": { "检定": "ra" },
-    "add": {
-      "稳定": {
-        "output": "{nick} makes a stability check: 1d100={1d100}",
-        "help": ".稳定 — make a stability check"
-      }
-    }
-  },
-  "help": {
-    "本规则": "This is my Cthulhu extension, which includes…"
-  }
-}
-```
-
-| Block | Purpose |
-| --- | --- |
-| `set.keys` | Activation keys; `set.diceSides` is the group's default die after activation |
-| `alias` | **Attribute synonyms**: `canonical name → [aliases…]`. Makes `.st 侦察50` and `.ra 观察` both recognized as 侦查 (Spot Hidden) |
-| `computed` | **Derived attributes**: computed from other attributes with an expression (such as maximum sanity) |
-| `commands.disable` | Block built-in commands (these commands stay silent in groups where the pack is active) |
-| `commands.alias` | Command aliases: `input word → target command` (`.检定` runs `.ra`) |
-| `commands.add` | **Custom commands** (DSL, see below). The value can be a string (output template) or an `{output, help}` object |
-| `help` | Pack-level help: `topic → text`, looked up with `.help <topic>` |
-
-### Expressions in custom commands (DSL)
-
-In the `output` template of `commands.add`, `{…}` is evaluated:
-
-| Syntax | Meaning |
-| --- | --- |
-| `{nick}` `{user}` `{group}` `{self}` `{date}` `{time}` | Nickname / QQ number / group ID / the bot's self-reference / date / time |
-| `{1d100}` `{3d6+2}` | Dice rolls (the same expression is rolled only once within one command) |
-| `{力量}` `{侦查}` | The value of an attribute on the sender's character sheet |
-| `{arg}` | The arguments following the command |
-| Arithmetic / comparison / ternary | `{力量 + 5}`, `{1d100 <= 侦查}`, `{1d100<=侦查 ? "success" : "failure"}` |
-| `min/max/abs` | `{max(力量, 敏捷)}`, `{abs(hp - 10)}` |
-
-When an attribute is missing or a function is unknown, the command returns a failure message instead of an error.
-
-::: warning Current scope limitation of attribute mappings
-Custom commands, blocked commands and Lua/JS plugins in a pack are activated per group; however, `alias`, `computed`, `defaults` and `derived` currently still go into a process-wide compatibility registry. Avoid declaring conflicting attribute aliases or defaults across several rule packs. Moving these attribute mappings to a full per-group scope is in the plan for a later refactor.
-:::
-
----
-
-## 4. `helpdoc/`: Help Lookups
-
-Structured help documents, **compatible with the SealDice** format. One file holds several entries:
-
-```json
-{
-  "mod": "Cthulhu Glossary",
-  "author": "Jane Doe",
-  "brief": "Quick reference for common terms",
-  "helpdoc": {
-    "百分骰": "Roll 1d100, used for most checks.",
-    "理智": "An investigator's mental stability; at zero they go permanently insane.",
-    "SAN": "&理智"
-  }
-}
-```
-
-- Key = entry name, value = content; players look it up with `.help <entry>`.
-- A value starting with `&` is an **alias** (`"SAN": "&理智"` means SAN points to 理智, sanity).
-- SealDice's `.xlsx` spreadsheet help documents can be converted to this format with `tools/convert_helpdoc.py` (see below).
-
-In groups where this pack is active, the pack's entries **take priority** over built-in / other sources with the same name.
-
-::: tip Which of the three "help / lookup" entries to use?
-A rule pack has three similar-looking things that do different jobs:
-
-| Entry | How players look it up | Good for |
+| Variable | Chinese form | Content |
 | --- | --- | --- |
-| The `helpdoc/` directory (this section) | `.help <entry>` | **Large numbers of lookup entries** such as terms, skills and spells: the first choice |
-| The `help` block in `rules/*.json` | `.help <entry>` | **A few notes** closely tied to a custom command |
-| The `entries` block in `rules/*.json` | `.rules <entry>` | Currently **only works for standalone rule files** and isn't connected inside rule pack bundles yet; don't use it for now |
+| `roll` | `出目` | The result of the dice |
+| `rolls` | `骰点` | The individual dice (an array) |
+| `skill` | `技能` | The value being checked |
+| `skillName` | `技能名` | The name of what is being checked |
+| `mod` | `加值` | The 2 in `.ra Athletics+2` |
+| `dc` | `难度` | The 15 in `.ra Athletics 15` |
+| `count` | `数量` | Number of bonus or penalty dice, 2 for `.rb2` |
+| `total` | `结果` | The result of `total` |
+| `result` | `判定` | Name of the level reached, for `text` and `reply` |
+| `detail` | `过程` | The rolling process, for `text` and `reply` |
+| `reason` | `原因` | The note at the end of the command |
 
-When in doubt, put everything in `helpdoc/`.
-:::
+If the rule does not use `mod`, the 2 in `.ra Athletics+2` is added to the skill.
 
-::: warning Sheet templates can't ship with packs yet
-The character sheet templates used by `.pc build` (`card-templates/*.json`) are currently only loaded from the bot's local `card-templates/` and `data/card-templates/` directories; **putting them in a rule pack zip has no effect**, and changes need a bot restart. To distribute sheet templates, tell users to put the files in `data/card-templates/` by hand.
-:::
+### Common Kinds of Checks
 
----
+```json
+// Roll 1d100; at or below the skill succeeds
+{ "dice": "1d100",
+  "levels": [ { "name": "Success", "when": "roll <= skill", "grade": "success" }, { "name": "Failure", "grade": "failure" } ] }
 
-## 5. `lua/` and `js/`: Plugins
+// Roll 2d6 plus an attribute, with three outcomes
+{ "dice": "2d6", "total": "roll + skill",
+  "levels": [ { "name": "Full success", "when": "total >= 10", "grade": "critical" },
+              { "name": "Partial success", "when": "total >= 7", "grade": "success" },
+              { "name": "Failure", "grade": "failure" } ] }
 
-Put complex logic (networking, state machines, complicated checks) in plugins:
-
-- `lua/`: original Dice! Lua mods; either a **directory** (with `reply/` causal replies, `script/`, `speech/` and so on) or a **single `.lua` file** (dispatched through `msg_order`).
-- `js/`: `.js` plugins compatible with SealDice.
-
-::: warning Plugins in a pack are "activated per group"
-Commands from plugins in a pack **don't work by default**; they only respond in groups where the pack has been activated with `.set <key>` (other groups and private chats are unaffected). This is the key to "per-group rule overrides".
-:::
-
-> Want a plugin to **work globally** (usable in every group, regardless of rule activation)? Then it isn't part of a rule pack; upload it separately in "Extensions".
-
----
-
-## 6. Activation and Priority
-
-1. The dice master **uploads the zip** on the "Rules" page of the panel → after validation it is installed to `data/rulepacks/<id>/`. The page shows a single parent rule pack card, and the rules, help, Lua and JS children can be viewed together under "View pack contents" rather than being scattered as duplicate, separately editable items.
-2. A group admin sends `.set <activation key>` in the group (such as `.set mycoc`) → the group's rule system switches.
-3. `.set list` lists all available rule systems, with `★` marking the one active in this group.
-4. Once activated, in that group:
-   - The pack's **custom commands / aliases / default die / attribute mappings** take effect and **take priority over built-in commands**;
-   - **Plugin commands** in the pack take effect;
-   - The pack's **help entries with the same names** take priority over the built-in ones.
-5. Other groups that haven't activated it don't run the pack's custom commands or plugins; see the warning above for the current limitation of attribute mappings.
-
----
-
-## 7. Converting Existing Mods / Plugins into Rule Packs
-
-Existing original Dice! Lua mods and single-file Lua/JS plugins can all be wrapped as rule packs. **Always keep the original author information when converting** (to respect the author and make the origin traceable).
-
-### With the script (Lua mods / single files)
-
-```bash
-python tools/convert_mod_to_pack.py <mod path> [activation key] [output directory]
-# Example: convert the maid RPG rules mod into a rule pack with the activation key maid
-python tools/convert_mod_to_pack.py server/data/mod/Maid-TRPG maid
+// Dice pool: roll as many d6 as the skill; each 5 or higher is one success
+{ "dice": "(skill)a11k5m6",
+  "levels": [ { "name": "Success", "when": "roll >= 1", "grade": "success" }, { "name": "Failure", "grade": "failure" } ] }
 ```
 
-The script:
-- Reads **name / author / version / brief** from the mod's `descriptor.json` / `<name>.json` and writes them into `pack.json` (**the author is kept as-is**);
-- Puts the mod directory into `lua/` unchanged;
-- If the descriptor has `helpdoc`, extracts it into `helpdoc/<name>.json`;
-- Generates an activation key automatically (or uses the one you specify).
+All of these can be chosen as a starting point for a new rule. JSON files cannot contain `//` comments; they are only used here for explanation.
 
-The generated `pack.json` has a `"convertedFrom"` field noting the source. Zip it after converting and it's ready to distribute.
+## Commands
 
-### Converting SealDice Excel help documents
-
-```bash
-python tools/convert_helpdoc.py <source directory> <output directory>
+```json
+"commands": {
+  "add": {
+    "dash": { "script": "{nick} dashes {Agility/5*2} m", "help": "Movement based on Agility" },
+    "hurt": { "script": "{% Vigor = Vigor - arg1 %}{nick} takes {arg1} damage. Vigor {Vigor}" }
+  },
+  "alias": { "attack": "ra Strength" },
+  "disable": ["jrrp", "sc"]
+}
 ```
 
-Converts SealDice's `.xlsx` (columns `Key | Synonym | Content | Description`) and `.json` help documents into this format; put the results in the pack's `helpdoc/`.
+| Field | Description |
+| --- | --- |
+| `add` | Custom commands. `script` is the reply template; `help` is shown by `.help <command>` and `.help <rule>` |
+| `alias` | Command shortcuts: `.attack` is the same as `.ra Strength` |
+| `disable` | Commands turned off while this rule is in use. Custom replies and plugins can still use the names |
 
-### Converting by hand
+Management commands such as `.set`, `.setrule`, `.help` and `.bot` cannot be renamed, disabled or replaced.
 
-Create a folder following "Directory Structure", write `pack.json` (**with the original author**), put plugin files into `lua/` or `js/` and help into `helpdoc/`, then zip it.
+### Writing Templates
 
-::: tip About attribute templates and rulebooks (old mod compatibility)
-- **Attribute aliases** such as `<any name='力量' alias='STR/str'>` in `model/*.xml` are **merged automatically** into `.st`/`.ra`, so `.st STR50` and `.ra DEX` recognize that rule system's attribute names directly, with nothing to write by hand.
-- Entries in `rulebook/*.yaml` (`{rule, manual:{term:explanation}}`, such as COC spells / weapons / Mythos, DND spells / monsters / items, the maid RPG manual) are **merged automatically** into `.help`, so `.help 弓箭` (bow) and `.help 深层魔法` (deep magic) give quick references directly.
-- Template entries in `speech/*.yaml` work as usual.
-- **Simple arithmetic derived / default values** with `text='javascript'`/`text='dicexp'` in `model/*.xml` (such as `闪避 = 敏捷/2`, `生命 = (体质+体型)/10`, `理智 = 意志`) **are calculated and saved automatically**: when these attributes are read without an explicit `.st`, they are computed from the formula; after `.st` sets the base characteristics on a new COC sheet, HP/SAN/MP are filled in automatically with a sheet summary (the "auto sheet" option can be turned off in settings).
-- **JS plugin rules**: `alias` (attribute aliases) and `defaultsComputed` (simple arithmetic derivations) in `seal.gameSystem.newTemplate(ByYaml)` are also merged automatically into `.st`/`.ra`, so attribute names of SealDice's JS custom rule systems work directly.
-- **Only** complex expressions (with conditions / strings / `Math.max` / `$` temporary variables) aren't translated yet; declare them yourself in the `computed` block of `rules/*.json`.
+- `{ }` contains a formula and prints its result. It can roll dice, use attributes, compare and branch.
+- `{% %}` contains statements that run without printing anything. Assigning to an attribute changes the character sheet.
+- `\n` starts a new line.
+
+| Form | Description |
+| --- | --- |
+| `{1d6 + Strength}` | Roll dice and add an attribute |
+| `{Strength > 50 ? 'strong', 1 ? 'average'}` | Branch: the first condition that holds is used |
+| `{% Vigor = Vigor - 1d6 %}` | Change an attribute, without exceeding its maximum |
+| `{arg}` `{arg1}` … `{arg9}` | Everything after the command, or its 1st to 9th word |
+| `{arg1 ?? 1}` | Use a default when it was not given |
+| `{draw('weather')}` | Draw from a deck |
+| `{target}` | Name of the player who was mentioned with @ |
+| `{nick}` `{user}` `{group}` `{self}` `{date}` `{time}` | Nickname, account, group number, the bot's name for itself, date, time |
+
+Formulas use DiceScript. Calculations you need repeatedly can be written as functions in `script`:
+
+```json
+"script": "func modifier(x) { return (x - 10) / 2 }",
+"attributes": [ { "name": "Strength", "value": 10 }, { "name": "Athletics", "value": "modifier(Strength)" } ]
+```
+
+::: tip Older syntax
+Earlier rules use `"output": "…"` or a plain string, which still work. That syntax only supports simple formulas and cannot change attributes. The editor can convert it with "Use the new syntax".
 :::
 
----
+## Reference, Help and Decks
 
-## 8. A Minimal Complete Example
+```json
+"entries": { "cover": "+2 for half cover, +5 for three-quarters cover" },
+"help": { "Pocket Rules": "A simple d20 rule set." },
+"decks": { "weather": ["sunny", "rain", "fog"] }
+```
+
+| Field | Used with |
+| --- | --- |
+| `entries` | `.rules <entry>` |
+| `help` | `.help <topic>` |
+| `decks` | `.draw weather`, only in groups that use this rule |
+
+## Other Fields
+
+| Field | Description |
+| --- | --- |
+| `sn` | Group name card format. As text it is used by `.sn auto`; as `{ "name": "format" }` it can be chosen with `.sn name` |
+| `create` | Generation templates besides `.pc build`: `{ "hero": { "Strength": "4d6kh3" } }` means `.pc build hero` |
+| `texts` | Replaces the bot's replies. Keys are the same as in [reply texts](/en/manage/commands), such as `"dice.roll.result"` |
+| `script` | Function definitions shared by all formulas and templates |
+
+## Sharing
+
+| Method | Description |
+| --- | --- |
+| Share code | "Share" on the Rules page or `.setrule export` in a group gives a text beginning with `DNRULE1.`. Send `.setrule import` followed by the code in another group to use it only there, or paste it on another bot's Rules page |
+| File | "Share → Download file" on the Rules page |
+| Link | Paste an https link to a rule file on the Rules page; GitHub file pages work too |
+| Rule pack | For rules that come with plugins, help documents or several rules, see below |
+
+"Import rule" on the Rules page first shows the contents (checks, attributes, commands and anything that needs attention) and saves only after you confirm. A rule with the same name is replaced.
+
+## Rule Packs
+
+When a rule comes with plugins, deck files or longer documentation, put everything in a ZIP:
 
 ```
 pocket-rules/
-├── pack.json
-├── rules/pocket.json
-└── helpdoc/pocket.json
+├── pack.json          required
+├── rules/             rule JSON
+├── helpdoc/           help documents for .help
+├── decks/             deck files, same formats as separately installed decks
+├── card-templates/    character generation templates
+├── lua/               Lua mods
+└── js/                JS plugins
 ```
 
-`pack.json`
-```json
-{ "name": "Pocket Rules", "version": "1.0.0", "author": "Your Name", "setKeys": ["pocket"] }
-```
+`pack.json`:
 
-`rules/pocket.json`
 ```json
 {
+  "id": "pocket",
   "name": "Pocket Rules",
-  "set": { "keys": ["pocket"], "diceSides": 100 },
-  "commands": { "add": { "运势": { "output": "{nick}'s fortune today: {1d100}/100", "help": ".运势 — check today's fortune" } } },
-  "help": { "Pocket Rules": "A minimal example rule pack." }
+  "version": "1.0.0",
+  "author": "Your name",
+  "description": "A simple d20 rule set",
+  "setKeys": ["pocket"]
 }
 ```
 
-`helpdoc/pocket.json`
+| Field | Description |
+| --- | --- |
+| `id` | Identifies the pack, so an update is recognized as the same pack. The folder name is used when omitted |
+| `setKeys` | Keywords. Can be omitted when a rule in `rules/` has `set.keys` |
+
+- Every folder is optional, but there must be at least one kind of content.
+- The contents only take effect in groups that have switched to the pack with `.set`.
+- Importing a pack with the same `id` replaces the old version. If that fails, the old version is restored.
+- Keywords and plugin file names cannot duplicate those of other enabled rules or plugins.
+- The ZIP can be up to 32 MiB, and up to 128 MiB when extracted.
+- Rules inside a pack can be edited on the Rules page; "Export" gives a ZIP that includes the changes.
+
+Format of help documents:
+
 ```json
-{ "mod": "Pocket Reference", "author": "Your Name", "helpdoc": { "运势": "Roll 1d100 to see today's fortune." } }
+{ "mod": "Pocket reference", "author": "Your name", "helpdoc": { "initiative": "Roll 1d20 plus Agility.", "init": "&initiative" } }
 ```
 
-Packaging: zip `pocket-rules/` into `pocket-rules.zip` → upload on the panel's "Rules" page → `.set pocket` in a group → `.运势` works, and `.help 运势` gives the quick reference.
+A value beginning with `&` points to another entry.
 
----
+## Converting from SealDice
 
-## 9. Summary
+The Rules page can import SealDice rule templates (JSON / YAML) and extension packages (`.sealpack`) directly:
 
-| What you want | Where it goes |
+| SealDice | Converted to |
 | --- | --- |
-| Attribute synonyms / default die / derived attributes | `alias` / `set` / `computed` in `rules/*.json` |
-| Simple custom commands (template + dice + attributes) | `commands.add` in `rules/*.json` (DSL) |
-| Block / rename built-in commands | `commands.disable` / `alias` in `rules/*.json` |
-| Lookup entries | `helpdoc/*.json` |
-| Complex logic (networking / state / complicated checks) | Plugins in `lua/` or `js/` |
-| Metadata (name / author / activation keys) | `pack.json` |
+| `alias` | Attribute synonyms |
+| `defaults` `defaultsComputed` | Attribute values and formulas |
+| `attrConfig` | Attribute order and how they are shown on the sheet |
+| `nameTemplate` | Group name card formats |
+| `setConfig` | Keywords, default die and message |
+| `helpdoc`, `decks`, `scripts` | The corresponding folders of the pack |
+
+JS plugins that register a rule with `seal.gameSystem.newTemplate` need no conversion: once installed, switch to them with `.set`. To distribute a plugin together with a rule, see the [example](/en/develop/rulepack-example-fu).
+
+Lua mods for the original Dice! can be packed with a script:
+
+```bash
+python tools/convert_mod_to_pack.py <mod path> [keyword] [output directory]
+```
+
+## Earlier Fields
+
+These fields still work; `attributes` is recommended for new rules. The rule editor merges them when it opens an older rule and saves them in the new format.
+
+| Field | Equivalent |
+| --- | --- |
+| `alias`: `{ "Spot": ["Observe"] }` | `attributes[].alias` |
+| `defaults`: `{ "Spot": 25 }` | `attributes[].value` (a number) |
+| `derived`: `{ "Dodge": "Agility/2" }` | `attributes[].value` (a formula) |
+| `computed` | `max` for HP, SAN and MP, otherwise `value` |
+
+Older rules without `set.keys` cannot be switched to. Their synonyms and default values apply to every group that has not switched to a rule.

@@ -35,7 +35,7 @@ Lua 模组详情显示兼容性提示：列出跳过的条件、旧 Dice! JS 动
 
 特殊标记：
 
-- **JS兼容规则**：以 `seal.gameSystem` / `coc.registerRule` 形式提供规则系统的 JS 插件，自动归入 `data/mod`，与原生 JSON 规则包区分。
+- **JS兼容规则**：以 `seal.gameSystem` / `coc.registerRule` 形式提供规则系统的 JS 插件，自动归入 `data/mod`。安装后可以用 `.set` 切换，也显示在[规则管理](/manage/rules)中。
 - **旧版（已被顶替）**：同名插件上传新版后旧版自动置灰停用。
 
 ## 更新检测
@@ -92,7 +92,7 @@ Lua 模组详情显示兼容性提示：列出跳过的条件、旧 Dice! JS 动
 
 ## 兼容性
 
-Lua 侧兼容原版 Dice! mod 生态；JS 侧的兼容目标是 **SealDice（海豹）插件 API**，不是旧 Dice! 的 JS 体系（含 `seal.vars` 人物卡桥接、`commands.disable` 覆盖内置指令等）。海豹规则类插件还可以转换打包成规则包分发，实战示例见[海豹插件转规则包](/develop/rulepack-example-fu)与[规则包开发](/develop/rulepack)。
+Lua 侧兼容原版 Dice! mod 生态；JS 侧的兼容目标是 **SealDice（海豹）插件 API**，不是旧 Dice! 的 JS 体系（含 `seal.vars` 人物卡桥接等）。用 `.set` 切换到插件登记的规则后，该插件的指令优先于同名的内置指令。海豹规则类插件还可以转换打包成规则包分发，实战示例见[海豹插件转规则包](/develop/rulepack-example-fu)与[规则包开发](/develop/rulepack)。
 
 2026-10-15 的本地实现已扩展完整 TOML 解析、概率 / 名单 / 共享限次 / 锁、clock 与安全事件、嵌套模组、规则书 / tape 及 XML 安全数值公式，尚未随本轮安装包发布。嵌套条目保留父级停用；同名目录与单文件插件用独立管理 ID，删除前请核对目标。旧 JS / Python、任意 XML 脚本与安全策略覆盖不执行，不能保证任意旧包直接可用；详见 [Lua 兼容边界](/develop/lua-mod#与原版的兼容性说明)。
 

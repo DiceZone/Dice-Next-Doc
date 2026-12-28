@@ -1,8 +1,52 @@
-# Rules Reference
+# Rules
 
-Look up rules during a session without opening the book. Dice!Next uses a local, extensible rules library that works offline and can be extended by you.
+A rule contains attributes, a way to make checks, commands and reference entries. Each group can use a different rule, change parts of it, or import one that someone shared.
 
-## Commands
+## Switching Rules
+
+| Command | Description |
+|------|------|
+| `.set list` | List the available rules; ★ marks the one in use |
+| `.set <rule>` | Switch the rule, such as `.set coc7`. Group admins only in groups; in private chat it affects only you |
+| `.set off` | Clear the selection and return to the default rule |
+| `.help <rule>` | Show the description and commands of a rule |
+
+After switching, the checks, attributes, commands, decks, help and default die of the rule apply to this group; other groups are not affected. Switching never rewrites character sheets.
+
+Groups that have not switched use the default rule. That is COC7 unless the dice master chooses another one in [Rules](/en/manage/rules).
+
+## Changing This Group's Rule
+
+`.setrule` only changes the current group; in private chat it affects only you. Changes require a group admin, while viewing and exporting are open to everyone.
+
+| Command | Description |
+|------|------|
+| `.setrule` | Show the rule in use and its custom changes |
+| `.setrule def Spot=40 Dodge=DEX/2` | Set the value used when a sheet has none; formulas are allowed |
+| `.setrule alias Spot=Observe,Lookout` | Add synonyms |
+| `.setrule cmd dash {nick} dashes {DEX/5*2} m` | Add a command, then use it as `.dash` |
+| `.setrule del Spot` | Delete one custom entry |
+| `.setrule clr` | Remove all custom changes and the imported rule |
+
+```
+.setrule cmd hurt {% HP = HP - arg1 %}{nick} takes {arg1} damage, {HP} left
+.hurt 3
+```
+
+See [Writing Rules](/en/develop/rulepack#writing-templates) for what a command can contain.
+
+## Sharing
+
+| Command | Description |
+|------|------|
+| `.setrule export [name]` | Export the current rule, including this group's changes, as a share code |
+| `.setrule import <code>` | Use a shared rule in this group only |
+
+A share code is a text beginning with `DNRULE1.` that can be forwarded as it is. Longer rules are sent as a group file instead; import the file on the Rules page of the web panel.
+
+## Rules Lookup
+
+Look up rules entries during a session, even offline.
 
 | Command | Description |
 |------|------|
@@ -10,8 +54,6 @@ Look up rules during a session without opening the book. Dice!Next uses a local,
 | `.rules book:entry` | Look up in a specific rulebook |
 | `.ruleset book` | Set the group's default rulebook (group admin) |
 | `.rule set book` | The original syntax, same as `.ruleset book` |
-
-## Usage
 
 ```
 .rules 大失败           → look up (the group's default book first, then all books) (大失败 = fumble)
@@ -24,7 +66,7 @@ Look up rules during a session without opening the book. Dice!Next uses a local,
 
 Entries are matched exactly or fuzzily (substring).
 
-## Built-in Rulebooks
+### Built-in Rulebooks
 
 The CoC7 Keeper Companion options can be switched on with `.set coc7r`; see the [coc7r guide](./coc7r). That is a separate runtime rules configuration, different from the reference book chosen with `.ruleset` for lookups.
 
@@ -35,9 +77,9 @@ The CoC7 Keeper Companion options can be switched on with `.set coc7r`; see the 
 
 The built-in entries are written in Chinese.
 
-## Custom Rulebooks
+### Custom Rulebooks
 
-A rulebook is a JSON file in the `data/rules/` directory (`rules/` at the package root is also supported), one book per file:
+The `entries` of a rule file are its rulebook. Create a rule on the Rules page of the web panel and fill in the reference entries, or put a JSON file in `data/rules/`:
 
 ```json
 {
@@ -50,8 +92,4 @@ A rulebook is a JSON file in the `data/rules/` directory (`rules/` at the packag
 }
 ```
 
-Add a new file to extend the rules library; dice masters can add whatever the systems they run need. You can also edit rulebooks directly on the Rules page of the web panel.
-
-::: tip Rule packs
-The same rulebook JSON can also declare **skill synonyms** (`alias`), the default die and other "rule pack" capabilities; entries and synonyms written in one file take effect together. A complete set of gameplay content (help lookups, sheet templates, plugins and so on) can be packaged as a rule pack, distributed and used right after importing. See [Writing Rule Packs](/en/develop/rulepack).
-:::
+After switching to a rule with `.set`, `.rules` looks in its entries first. See [Writing Rules](/en/develop/rulepack) for the full format.

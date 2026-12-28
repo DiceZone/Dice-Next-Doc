@@ -10,10 +10,10 @@ Dice!Next has four kinds of extensions; choose by what you want to do:
 | --- | --- | --- | --- |
 | Keyword auto-replies, conditional triggers, counters | "Advanced replies" (causal rules) in the web panel | No | [Advanced Replies](/en/manage/replies) |
 | Card draws, random text | Deck JSON | No | [Decks & Randomness](/en/use/deck) |
-| Entry lookups, rules reference | Help documents / rule packs | No | [Help Documents](/en/manage/help-docs), [Writing Rule Packs](/en/develop/rulepack) |
+| Entry lookups, rules reference | Help documents / rule packs | No | [Help Documents](/en/manage/help-docs), [Writing Rules](/en/develop/rulepack) |
 | **Custom commands, logic, networking, scheduled tasks** | **JS plugins (recommended)** | JavaScript | This page + [JS Plugin API](/en/develop/js-plugin-api) |
 | Keep using original Dice! mods / Lua scripts | Lua mods | Lua | [Lua Mod Reference](/en/develop/lua-mod) |
-| Package a whole rule set (attributes, commands, help, scripts) | Rule pack bundle | Optional | [Writing Rule Packs](/en/develop/rulepack) |
+| Package a whole rule set (attributes, commands, help, scripts) | Rule pack bundle | Optional | [Writing Rules](/en/develop/rulepack) |
 
 ::: tip In one sentence
 Write **logic** in JS plugins; ship **content** as rule packs or decks; migrate **old mods** with Lua. A rule pack is essentially a "container" that can also hold JS and Lua.
@@ -132,5 +132,5 @@ ext.onNotCommandReceived = (ctx, msg) => {
 
 - The full API (every field of `ctx`/`msg`/`cmdArgs`, all `seal.*` functions, the current list of limitations): [JS Plugin API](/en/develop/js-plugin-api)
 - Using or extending old Dice! mods directly: [Lua Mod Reference](/en/develop/lua-mod)
-- Publishing attribute templates, help and scripts as one package: [Writing Rule Packs](/en/develop/rulepack)
+- Publishing attribute templates, help and scripts as one package: [Writing Rules](/en/develop/rulepack)
 - Controlling the bot over HTTP (for external tools): [API Reference](/en/develop/api)

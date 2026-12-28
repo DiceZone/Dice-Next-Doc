@@ -18,6 +18,10 @@ Open `seal-fu.js` and you'll find it's actually **two kinds of things** mixed in
 
 A Dice!Next rule pack puts these three things in **separate places**:
 
+::: tip The plugin also works unchanged
+The plugin registers its rule with `seal.gameSystem.newTemplate`, so after installing `seal-fu.js` you can switch to it with `.set fu`. The steps in this article are for distributing a plugin, its documentation and a rule together.
+:::
+
 ```
 最终物语/
 ├── pack.json              ← manifest (name / author / activation keys)
@@ -50,26 +54,26 @@ A Dice!Next rule pack puts these three things in **separate places**:
 
 ### 2. `rules/最终物语.json`: the declarative part
 
-Translate `alias` and `setConfig` from the plugin's `ruleTemplate`, then add the **crucial `commands.disable`**:
+Translate `alias` and `setConfig` from the plugin's `ruleTemplate`:
 
 ```json
 {
   "name": "最终物语",
   "set": { "keys": ["fu", "最终物语"], "diceSides": 6 },
-  "alias": {
-    "敏捷骰面初始值": ["dex", "dexterity", "敏捷"],
-    "力量骰面初始值": ["mig", "might", "力量"],
-    "生命值": ["hp", "hit point", "hit points"],
-    "物防": ["pd", "df", "defense", "物理防御"]
-  },
-  "commands": { "disable": ["rc", "ri", "buff", "ds"] },
+  "extends": "none",
+  "attributes": [
+    { "name": "敏捷骰面初始值", "alias": ["dex", "dexterity", "敏捷"] },
+    { "name": "力量骰面初始值", "alias": ["mig", "might", "力量"] },
+    { "name": "生命值", "alias": ["hp", "hit point", "hit points"] },
+    { "name": "物防", "alias": ["pd", "df", "defense", "物理防御"] }
+  ],
   "help": { "最终物语": "Fabula Ultima rules. Switch with .set fu…" }
 }
 ```
 
 - `set.diceSides: 6` ← `setConfig.diceSides`: once activated, the group's default die becomes a d6.
-- `alias` ← `ruleTemplate.alias`: **copied directly**. This way `.st mig=8` is recognized as 力量骰面初始值 (initial Might die), and `.st dex=10` as 敏捷骰面初始值 (initial Dexterity die).
-- `commands.disable` ← **this is the key step for bringing the SealDice plugin in**; it's explained separately below.
+- `extends: "none"`: an independent rule that uses no COC7 attributes or default values.
+- `attributes[].alias` ← `ruleTemplate.alias`. This way `.st mig=8` is recognized as 力量骰面初始值 (initial Might die), and `.st dex=10` as 敏捷骰面初始值 (initial Dexterity die).
 
 ### 3. `helpdoc/最终物语.json`: help
 
@@ -101,15 +105,15 @@ Laying the files out isn't enough. A SealDice plugin runs in Dice!Next thanks to
 
 ### ① Attribute aliases merged into `.st` / `.ra` automatically
 
-`alias` in `rules/*.json` (as well as `alias` in the plugin's `seal.gameSystem.newTemplate`) is **merged automatically** into the character sheet system. So whether a player writes `.st 力量=8`, `.st mig=8` or `.st might=8`, it's all normalized to the same canonical attribute 力量骰面初始值. The plugin just reads by the canonical name and doesn't care which form the player used.
+In groups that use this rule, the synonyms in `rules/*.json` (and `alias` in the plugin's `seal.gameSystem.newTemplate`) apply to character sheets and checks. So whether a player writes `.st 力量=8`, `.st mig=8` or `.st might=8`, it's all normalized to the same canonical attribute 力量骰面初始值. The plugin just reads by the canonical name and doesn't care which form the player used.
 
-### ② `commands.disable`: overriding built-in commands
+### ② Plugin commands take priority over built-in commands with the same name {#plugin-commands-take-priority}
 
-The Fabula Ultima commands `.rc` (check), `.ri` (initiative), `.buff` and `.ds` **already have built-in meanings** in Dice!Next (`.rc` is a COC check, `.ds` is a DND death save…). By default **built-in commands take priority** and block the plugin's commands with the same names.
+The Fabula Ultima commands `.rc` (check), `.ri` (initiative), `.buff` and `.ds` share their names with built-in Dice!Next commands. Normally the built-in command answers; after a group switches to a rule, **the plugin commands that come with that rule take priority**. So `.rc` is the Fabula Ultima check in groups using that rule and the built-in check everywhere else.
 
-`commands.disable: ["rc","ri","buff","ds"]` makes these built-in commands "step aside" **in groups that have activated this rule pack**: once the built-ins are silent, the message falls through to the plugin's command with the same name. So in these groups `.rc` runs the Fabula Ultima check, while **groups that haven't activated it** still get the built-in COC check, without interfering with each other.
+Management and help commands such as `.bot`, `.set`, `.help` and `.log` are always handled by the built-in ones.
 
-> This is the essence of "per-group rule overrides": the same `.rc` means different things in groups using different rules.
+For a Lua mod, or to silence a built-in command while a rule is in use, list it in `commands.disable` of the rule file, for example `"commands": { "disable": ["rc", "ri"] }`.
 
 ### ③ The `seal.vars` ↔ character sheet bridge
 
@@ -153,11 +157,9 @@ Status effects and temporary attribute die adjustments are reflected in checks i
 
 Keep in mind that the following SealDice features currently **aren't** migrated automatically; they rely on the plugin's own logic or are left for manual work:
 
-- **Complex `attrConfig.showAs` / `nameTemplate` expressions** (SealDice rollvm's `{if …}` scripts): these are "conditional calculations" inside the declarative template, while Dice!Next's `rules` only support simple arithmetic derivations (`computed`). Fabula Ultima's card names and the `.st show` folding are implemented by the plugin calling `seal.setPlayerGroupCard` itself; they still work, but they weren't translated through `rules`.
+- **Functions that only exist inside the plugin, used in `attrConfig` and `nameTemplate`**: both are converted to sheet display and name card formats whose formulas are evaluated as DiceScript. Parts that call the plugin's internal functions must be rewritten or left to the plugin.
 - **String-type sheet attributes are read-only**: integer attributes are bridged **for reading and writing** through `seal.vars.intGet/intSet`; for **expression attributes** such as `.st 物防='dex+1'`, `seal.vars.strGet` can read the original text (which the plugin uses for linked evaluation), but writes with `strSet` go to the plugin's own variable storage and are **not written back to the character sheet**.
-- **Complex successRank / custom success levels in `seal.gameSystem`**: `alias` and simple `defaultsComputed` are merged, but complex judgments are still handled by the plugin's own code.
-
-> In short: **"attribute aliases + default die + reading and writing integer attributes + command overrides + help" all work automatically; only SealDice rollvm's complex template expressions aren't translated**, and those are usually consumed by the plugin's own code anyway, so they don't get in the way.
+- **Check algorithms written in the plugin's code**: leave them to the plugin, or rewrite them as the rule's `check`, see [Checks](/en/develop/rulepack#checks).
 
 ---
 
@@ -166,10 +168,12 @@ Keep in mind that the following SealDice features currently **aren't** migrated 
 | In seal-fu.js | In the rule pack |
 | --- | --- |
 | `ruleTemplate.setConfig.keys / diceSides` | `setKeys` in `pack.json` + `set` in `rules` |
-| `ruleTemplate.alias` | `alias` in `rules` |
-| Commands with the same names as built-ins (rc/ri/buff/ds) | Listed in `commands.disable` in `rules` |
+| `ruleTemplate.alias` | `attributes[].alias` in `rules` |
+| `ruleTemplate.attrConfig` | `attributes[].show` and `hidden` in `rules` |
+| `ruleTemplate.nameTemplate` | `sn` in `rules` |
+| Commands with the same names as built-ins (rc/ri/buff/ds) | Nothing to set; see [plugin commands take priority](#plugin-commands-take-priority) |
 | Functions such as `commandRc / commandBuff …` | Kept as-is in `js/seal-fu.js` |
 | `rcHelp / buffHelp …` | Entries in `helpdoc/*.json` |
 | `authors` | `author` in `pack.json` (**always keep it**) |
 
-Following this table, any SealDice rule plugin can be split into a Dice!Next rule pack. For the basic concepts, see [Writing Rule Packs](/en/develop/rulepack).
+Following this table, any SealDice rule plugin can be split into a Dice!Next rule pack. For the basic concepts, see [Writing Rules](/en/develop/rulepack).

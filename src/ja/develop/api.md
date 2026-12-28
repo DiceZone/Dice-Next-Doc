@@ -227,13 +227,20 @@ QQ/KOOK/Discord の文章とカードの構造は実際の送信のシリアラ�
 
 | メソッド | パス | 説明 |
 |------|------|------|
-| GET | `/api/rules` | 読み込まれたルールシステムの一覧 |
-| GET | `/api/rules/file` | ルールのファイルを読み取る |
-| POST | `/api/rules/upload` · `/api/rules/delete` · `/api/rules/toggle` | ルールのファイルのアップロード / 削除 / 有効化と無効化 |
-| PUT | `/api/rules/save` | ルールのファイルを保存（ルールエディター） |
-| POST | `/api/rules/test` | ルールのカスタムのコマンドの試し実行 |
-| GET | `/api/rulepacks` | ルールパック（bundle）の一覧 |
-| POST | `/api/rulepacks/upload` · `/api/rulepacks/toggle` · `/api/rulepacks/delete` | ルールパックの zip のアップロード / 有効化と無効化 / 削除 |
+| GET | `/api/rules` | ルール、プラグインが提供するルール、切り替え可能なルール、既定のルール |
+| PUT | `/api/rules/default` | 既定のルールを設定（`key` が空なら COC7） |
+| GET | `/api/rules/file?file=&folder=` | ルールファイルを読み取る。`folder` は含まれるルールパック |
+| POST | `/api/rules/inspect` | インポートする内容（`text` または base64 の `data`）を確認する。保存はしない |
+| POST | `/api/rules/upload` | ルールファイルを保存（`overwrite: false` なら同名のファイルを上書きしない） |
+| PUT | `/api/rules/save` | 既存のルールファイルを保存 |
+| POST | `/api/rules/delete` · `/api/rules/toggle` | ルールファイルの削除 / 有効化と無効化 |
+| GET | `/api/rules/share?file=&folder=` | 共有コードを取得 |
+| GET | `/api/rules/starters?lang=` | 新しいルールのひな形 |
+| POST | `/api/rules/test` | 未保存のルールでコマンドを 1 つ実行し、返信、エラー、変更された能力値を返す |
+| GET | `/api/rulepacks` | ルールパックの一覧 |
+| POST | `/api/rulepacks/upload` | ルールパックの ZIP をインストール（`overwrite: true` なら同じ識別子のものを置き換える） |
+| POST | `/api/rulepacks/toggle` · `/api/rulepacks/delete` | ルールパックの有効化と無効化 / 削除 |
+| GET | `/api/rulepacks/export?folder=` | ルールパックを ZIP でエクスポート |
 
 ## ヘルプの文書
 

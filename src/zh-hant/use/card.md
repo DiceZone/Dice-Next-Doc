@@ -118,7 +118,7 @@ SAN 的初始值等於意志（與原版 Dice! 一致）；99−克蘇魯神話�
 .pc redo           → 先清空当前卡再重新生成
 ```
 
-模板可自訂：把 JSON 模板放進 `card-templates/`（或 `data/card-templates/`）目錄並重啟骰娘，即可追加新的生成引數，支援骰點公式、牌堆抽取文本與 JS 表示式（暫不支援隨[規則包](/zh-hant/develop/rulepack)分發，需手動放置）。
+可以自訂生成方式：在[規則](/zh-hant/develop/rulepack#屬性)的屬性中填寫「生成時的擲骰式」，切換到這套規則後 `.pc build` 按它生成；也可以把 JSON 模板放進 `card-templates/`（或 `data/card-templates/`）目錄並重啟骰娘，或隨[規則包](/zh-hant/develop/rulepack#規則包)分發，支援骰點公式、牌堆抽取文本與 JS 表示式。
 
 ### `.pc lock` 卡片鎖定
 

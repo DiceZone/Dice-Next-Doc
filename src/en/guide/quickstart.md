@@ -74,7 +74,7 @@ If you don't want to connect QQ yet, you can try commands in the **Playground** 
 | Dice & checks | [User Guide](/en/use/dice) | Full dice / COC / DND syntax |
 | Character sheets | [Character Sheets](/en/use/card) | Creating and managing character sheets |
 | Decks & randomness | [Decks & Randomness](/en/use/deck) | Card draws, temporary decks, inline randomness |
-| Rules reference | [Rules Reference](/en/use/rules) | Look up COC / DND rules with `.rules` |
+| Rules | [Rules](/en/use/rules) | Switch rules with `.set`; look up COC / DND entries with `.rules` |
 | Fun & interaction | [Fun & Interaction](/en/use/fun) | Daily luck, random names, affection |
 | Session logs | [Session Logs](/en/use/log) | Session recording and the log site |
 | Keyword replies | [Keyword Replies](/en/use/reply) | Custom replies triggered by keywords |

@@ -20,6 +20,10 @@
 
 Dice!Next 的規則包恰好把這三者**分門別類**地放：
 
+::: tip 不需要改動插件也能使用
+插件用 `seal.gameSystem.newTemplate` 註冊了規則，安裝 `seal-fu.js` 後可以直接 `.set fu` 切換。本文的做法適合需要把插件、說明與規則一起分發的情況。
+:::
+
 ```
 最终物语/
 ├── pack.json              ← 清单（名字 / 作者 / 激活键）
@@ -52,26 +56,26 @@ Dice!Next 的規則包恰好把這三者**分門別類**地放：
 
 ### 2. `rules/最终物语.json` —— 宣告式部分
 
-把插件 `ruleTemplate` 裡的 `alias`、`setConfig` 翻譯過來，再加一個**關鍵的 `commands.disable`**：
+把插件 `ruleTemplate` 裡的 `alias`、`setConfig` 翻譯過來：
 
 ```json
 {
   "name": "最终物语",
   "set": { "keys": ["fu", "最终物语"], "diceSides": 6 },
-  "alias": {
-    "敏捷骰面初始值": ["dex", "dexterity", "敏捷"],
-    "力量骰面初始值": ["mig", "might", "力量"],
-    "生命值": ["hp", "hit point", "hit points"],
-    "物防": ["pd", "df", "defense", "物理防御"]
-  },
-  "commands": { "disable": ["rc", "ri", "buff", "ds"] },
+  "extends": "none",
+  "attributes": [
+    { "name": "敏捷骰面初始值", "alias": ["dex", "dexterity", "敏捷"] },
+    { "name": "力量骰面初始值", "alias": ["mig", "might", "力量"] },
+    { "name": "生命值", "alias": ["hp", "hit point", "hit points"] },
+    { "name": "物防", "alias": ["pd", "df", "defense", "物理防御"] }
+  ],
   "help": { "最终物语": "Fabula Ultima 规则。.set fu 切换…" }
 }
 ```
 
 - `set.diceSides: 6` ← `setConfig.diceSides`：啟用後本群預設切 6 面骰。
-- `alias` ← `ruleTemplate.alias`：**直接照抄**。這樣 `.st mig=8` 會自動識別成「力量骰面初始值」，`.st dex=10` 識別成「敏捷骰面初始值」。
-- `commands.disable` ← **這是把海豹插件接進來的關鍵一步**，下面專門講。
+- `extends: "none"`：獨立規則，不使用 COC7 的屬性與預設值。
+- `attributes[].alias` ← `ruleTemplate.alias`。這樣 `.st mig=8` 會自動識別成「力量骰面初始值」，`.st dex=10` 識別成「敏捷骰面初始值」。
 
 ### 3. `helpdoc/最终物语.json` —— 幫助
 
@@ -103,15 +107,15 @@ Dice!Next 的規則包恰好把這三者**分門別類**地放：
 
 ### ① 屬性別名自動併入 `.st` / `.ra`
 
-`rules/*.json` 的 `alias`（以及插件 `seal.gameSystem.newTemplate` 裡的 `alias`）會**自動併入**人物卡系統。於是無論玩家寫 `.st 力量=8`、`.st mig=8` 還是 `.st might=8`，都歸併到同一個規範屬性「力量骰面初始值」。插件按規範名讀取即可，不用關心玩家用了哪個寫法。
+`rules/*.json` 的同義詞（以及插件 `seal.gameSystem.newTemplate` 裡的 `alias`）在使用這套規則的群中用於人物卡與檢定。於是無論玩家寫 `.st 力量=8`、`.st mig=8` 還是 `.st might=8`，都歸併到同一個規範屬性「力量骰面初始值」。插件按規範名讀取即可，不用關心玩家用了哪個寫法。
 
-### ② `commands.disable` —— 覆蓋內建指令
+### ② 插件指令優先於同名的內建指令 {#插件指令優先於同名的內建指令}
 
-最終物語的 `.rc`（檢定）、`.ri`（先攻）、`.buff`、`.ds` 這些指令名，Dice!Next **本身就有內建含義**（`.rc` 是 COC 檢定、`.ds` 是 DND 死亡豁免…）。預設情況下**內建指令優先**，會把插件的同名指令擋住。
+最終物語的 `.rc`（檢定）、`.ri`（先攻）、`.buff`、`.ds` 與 Dice!Next 的內建指令同名。平時由內建指令處理；切換到某套規則後，**這套規則自帶的插件指令優先**。因此使用最終物語的群裡 `.rc` 是最終物語的檢定，其他群仍是內建檢定。
 
-`commands.disable: ["rc","ri","buff","ds"]` 的作用是：**在激活了本規則包的群裡**，讓這些內建指令「讓位」——內建靜默後，訊息就落到插件的同名指令上。於是這些群裡 `.rc` 走的是最終物語的檢定，而**沒啟用的群**仍是內建 COC 檢定，互不干擾。
+`.bot`、`.set`、`.help`、`.log` 等管理與幫助指令始終由內建處理。
 
-> 這是「單群規則覆蓋」的精髓：同一個 `.rc`，在不同規則的群裡意義不同。
+如果插件是 Lua 模組，或者希望某個內建指令在這套規則中不回應，請在規則檔案的 `commands.disable` 中列出，例如 `"commands": { "disable": ["rc", "ri"] }`。
 
 ### ③ `seal.vars` ↔ 人物卡橋接
 
@@ -155,11 +159,9 @@ Dice!Next 實現了同樣的語義：`seal.vars` 裡**無 `$` 字首**的名字�
 
 轉化時心裡要有數，下面這些海豹特性目前**不會**自動遷移，靠插件自身邏輯或留作手動：
 
-- **複雜的 `attrConfig.showAs` / `nameTemplate` 表示式**（海豹 rollvm 的 `{if …}` 指令碼）：這些是宣告式模板裡的「帶條件的計算」，Dice!Next 的 `rules` 只支援簡單算術衍生（`computed`）。最終物語的名片、`.st show` 摺疊是靠插件自己調 `seal.setPlayerGroupCard` 實現的，照樣能用，但不是經 `rules` 翻譯來的。
+- **`attrConfig` 與 `nameTemplate` 中只有插件才有的函式**：兩者會轉換為屬性的顯示內容與群名片格式，其中的算式按 DiceScript 計算；呼叫了插件內部函式的部分需要改寫，或保留插件自己的實現。
 - **字串型人物卡屬性只讀不寫**：整數屬性經 `seal.vars.intGet/intSet` **讀寫**雙向橋接；`.st 物防='dex+1'` 這類**表示式屬性**可用 `seal.vars.strGet` 讀到原文（插件據此聯動求值），但 `strSet` 寫入走插件自己的變數儲存，**不會寫回人物卡**。
-- **`seal.gameSystem` 的複雜 successRank / 自訂成功等級**：`alias` 與簡單 `defaultsComputed` 會併入，複雜判定仍由插件碼自行處理。
-
-> 簡單說：**「屬性別名 + 預設骰 + 整數屬性讀寫 + 指令覆蓋 + 幫助」全自動可用；只有海豹 rollvm 那一套複雜模板表示式不翻譯**——但它們通常本就由插件碼自己消費，不影響使用。
+- **寫在插件裡的檢定演算法**：需要插件繼續處理，或者改寫成規則的 `check`，見[檢定](/zh-hant/develop/rulepack#檢定)。
 
 ---
 
@@ -168,10 +170,12 @@ Dice!Next 實現了同樣的語義：`seal.vars` 裡**無 `$` 字首**的名字�
 | seal-fu.js 裡的 | 放進規則包的 |
 | --- | --- |
 | `ruleTemplate.setConfig.keys / diceSides` | `pack.json` 的 `setKeys` + `rules` 的 `set` |
-| `ruleTemplate.alias` | `rules` 的 `alias` |
-| 與內建同名的指令（rc/ri/buff/ds） | `rules` 的 `commands.disable` 列出來 |
+| `ruleTemplate.alias` | `rules` 的 `attributes[].alias` |
+| `ruleTemplate.attrConfig` | `rules` 的 `attributes[].show` 與 `hidden` |
+| `ruleTemplate.nameTemplate` | `rules` 的 `sn` |
+| 與內建同名的指令（rc/ri/buff/ds） | 不需要另外設定，見[插件指令優先](#插件指令優先於同名的內建指令) |
 | `commandRc / commandBuff …` 等函式 | 原樣留在 `js/seal-fu.js` |
 | `rcHelp / buffHelp …` | `helpdoc/*.json` 詞條 |
 | `authors` | `pack.json` 的 `author`（**務必保留**） |
 
-照這張表，任何海豹規則插件都能拆成 Dice!Next 規則包。基礎概念見[規則包編寫指南](/zh-hant/develop/rulepack)。
+照這張表，任何海豹規則插件都能拆成 Dice!Next 規則包。基礎概念見[規則編寫](/zh-hant/develop/rulepack)。

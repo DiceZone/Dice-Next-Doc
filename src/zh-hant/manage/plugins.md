@@ -37,7 +37,7 @@ Lua 模組詳情顯示相容性提示：列出跳過的條件、舊 Dice! JS 動
 
 特殊標記：
 
-- **JS相容規則**：以 `seal.gameSystem` / `coc.registerRule` 形式提供規則系統的 JS 插件，自動歸入 `data/mod`，與原生 JSON 規則包區分。
+- **JS相容規則**：以 `seal.gameSystem` / `coc.registerRule` 形式提供規則系統的 JS 插件，自動歸入 `data/mod`。安裝後可以用 `.set` 切換，也顯示在[規則管理](/zh-hant/manage/rules)中。
 - **舊版（已被頂替）**：同名插件上傳新版後舊版自動置灰停用。
 
 ## 更新檢測
@@ -94,7 +94,7 @@ Lua 模組詳情顯示相容性提示：列出跳過的條件、舊 Dice! JS 動
 
 ## 相容性
 
-Lua 側相容原版 Dice! mod 生態；JS 側的相容目標是 **SealDice（海豹）插件 API**，不是舊 Dice! 的 JS 體系（含 `seal.vars` 人物卡橋接、`commands.disable` 覆蓋內建指令等）。海豹規則類插件還可以轉換打包成規則包分發，實戰示例見[海豹插件轉規則包](/zh-hant/develop/rulepack-example-fu)與[規則包開發](/zh-hant/develop/rulepack)。
+Lua 側相容原版 Dice! mod 生態；JS 側的相容目標是 **SealDice（海豹）插件 API**，不是舊 Dice! 的 JS 體系（含 `seal.vars` 人物卡橋接等）。用 `.set` 切換到插件登記的規則後，該插件的指令優先於同名的內建指令。海豹規則類插件還可以轉換打包成規則包分發，實戰示例見[海豹插件轉規則包](/zh-hant/develop/rulepack-example-fu)與[規則包開發](/zh-hant/develop/rulepack)。
 
 2026-10-15 的本地實現已擴展完整 TOML 解析、機率 / 名單 / 共享限次 / 鎖、clock 與安全事件、巢狀模組、規則書 / tape 及 XML 安全數值公式，尚未隨本輪安裝包釋出。巢狀條目保留父級停用；同名目錄與單檔案插件用獨立管理 ID，刪除前請核對目標。舊 JS / Python、任意 XML 指令碼與安全策略覆蓋不執行，不能保證任意舊包直接可用；詳見 [Lua 相容邊界](/zh-hant/develop/lua-mod#與原版的相容性說明)。
 

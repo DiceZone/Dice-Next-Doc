@@ -10,10 +10,10 @@ Dice!Next 有四种扩展方式，按「想做什么」选：
 | --- | --- | --- | --- |
 | 关键词自动回复、条件触发、计数器 | 管理面板「高级回复」（因果规则） | 不用 | [高级回复](/manage/replies) |
 | 抽卡、随机文本 | 牌堆 JSON | 不用 | [牌堆与随机](/use/deck) |
-| 查询词条、规则速查 | 帮助文档 / 规则包 | 不用 | [帮助文档](/manage/help-docs)、[规则包编写](/develop/rulepack) |
+| 查询词条、规则速查 | 帮助文档 / 规则包 | 不用 | [帮助文档](/manage/help-docs)、[规则编写](/develop/rulepack) |
 | **自定义指令、逻辑、联网、定时任务** | **JS 插件（推荐）** | JavaScript | 本页 + [JS 插件 API](/develop/js-plugin-api) |
 | 沿用原版 Dice! 的 mod / Lua 脚本 | Lua mod | Lua | [Lua mod 参考](/develop/lua-mod) |
-| 打包一整套规则（属性、指令、帮助、脚本） | 规则包 bundle | 可选 | [规则包编写](/develop/rulepack) |
+| 打包一整套规则（属性、指令、帮助、脚本） | 规则包 bundle | 可选 | [规则编写](/develop/rulepack) |
 
 ::: tip 一句话选型
 写**逻辑**用 JS 插件；发**内容**用规则包或牌堆；迁移**老 mod** 用 Lua。规则包本质是个「容器」——它里面也可以装 JS 和 Lua。
@@ -132,5 +132,5 @@ ext.onNotCommandReceived = (ctx, msg) => {
 
 - 完整 API（`ctx`/`msg`/`cmdArgs` 每个字段、全部 `seal.*` 函数、当前限制清单）：[JS 插件 API 参考](/develop/js-plugin-api)
 - 老 Dice! 的 mod 想直接用或二次开发：[Lua mod 参考](/develop/lua-mod)
-- 想把属性模板、帮助、脚本打成一个包发布：[规则包编写指南](/develop/rulepack)
+- 想把属性模板、帮助、脚本打成一个包发布：[规则编写](/develop/rulepack)
 - 想通过 HTTP 操控骰娘（做外部工具）：[API 参考](/develop/api)

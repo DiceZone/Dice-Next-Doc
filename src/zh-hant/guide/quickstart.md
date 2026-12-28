@@ -76,7 +76,7 @@ OneBot 客戶端反向連線 Dice!Next：
 | 擲骰與檢定 | [使用手冊](/zh-hant/use/dice) | 完整擲骰 / COC / DND 語法 |
 | 角色卡 | [角色卡管理](/zh-hant/use/card) | 角色卡建立與管理 |
 | 牌堆與隨機 | [牌堆與隨機](/zh-hant/use/deck) | 抽牌、臨時牌堆、內聯隨機 |
-| 規則速查 | [規則速查](/zh-hant/use/rules) | `.rules` 查 COC / DND 規則 |
+| 規則 | [規則](/zh-hant/use/rules) | `.set` 切換規則，`.rules` 查 COC / DND 詞條 |
 | 娛樂與互動 | [娛樂與互動](/zh-hant/use/fun) | 人品、隨機名、好感度 |
 | 跑團記錄 | [跑團記錄](/zh-hant/use/log) | 跑團記錄與日誌站 |
 | 關鍵詞回覆 | [關鍵詞回覆](/zh-hant/use/reply) | 自訂關鍵詞觸發回覆 |

@@ -12,10 +12,10 @@ Dice!Next 有四種擴展方式，按「想做什麼」選：
 | --- | --- | --- | --- |
 | 關鍵詞自動回覆、條件觸發、計數器 | 管理面板「進階回覆」（因果規則） | 不用 | [進階回覆](/zh-hant/manage/replies) |
 | 抽卡、隨機文本 | 牌堆 JSON | 不用 | [牌堆與隨機](/zh-hant/use/deck) |
-| 查詢詞條、規則速查 | 幫助文件 / 規則包 | 不用 | [幫助文件](/zh-hant/manage/help-docs)、[規則包編寫](/zh-hant/develop/rulepack) |
+| 查詢詞條、規則速查 | 幫助文件 / 規則包 | 不用 | [幫助文件](/zh-hant/manage/help-docs)、[規則編寫](/zh-hant/develop/rulepack) |
 | **自訂指令、邏輯、聯網、定時任務** | **JS 插件（推薦）** | JavaScript | 本頁 + [JS 插件 API](/zh-hant/develop/js-plugin-api) |
 | 沿用原版 Dice! 的 mod / Lua 指令碼 | Lua mod | Lua | [Lua mod 參考](/zh-hant/develop/lua-mod) |
-| 打包一整套規則（屬性、指令、幫助、指令碼） | 規則包 bundle | 可選 | [規則包編寫](/zh-hant/develop/rulepack) |
+| 打包一整套規則（屬性、指令、幫助、指令碼） | 規則包 bundle | 可選 | [規則編寫](/zh-hant/develop/rulepack) |
 
 ::: tip 一句話選型
 寫**邏輯**用 JS 插件；發**內容**用規則包或牌堆；遷移**老 mod** 用 Lua。規則包本質是個「容器」——它裡面也可以裝 JS 和 Lua。
@@ -134,5 +134,5 @@ ext.onNotCommandReceived = (ctx, msg) => {
 
 - 完整 API（`ctx`/`msg`/`cmdArgs` 每個欄位、全部 `seal.*` 函式、當前限制清單）：[JS 插件 API 參考](/zh-hant/develop/js-plugin-api)
 - 老 Dice! 的 mod 想直接用或二次開發：[Lua mod 參考](/zh-hant/develop/lua-mod)
-- 想把屬性模板、幫助、指令碼打成一個包釋出：[規則包編寫指南](/zh-hant/develop/rulepack)
+- 想把屬性模板、幫助、指令碼打成一個包釋出：[規則編寫](/zh-hant/develop/rulepack)
 - 想通過 HTTP 操控骰娘（做外部工具）：[API 參考](/zh-hant/develop/api)

@@ -229,13 +229,20 @@ QQ/KOOK/Discord 的文本與卡片結構共用實際傳送序列化器，但這�
 
 | 方法 | 路徑 | 說明 |
 |------|------|------|
-| GET | `/api/rules` | 已載入規則系統列表 |
-| GET | `/api/rules/file` | 讀取規則檔案 |
-| POST | `/api/rules/upload` · `/api/rules/delete` · `/api/rules/toggle` | 規則檔案上傳 / 刪除 / 啟停 |
-| PUT | `/api/rules/save` | 儲存規則檔案（規則編輯器） |
-| POST | `/api/rules/test` | 規則自訂指令試跑 |
-| GET | `/api/rulepacks` | 規則包（bundle）列表 |
-| POST | `/api/rulepacks/upload` · `/api/rulepacks/toggle` · `/api/rulepacks/delete` | 規則包 zip 上傳 / 啟停 / 刪除 |
+| GET | `/api/rules` | 規則列表、以插件提供的規則、可切換的規則與預設規則 |
+| PUT | `/api/rules/default` | 設定預設規則（`key` 為空表示 COC7） |
+| GET | `/api/rules/file?file=&folder=` | 讀取規則檔案；`folder` 為所在的規則包 |
+| POST | `/api/rules/inspect` | 檢查待匯入的內容（`text` 或 base64 的 `data`），不儲存 |
+| POST | `/api/rules/upload` | 儲存規則檔案（`overwrite: false` 時不覆蓋同名檔案） |
+| PUT | `/api/rules/save` | 儲存已有的規則檔案 |
+| POST | `/api/rules/delete` · `/api/rules/toggle` | 刪除 / 啟停規則檔案 |
+| GET | `/api/rules/share?file=&folder=` | 取得分享碼 |
+| GET | `/api/rules/starters?lang=` | 新建規則時的起始內容 |
+| POST | `/api/rules/test` | 用未儲存的規則執行一條指令，返回回覆、錯誤與修改的屬性 |
+| GET | `/api/rulepacks` | 規則包列表 |
+| POST | `/api/rulepacks/upload` | 安裝規則包 ZIP（`overwrite: true` 時替換同一標識的規則包） |
+| POST | `/api/rulepacks/toggle` · `/api/rulepacks/delete` | 啟停 / 刪除規則包 |
+| GET | `/api/rulepacks/export?folder=` | 匯出規則包 ZIP |
 
 ## 幫助文件
 

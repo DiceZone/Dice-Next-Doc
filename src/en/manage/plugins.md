@@ -35,7 +35,7 @@ Each plugin shows its name, version, author, description and registered commands
 
 Special labels:
 
-- **JS-compatible rules**: JS plugins that provide a rule system through `seal.gameSystem` / `coc.registerRule` are filed automatically under `data/mod`, separate from native JSON rule packs.
+- **JS-compatible rules**: JS plugins that provide a rule system through `seal.gameSystem` / `coc.registerRule` are filed automatically under `data/mod`. Once installed, switch to them with `.set`; they are also listed in [Rules](/en/manage/rules).
 - **Old version (superseded)**: after you upload a new version of a plugin with the same name, the old version is grayed out and disabled automatically.
 
 ## Update Checks
@@ -92,7 +92,7 @@ Native libraries and system functions that a plugin calls on its own are not cov
 
 ## Compatibility
 
-On the Lua side, the original Dice! mod ecosystem is supported; on the JS side, the compatibility target is the **SealDice plugin API**, not the old Dice! JS system (including the `seal.vars` character sheet bridge and `commands.disable` to override built-in commands). SealDice rule plugins can also be converted and packaged as rule packs for distribution; see [Example: Converting a SealDice Plugin](/en/develop/rulepack-example-fu) and [Writing Rule Packs](/en/develop/rulepack).
+On the Lua side, the original Dice! mod ecosystem is supported; on the JS side, the compatibility target is the **SealDice plugin API**, not the old Dice! JS system (including the `seal.vars` character sheet bridge). After switching to a rule registered by a plugin with `.set`, that plugin's commands take priority over built-in commands with the same name. SealDice rule plugins can also be converted and packaged as rule packs for distribution; see [Example: Converting a SealDice Plugin](/en/develop/rulepack-example-fu) and [Writing Rules](/en/develop/rulepack).
 
 The local implementation from 2026-10-15 extends full TOML parsing, probability / lists / shared limits / locks, clocks and safe events, nested mods, rulebooks / tapes and safe XML numeric formulas; it hasn't shipped in an installation package yet. Nested entries keep their parent's disabled state, and directory and single-file plugins with the same name get separate management IDs, so check the target before deleting. Old JS / Python, arbitrary XML scripts and security policy overrides are not executed, so arbitrary old packages are not guaranteed to work as-is; see [Lua compatibility limits](/en/develop/lua-mod#compatibility-with-the-original).
 

@@ -118,7 +118,7 @@ Once a sheet is bound, your roll nickname shows the sheet's name automatically. 
 .pc redo           → clear the current sheet first, then generate again
 ```
 
-Templates are customizable: put a JSON template in the `card-templates/` (or `data/card-templates/`) directory and restart the bot to add new generation parameters. Templates support dice formulas, deck draw text and JS expressions (they can't yet be distributed with [rule packs](/en/develop/rulepack) and must be placed by hand).
+Generation can be customized: fill in the generation roll of the attributes in a [rule](/en/develop/rulepack#attributes), and `.pc build` uses it after you switch to that rule. You can also put a JSON template in the `card-templates/` (or `data/card-templates/`) directory and restart the bot, or distribute it in a [rule pack](/en/develop/rulepack#rule-packs). Templates support dice formulas, deck draw text and JS expressions.
 
 ### `.pc lock` locking a sheet
 

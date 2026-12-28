@@ -136,13 +136,14 @@ A glitch happens when more than half of the dice show 1; with no hits it is a cr
 
 ```
 .set 20            → set your personal default die to d20 (1-9999)
-.set               → reset to d100
-.set list          → list the rule systems you can switch to (★ marks the group's current one)
-.set coc7          → switch the group's rule system and its default die (group admin required)
+.set               → clear your default die and use the one of the group or rule
+.set list          → list the available rules (★ marks the one in use)
+.set coc7          → switch the group's rule and default die (group admin required)
 .set coc / .set dnd → switch to COC7 or DND5E
+.set off           → clear the selection and return to the default rule
 ```
 
-After setting a default die, both `.r` without an expression and `.rd` roll it. Rule systems are provided by [rule packs](/en/develop/rulepack); after switching, the commands, synonyms and so on from the pack apply to that group.
+Once a default die is set, both `.r` without an expression and `.rd` roll it. To switch, change or share rules, see [Rules](/en/use/rules).
 
 ## COC (Call of Cthulhu)
 

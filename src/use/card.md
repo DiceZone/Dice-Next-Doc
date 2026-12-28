@@ -116,7 +116,7 @@ SAN 的初始值等于意志（与原版 Dice! 一致）；99−克苏鲁神话�
 .pc redo           → 先清空当前卡再重新生成
 ```
 
-模板可自定义：把 JSON 模板放进 `card-templates/`（或 `data/card-templates/`）目录并重启骰娘，即可追加新的生成参数，支持骰点公式、牌堆抽取文本与 JS 表达式（暂不支持随[规则包](/develop/rulepack)分发，需手动放置）。
+可以自订生成方式：在[规则](/develop/rulepack#属性)的属性中填写「生成时的掷骰式」，切换到这套规则后 `.pc build` 按它生成；也可以把 JSON 模板放进 `card-templates/`（或 `data/card-templates/`）目录并重启骰娘，或随[规则包](/develop/rulepack#规则包)分发，支持骰点公式、牌堆抽取文本与 JS 表达式。
 
 ### `.pc lock` 卡片锁定
 

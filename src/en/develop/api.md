@@ -227,13 +227,20 @@ Read `/api/decks/file?name=<file name>&source=builtin` or `source=user` to state
 
 | Method | Path | Description |
 |------|------|------|
-| GET | `/api/rules` | Loaded rule systems |
-| GET | `/api/rules/file` | Read a rule file |
-| POST | `/api/rules/upload` · `/api/rules/delete` · `/api/rules/toggle` | Upload / delete / enable or disable rule files |
-| PUT | `/api/rules/save` | Save a rule file (rule editor) |
-| POST | `/api/rules/test` | Trial run of rule custom commands |
-| GET | `/api/rulepacks` | Rule pack (bundle) list |
-| POST | `/api/rulepacks/upload` · `/api/rulepacks/toggle` · `/api/rulepacks/delete` | Upload / enable or disable / delete rule pack zips |
+| GET | `/api/rules` | Rules, rules provided by plugins, selectable rules and the default rule |
+| PUT | `/api/rules/default` | Set the default rule (an empty `key` means COC7) |
+| GET | `/api/rules/file?file=&folder=` | Read a rule file; `folder` is the rule pack it belongs to |
+| POST | `/api/rules/inspect` | Check content to be imported (`text`, or `data` in base64) without saving it |
+| POST | `/api/rules/upload` | Save a rule file (`overwrite: false` keeps an existing file) |
+| PUT | `/api/rules/save` | Save an existing rule file |
+| POST | `/api/rules/delete` · `/api/rules/toggle` | Delete / enable or disable a rule file |
+| GET | `/api/rules/share?file=&folder=` | Get a share code |
+| GET | `/api/rules/starters?lang=` | Starting contents for a new rule |
+| POST | `/api/rules/test` | Run a command with an unsaved rule; returns the reply, error and changed attributes |
+| GET | `/api/rulepacks` | Rule pack list |
+| POST | `/api/rulepacks/upload` | Install a rule pack ZIP (`overwrite: true` replaces the pack with the same id) |
+| POST | `/api/rulepacks/toggle` · `/api/rulepacks/delete` | Enable or disable / delete a rule pack |
+| GET | `/api/rulepacks/export?folder=` | Export a rule pack as a ZIP |
 
 ## Help Documents
 

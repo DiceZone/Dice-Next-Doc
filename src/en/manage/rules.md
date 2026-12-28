@@ -1,66 +1,77 @@
 # Rules
 
-**Web panel → Extensions → Rules** manages importable rule packs (attribute aliases / derived formulas / reference manuals / custom commands); groups activate them with `.set <rule>`.
+**Web panel → Extensions → Rules**: install, edit and share rules. Groups switch with `.set <rule>`, see [Rules](/en/use/rules).
 
-## Rule Pack List
+## Default Rule
 
-Each rule pack shows its name, version, author, `.set` keyword, default die, and counts of aliases / derived formulas / reference entries / help; packs with custom commands, command aliases or disabled commands also list matching command badges.
+Used by groups and private chats that have not switched with `.set`. It is COC7 unless changed. Groups that have switched are not affected.
+
+## Rule List
+
+Each item shows its name, version, author, keyword, default die, kind of check and number of attributes.
 
 | Action | Description |
 |------|------|
-| Enable / disable | Turn a single rule pack on or off |
-| Edit online | Open the visual rule editor (see below) |
-| Export | Download the rule JSON file |
-| Delete | Remove a rule pack (built-in rules can't be deleted) |
+| Enable / disable | A disabled rule cannot be switched to, and groups using it return to the default rule |
+| Edit | Open the rule editor |
+| Share | Get a share code or download the rule file |
+| View contents | Rule packs only: view the rules, decks, help documents and plugins it contains, and edit its rules |
+| Export | Rule packs only: download a ZIP that includes your changes |
+| Delete | Built-in rules cannot be deleted |
 
-The list supports paging (with a selectable page size). Built-in rules (such as COC7, DND) are labeled "Built-in", and imported ones "Imported".
+Rules provided by plugins (SealDice JS plugins and Lua mods for the original Dice!) are listed too and can be enabled or disabled here. Install and configure them in [Plugins](/en/manage/plugins).
 
 ## Importing
 
-- **Import rule file**: a single rule JSON.
-- **Import rule pack (zip)**: one zip bundling rules + help documents + Lua/JS plugins (declared in a `pack.json` manifest), all of which take effect together after a group activates it with `.set`. The rule pack section shows statistics of rules / commands / help / plugins for each pack, and whole packs can be enabled, disabled or deleted (deleting removes the whole pack directory).
+Click "Import rule", then choose a file, drop a file, or paste:
 
-For the rule pack format and distribution, see [Writing Rule Packs](/en/develop/rulepack) and [Example: Converting a SealDice Plugin](/en/develop/rulepack-example-fu).
-
-## Compatible Rules
-
-Rule systems provided as plugins are also listed on this page and can be turned on or off directly:
-
-- **JS-compatible rules**: SealDice JS plugins (`seal.gameSystem` / `coc.registerRule`), listing the commands they register.
-- **Lua-compatible rules**: original Dice! Lua mods (including `model/*.xml` attribute templates such as COC7-TRPG / DND-5E).
-
-To upload / delete / configure such plugins, go to the [Plugins](/en/manage/plugins) page.
-
-## Visual Rule Editor
-
-Click "New rule", or "Edit online" on a rule pack, to open the editor. You can switch between **form mode** and **source mode** (editing the JSON directly) at any time:
-
-| Section | Content |
+| Source | Description |
 |------|------|
-| Basic info | Name (English, used as the file name), display name, version, author, default die, `.set` keyword |
-| Success levels | How check success levels are determined (built-in / custom / none) |
-| Attribute aliases | Canonical name + list of aliases (synonyms are normalized when recording with `.st`) |
-| Derived formulas | Attribute + formula (for example Dodge = DEX/2) |
-| Default values | Default attribute values |
-| Reference entries | Entries and explanations for `.rules` lookups |
-| Command aliases | Input word → target command |
-| Custom commands | Command name + output template (`{expression}` is evaluated and replaced, supporting dice, sheet values, ternary conditions and more) + help text |
-| Disabled commands | Built-in commands blocked while this rule is active |
+| Rule JSON | A single rule |
+| Rule pack ZIP | Rules, decks, help documents, character templates and plugins |
+| Share code | A text beginning with `DNRULE1.` |
+| Link | An https link to any of these files, including GitHub file pages |
+| SealDice rule template | JSON or YAML |
+| SealDice extension package | `.sealpack` |
 
-At the bottom of the editor is **live testing**: run commands directly with the content currently in the editor (test attributes can be injected), without saving.
+Before you confirm, the page shows what the rule contains and anything that needs attention, such as an installed version that will be replaced or a keyword already used by another rule. If a rule contains plugins, their code runs after importing; make sure you trust the source.
 
-Testing uses the editor's current unsaved JSON draft, covering the rule's custom commands, aliases and blocked commands. It doesn't write to installed rules, doesn't switch the active rule of a real group, and doesn't send messages to real groups. Syntax or rendering failures show the error directly; testing no longer uses only the saved version while ignoring the draft.
+## Rule Editor
 
-## Related Features (Not on This Page)
+"New rule" first asks for a starting point:
 
-| Need | Where to go |
-|------|--------|
-| Command prefix | [Settings](/en/manage/settings) |
-| COC house rules (critical success / fumble rules) | `.setcoc 0-7` in a group; `.setcoc help` shows what each number means; see [Dice & Checks](/en/use/dice) |
-| Help entries shipped with rule packs | Automatically included in the unified `.help` and the [Help Documents](/en/manage/help-docs) page |
+| Starting point | Check |
+|------|------|
+| House rules for COC7 | Keeps everything in COC7 and adds or changes parts of it |
+| Percentile | Roll 1d100; at or below the skill succeeds |
+| D20 plus modifier | Roll 1d20 plus a modifier against a difficulty, with advantage and disadvantage |
+| Dice pool | Roll as many D6 as the attribute and count successes |
+| 2D6 plus modifier | Roll 2d6 plus a modifier: 10+ is a full success, 7–9 a partial one |
+| 3D6 roll-under | Roll 3d6; at or below the skill succeeds |
+| Fate dice | Roll 4 Fate dice plus the skill against a difficulty |
+| Blank | Starts empty and does not use COC7 attributes |
+
+| Tab | Content |
+|------|------|
+| Basics | Name, keywords, default die, base rule and description |
+| Attributes | Name, value or formula, synonyms and group, plus the maximum, generation roll and display on the sheet. Switch to text editing to paste a whole table |
+| Checks | Dice, bonus and penalty dice, total, difficulty, success levels and reply |
+| Commands | Custom commands, command shortcuts and disabled commands |
+| Reference | Reference entries, help topics and decks |
+| Advanced | Group cards, reply texts and functions |
+| Source | Edit the JSON directly |
+
+The test area is always available. It runs a command with the unsaved contents of the editor, using attributes you type in. Tests never change character sheets or send messages to groups; if a command changes attributes, the new values are shown.
+
+See [Writing Rules](/en/develop/rulepack) for a description of every field.
+
+## Related
+
+| Need | Where |
+|------|------|
+| Change only one group | `.setrule` in the group, see [Rules](/en/use/rules#changing-this-group-s-rule) |
+| COC critical success and fumble rules | `.setcoc 0-7` in the group, see [Rolling and Checks](/en/use/dice) |
+| Command prefix | [System Settings](/en/manage/settings) |
 | Custom keyword replies | [Advanced Replies](/en/manage/replies) |
-| Black / white lists / trust | [Permissions](/en/manage/permissions) |
 
-## How Changes Apply
-
-Changes in the panel are saved and take effect immediately, with no restart needed.
+Changes take effect at once; no restart is needed.
