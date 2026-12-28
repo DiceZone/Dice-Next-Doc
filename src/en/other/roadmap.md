@@ -1,5 +1,20 @@
 # Roadmap
 
+## Done · Rebuilt Rule Packs (2026-12-29, unreleased)
+
+- A rule can define its own checks (dice, bonuses, difficulty, advantage and disadvantage, success levels), attribute table, commands, decks and reply texts, and can extend another rule.
+- Aliases, default values and formulas only apply in groups that use the rule, so rules no longer affect each other.
+- Added `.setrule`, `.set off`, switching rules in private chat, and a global default rule.
+- Rules can be passed on as share codes, files, ZIP archives or GitHub links, and SealDice rule templates and `.sealpack` files can be imported; the editor can try commands directly.
+- In groups that switched to a SealDice rule plugin, its own commands take priority over built-in ones with the same name. See [Rules](/en/manage/rules).
+
+## Done · SealDice Data Import and More Complete Migration of Old Data (2026-12-29, unreleased)
+
+- "Import old Dice! or SealDice data" reads a SealDice program directory, `data` folder or backup archive: character sheets, group and personal settings, variables, lists, logs, texts, custom replies, decks, help, sensitive words, JS plugins with their data, and rule templates.
+- Custom replies gained "Evaluate content as a SealDice template", sharing variables with JS plugins.
+- Added for the original Dice!: timed on / off and Lua clock tasks, licenses, inviters, blacklist entries for groups and related people, word lists in `conf/censor/`, sheet templates, Lua code replies and variable conditions.
+- Scheduled tasks can turn global silent mode on or off. See [Data Migration](/en/guide/migration).
+
 ## Done · Command-by-Command Comparison with the Original (2026-12-28, unreleased)
 
 - Compared how each command works in the original Dice! and strengthened the weaker ones: `.ra` difficulties and named sheets, built-in weapon damage, `.ww` reading attributes, `.draw` with several different cards, decks without replacement outside a campaign, and `.pc new preset:name`.
@@ -415,7 +430,6 @@ Item-by-item records from 2026-09-18 to 2026-10-03 have been added to the [Chang
 - Keep collecting compatibility feedback on plugins, logs and rule packs in real QQ environments.
 - Keep improving the custom rule system; Python isn't planned for now, old Dice! JS isn't supported for compatibility, and JS uses the SealDice system.
 - Refine backup item selection: with parent-child checkboxes, while keeping "one-click full backup", each feature area's configuration, players / groups / permissions, character sheets, chat records, session logs, statistics, decks, rule packs, help, templates, JS/Lua plugins and different media types can be chosen separately; manual and automatic backups share the selection list, and restoring overwrites by the list and verifies dependencies.
-- Complete per-group isolation of rule pack attribute mappings: move `alias`, `computed`, `defaults` and `derived` from the process-level compatibility registry to the rule context activated in the current group.
 - Keep improving real-machine compatibility of Discord / KOOK, and plan more TRPG rules and optional cloud capabilities.
 - Keep the QQ Official Bot 2.0 Webhook receiving plan at low priority. For now the Gateway WebSocket, which needs no public HTTPS, stays the default; only after real user demand forms will callback verification, request signature checking, multi-account routing, event deduplication and retry handling be implemented. For the full comparison see the [Discussion Archive](./discussion-archive#_2026-08-11-·-webhook-receiving-mode-for-qq-official-bot-2-0-low-priority).
 

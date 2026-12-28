@@ -194,6 +194,8 @@ QQ/KOOK/Discord の文章とカードの構造は実際の送信のシリアラ�
 
 `GET /api/replies` は絞り込みなしではすべてのルールを返す古い契約を保ちます。WebUI の編集の集合は `?scope=global`、`?scope=adapter&target=onebot_v11`、`?scope=account&target=<アダプター ID>` を使います。全体には target を付けられず、局所の範囲には target が必要です。絞り込みはその範囲自身のルールを返し、継承をまとめた表示ではありません。
 
+`sealTemplate` が `true` のとき、返信の内容を SealDice テンプレートとして評価します。既定は `false` です。
+
 ルールの追加 / 変更には `channelScope`（`global` / `adapter` / `account`）と `channelTarget` を使い、古いルールは既定で全体です。実行時はメッセージのプラットフォームとアダプター ID で絞り込み、不正な範囲を全体に広げることはできません。同じ優先度ではアカウントのルールがプラットフォームと全体より優先されます。つつくの設定とキーワードのルールでは継承 / 候補の意味が異なります。[高度な返信](/ja/manage/replies#グローバル、プラットフォーム、アカウントの範囲)を参照してください。
 
 ## ボットのペルソナ
@@ -302,7 +304,7 @@ QQ/KOOK/Discord の文章とカードの構造は実際の送信のシリアラ�
 
 | メソッド | パス | 説明 |
 |------|------|------|
-| GET / POST | `/api/schedules` | 定期タスクの一覧 / 新規作成（condition / action を含む） |
+| GET / POST | `/api/schedules` | 定期タスクの一覧 / 新規作成（condition / action を含む。`silence` / `unsilence` はアカウント全体に適用され、宛先は不要） |
 | PUT / DELETE | `/api/schedules/{id}` | 更新 / 削除 |
 | GET / POST / DELETE | `/api/broadcast` | 条件付きの一斉送信 |
 
@@ -355,7 +357,7 @@ QQ/KOOK/Discord の文章とカードの構造は実際の送信のシリアラ�
 | メソッド | パス | 説明 |
 |------|------|------|
 | POST | `/api/assets/upload` · GET `/api/assets/{name}` | 画像のリソース |
-| POST | `/api/legacy/import` | 原版 V2 のデータの移行（リクエストの本文は `{ "dir": "パス" }`。取り込みの前にデータベースを自動でバックアップ） |
+| POST | `/api/legacy/import` | 旧版 Dice! V2 または SealDice のデータの移行（リクエストの本文は `{ "dir": "パス" }`。出所は内容から判別し、取り込みの前にデータベースを自動でバックアップ）。[データ移行](/ja/guide/migration)を参照 |
 
 ## テストのエンドポイント
 

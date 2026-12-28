@@ -54,7 +54,7 @@ Blacklisted users / groups get no response to any command (blacklisted groups ar
 - The list shows avatars, target type labels, reasons and times added, with search by QQ / group ID / reason and paging.
 
 ::: tip Migrating old data
-The original Dice!'s `BlackList.json` can be migrated in one step through "System settings → Import legacy data"; see [Data Migration](/en/guide/migration).
+The original Dice!'s `BlackList.json` can be migrated in one step through "System settings → Backup & restore → Import old Dice! or SealDice data"; see [Data Migration](/en/guide/migration).
 :::
 
 ## Cloud Blacklist

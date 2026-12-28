@@ -1,12 +1,12 @@
 # Data Migration
 
-Migrate convertible data from the original Dice! (V2) to Dice!Next. The migrator keeps the old directory and never copies login credentials or WebUI passwords.
+Migrate convertible data from the original Dice! (V2) or [SealDice](#sealdice-data) to Dice!Next. The migrator keeps the original directory and never copies login credentials or WebUI passwords.
 
 ::: warning Current scope
 This is not a feature that moves the old data directory into the new version as-is. The original Dice! and Dice!Next differ in storage structure, campaign model and plugin runtime. After importing, keep the old directory and verify character sheets, campaigns, logs and plugins in a test group.
 :::
 
-## What Can Be Migrated
+## What Can Be Migrated from the Original Dice!
 
 The importer parses the raw files of an original Dice! data directory directly (including the binary `.dat` / `.RDconf` formats), converts them and writes them into Dice!Next:
 
@@ -14,18 +14,21 @@ The importer parses the raw files of an original Dice! data directory directly (
 |---------|------|--------|
 | Character sheets | `user/PlayerCards.RDconf` and valid backups | The unified character sheet store: attributes, original names, sheet types, expressions, locks and sheet bindings; old attribute names are supported and global scopes are converted automatically |
 | User data | `user/UserConf.dat` | Player profiles (nickname / trust level / affection) and Lua-compatible user settings; group nicknames are kept separately |
-| Group settings | `user/ChatConf.dat` / `ChatConf.RDconf` and valid backups | For the selected account: group off/ignore states, reply/command switches, COC house rules and welcome messages; plugin variables keep their types |
-| Blacklist | `conf/BlackList.json` | Valid local user bans; revoked or invalid records are not revived, and unknown cloud sources and group / associated-person policies are listed in the confirmation report |
-| Custom replies | `conf/CustomMsgReply.json` | Keyword replies (random among results / text); restrictions that cannot be converted exactly are disabled by default, and content that fails runtime validation is kept only as the original text |
+| Group settings | `user/ChatConf.dat` / `ChatConf.RDconf` and valid backups | For the selected account: group off/ignore states, reply/command switches, COC house rules, welcome messages, inviters and groups already left; plugin variables keep their types |
+| Licenses | The group states `许可使用` / `未审核`, and `Private` / `CheckGroupLicense` in the console | Licensed groups go to the group whitelist and "whitelist only" is turned on; review mode also turns on license requests from groups |
+| Blacklist | `conf/BlackList.json`; if missing, the early lists under `com.w4123.dice/` | Bans on users, groups, inviters and group owners recorded by this bot; ban-exempt groups and users above trust level 1 are not banned because of a related record. Revoked or invalid records are not revived, and cloud records of unknown origin are listed in the confirmation report |
+| Custom replies | `conf/CustomMsgReply.json` | Keyword replies (random among results / text). Lua code replies, and trigger limits that ordinary rules do not have (such as variable conditions), go into the Lua mod `旧版自定义回复`; for JavaScript / Python code only the original text is kept |
 | Custom texts | `conf/CustomMsg.json` | Reply text overrides (written to the Simplified Chinese layer); `strBotMsg` / `strBotHeader` become the [.bot additional info](/en/manage/settings#botmsg-additional-info), keeping the original text and appending the default feedback information to BotMsg |
 | Custom help | `conf/CustomHelp.json` | Written as Simplified Chinese help entries that can be edited and deleted under "User-defined" in [Help Documents](/en/manage/help-docs); the original content is kept and not treated as invalid text |
-| Masters | `conf/console.yaml` / `Console.xml` | The Master list and supported runtime settings of the selected account; YAML takes priority, and outdated XML permissions are not used when YAML is damaged |
+| Masters and runtime settings | `conf/console.yaml` / `Console.xml` | The Master list and supported runtime settings of the selected account; the report explains why a switch has no counterpart. YAML takes priority, and outdated XML permissions are not used when YAML is damaged |
+| Scheduled tasks | `clock` in the console | Timed on / off and Lua tasks become [scheduled tasks](/en/manage/schedules); timed saving and cleanup are no longer needed |
 | External decks | `PublicDeck/` | Moved into `data/decks/` after validating the JSON content; nested files with the same name get unique, safe names, and local media dependencies that can be located are migrated too |
 | Lua mods | `mod/` | `data/mod/` (copied as a whole tree and recognized by the Lua mod subsystem) |
+| Sheet templates | `CardTemp/` | Templates in the `<model>` format go into the Lua mod `旧版人物卡模板`; other formats are kept as original files |
 | Lua plugins | `plugin/` | `data/plugin/` (single-file and directory plugins are copied separately) |
 | Cross-group links | `conf/LinkList.json` | The new `.link` message forwarding: `with/to/from` links between ordinary QQ groups and their paused state |
-| Notification windows | `conf/NoticeList.json` | QQ private / group notifications of the selected account with the original level masks; old shared windows can be managed with `.notice status/off` |
-| Custom sensitive words | `conf/CustomCensor.json` | Sensitive word filtering in System settings: the numeric levels from Ignore to Critical are kept; filtering is turned on automatically when there are rules |
+| Notification windows | `conf/NoticeList.json` | QQ private / group notifications of the selected account with the original level masks; windows subscribed only to categories that no longer exist are listed in the report; old shared windows can be managed with `.notice status/off` |
+| Sensitive words | `conf/CustomCensor.json` and the word lists in `conf/censor/` | Sensitive word filtering in System settings: the numeric levels from Ignore to Critical are kept; filtering is turned on automatically when there are rules; up to 5000 entries |
 | Campaign sessions | `user/session/*.json` | A random 16-character campaign ID is generated and the source is recorded; re-importing the same source reuses it, early records or directory copies need confirmation before linking, and roulette only restores the remaining pool |
 | Session logs | `user/log/*.txt` and the log state inside sessions | The new log store: text records are migrated and the in-progress / paused / ended state is restored |
 
@@ -66,7 +69,7 @@ Full backups, and partial backups with "Resource images" checked, include the ro
 
 ## Limits and Data Not Yet Migrated Automatically
 
-The following items are on the migration improvement plan. Until the corresponding version is released, the importer keeps the original files in the old directory and never deletes them:
+The following items are not migrated, or only their originals are kept. The importer never deletes the original files in the old directory:
 
 | Old location / data | Current handling | Reason and next steps |
 |---|---|---|
@@ -75,11 +78,11 @@ The following items are on the migration improvement plan. Until the correspondi
 | Observers, decks and tables inside old sessions | Original kept, needs confirmation | The full session original and these fields are stored as compatibility information; parts with no equivalent live state are not enabled automatically. The report clearly separates "kept only" from "connected". |
 | Directories created by plugins, arbitrary custom files | Not yet migrated | The `plugin/` contents are copied; arbitrary locations written by plugins at runtime cannot be interpreted safely. |
 | `CustomReply.json`, `CustomRegexReply.json` | Supported | When the newer `CustomMsgReply.json` is missing or empty, they are converted into new keyword / regex reply rules. |
-| Inviter, activity time, license / ban-exempt / ignore and other group states | Not yet migrated | Only settings with a clear and safe counterpart in the new version can be migrated. Old cached group names are kept as compatibility information and never directly overwrite the group name read by the current adapter. |
-| Group entries, associated persons and external / cloud blacklist sources | Kept and reported | Valid local user records such as `local/ban/kick` can be migrated; records whose source can't be proven, or that involve old ban-exempt / trust policies, never become local penalties. |
-| Tasks, Git/WebUI credentials and outdated cloud settings in the console | Not migrated | Runtime switches with a clear counterpart can be imported; executable tasks and sensitive credentials must be set up again rather than carried over from the old environment. |
+| Last activity time of groups, per-channel settings | Kept and reported | Only settings with a clear and safe counterpart in the new version can be migrated. Old cached group names are kept as compatibility information and never directly overwrite the group name read by the current adapter. |
+| External / cloud blacklist sources | Kept and reported | Records that cannot be proven to come from this bot never become local penalties. |
+| Git / WebUI credentials, outdated cloud settings, spam warnings and resource alerts | Not migrated | The new version has no such feature, or the credentials must be set up again rather than carried over from the old environment. |
 | `selfdata/` | JSON connected, other formats kept as originals | Top-level JSON archives move into `data/self_data/`; other formats and nested paths are not presented as active and are listed in the confirmation report. |
-| `CardTemp/`, external word lists in `conf/censor/` | Original files kept | Stored in `data/legacy-import-preserved/`; old scripts are not executed and unconfirmed word lists are not enabled. |
+| Templates in `CardTemp/` that are not in the `<model>` format | Original files kept | Stored in `data/legacy-import-preserved/`; old scripts are not executed. |
 | Root `image/` | Media migrated | Local media keep their relative paths; deck references that can't be located safely keep their original text and are reported. Files outside the chosen directory are never read, and links are never followed. |
 | Daily statistics and historical usage counts | Not connected to the statistics system | The old statistics are measured differently and can't be treated as new measurements. Keep the old directory for reference. |
 
@@ -88,7 +91,7 @@ The following items are on the migration improvement plan. Until the correspondi
 The original Dice!'s custom texts and help are mostly in Simplified Chinese, so the importer **only writes `zh-Hans`**; this is intended. Traditional Chinese and English keep using the built-in Dice!Next texts.
 
 - `strXXX` texts with a one-to-one slot in the new version are connected to that template; level replies and native command templates you have already set still apply in their existing priority.
-- Verified old placeholders (such as `{pc}`, `{deck_name}`, `{game.log_name}`) are converted into new placeholders during migration. Old templates whose required parameters no longer exist in the new version (such as the log name and file name templates of the old `.log off/end`) are not forced in.
+- Verified old placeholders (such as `{pc}`, `{deck_name}`, `{game.log_name}`) are converted into new placeholders during migration. Texts that refer to variables missing from the new version are still migrated, marked as "partially compatible" in the report, with the variable names listed.
 - Texts with no equivalent slot, or whose placeholders can't be converted safely, are stored under "Invalid text" in the web panel. They are not lost and are not presented as active.
 - Whenever new text slots are added, this invalid text is checked again; keys with a clear semantic counterpart are added to the mapping, and the rest stay for the dice master to handle by hand.
 
@@ -137,16 +140,49 @@ Dice!Next implements the old syntax directly on top of the new storage, permissi
 
 JS plugins are compatible with **SealDice (`sealdice-core`)**, not the old Dice! JS. For hooks, fields and limits, see the [JS Plugin API](/en/develop/js-plugin-api).
 
+## SealDice Data
+
+The importer accepts a SealDice program directory, its `data` folder, or a backup archive created by SealDice, and recognizes the source automatically. Databases are copied before they are read, so SealDice's own files are never changed. The database format before 1.5 is different: start a newer SealDice once to upgrade it, then import.
+
+| SealDice data | Migrated to |
+|---------|--------|
+| Character sheets | Sheet names, attributes, texts and expressions, and the binding in each group. In groups without a bound sheet, the data stored in the group becomes a sheet named after the character and is bound to that group |
+| DND data | Spell slots, death saves, temporary hit points and proficiencies are stored with the character sheet; `.buff` adjustments are stored per group |
+| Personal settings | Nicknames, name card formats, default dice, command shortcuts |
+| Group settings | Rules, COC house rules, default dice, welcome messages, teams, initiative lists, the bot switch, the custom reply and log switches, inviters |
+| Variables | `$m` personal variables and `$g` group variables, the same data JS plugins read |
+| Lists | Bans and trust go to the blacklist and whitelist; the list of other bots is migrated too. Records that only hold a rage value are not migrated |
+| Session logs | All logs with their full text; logs in progress continue recording in Dice!Next. Importing again only adds new messages |
+| Masters, notifications and runtime settings | From `serve.yaml`: masters, notification windows, command prefixes, the default house rule, handling of friend requests and group invitations, pokes, days before leaving inactive groups, and more |
+| Custom texts | Changed texts are converted to the matching reply texts; those without a counterpart, or with variables that Dice!Next does not have, keep the original text and are listed in the report |
+| Custom replies | Entries triggered by text or length become ordinary rules. Entries with conditional expressions, delays, or private / group results are run by the generated JS plugin `海豹自定义回复`. The order is the same as in SealDice |
+| Decks and images | `data/decks/` (including `.deck` archives) and `data/images/`; referenced paths keep working |
+| Help documents | JSON and spreadsheet (`.xlsx`) formats, including synonyms; entries identical to the bundled quick reference are not imported again |
+| Sensitive words | The `.txt` and `.toml` word lists in `data/censor/`, with their levels |
+| JS plugins | Scripts and their disabled state, plugin storage, plugin settings |
+| Rule templates | Custom rules in `game-templates` go into a rule pack: aliases, default values, formulas, the init script, name card formats, display settings and the `.set` settings |
+| Extension packages | Plugins, decks, replies, help and rule templates in enabled `.sealpack` files |
+
+The following are not migrated, and the report explains each one:
+
+- Account connections and login information; add them again under [Adapters](/en/manage/adapter-manager).
+- Groups and users of platforms Dice!Next has no adapter for.
+- Variables of list, dictionary and function types, and rule template formulas whose result is text.
+- Custom name lists, and settings without a counterpart such as periodic alive notices, spam limits, email notifications and public bot registration.
+- Plugins turned off per group: after migration they are active in all groups; set them per group on the Plugins page.
+
+SealDice syntax in custom replies (`{$t玩家}`, `{% %}`, `#{DRAW-deck}` and so on) runs as written: imported rules have "Evaluate content as a SealDice template" turned on under the editor's advanced options.
+
 ## Migration Steps (Web Panel)
 
-1. Put the original Dice! data directory (**the level that contains `conf/` and `user/`**) on the machine that runs Dice!Next.
-2. Open Web panel → **System settings → Backup & restore → Import legacy data**.
-3. Enter the **full path** of that data directory and choose the OneBot / Milky account to migrate into. The shared compatibility layer only writes the OneBot shared settings; identities such as QQ Official OpenIDs can't be derived from old QQ numbers.
-4. Existing Next data is kept by default. Overwriting resource files and overwriting the database / configuration are two separate options; turning on data overwriting asks for confirmation again, and texts in other languages are never deleted.
+1. Put the original Dice! data directory (**the level that contains `conf/` and `user/`**), or SealDice's `data` folder / backup archive, on the machine that runs Dice!Next.
+2. Open Web panel → **System settings → Backup & restore → Import old Dice! or SealDice data**.
+3. Enter its **full path** and choose the OneBot / Milky account to migrate into. The shared compatibility layer only writes the OneBot shared settings; identities such as QQ Official OpenIDs can't be derived from old QQ numbers.
+4. Existing Next data is kept by default; settings still at their default value take the imported one. Overwriting resource files and overwriting the database / configuration are two separate options; turning on data overwriting asks for confirmation again, and texts in other languages are never deleted.
 5. Click "Start import". The server creates a restore backup first; if the backup fails, the migration does not start.
-6. Review the failed, disabled, conflicting and "kept only" items in the report. Migrated Lua plugins are not executed by the importer; reload them in Plugins after you have checked them.
+6. Review the failed, disabled, conflicting and "kept only" items in the report. Lua plugins from the original Dice! are not executed by the importer; reload them in Plugins after you have checked them. JS plugins, decks, rules and help from SealDice take effect right after the import.
 
-The REST endpoint is `POST /api/legacy/import` with the parameters `{ "dir": "path", "overwrite": false, "overwrite_data": false, "target_adapter_id": "account ID" }`. Without a target account, the OneBot shared compatibility layer is used.
+The REST endpoint is `POST /api/legacy/import` with the parameters `{ "dir": "path", "overwrite": false, "overwrite_data": false, "target_adapter_id": "account ID" }`. Without a target account, the OneBot shared compatibility layer is used. SealDice data uses the same endpoint, and `dir` may be a backup archive; `source` in the report is then `seal`, with additional `variables`, `shortcuts`, `images`, `rules`, `pluginData` and `scriptedReplies` counts.
 
 A successful API response does not mean the migration fully succeeded: check `data.ok`, `data.complete`, `data.errors` and `data.diagnostics`. A partially failed report is still returned so that the results of completed stages are not lost. The BDC migration marker can only be removed after a fully successful migration.
 
