@@ -38,6 +38,10 @@ When switching bots, check that the last message appears in the original viewer.
 | `.log export [name]` | Only send the log as a group file (no log site upload) |
 | `.log type txt/html` | Set the group file format (group admin or above) |
 | `.log time` / `.log timer` | Session timer |
+| `.log set <name>` | Continue recording in another log |
+| `.log info [name]` | State, number of entries and duration of a log |
+| `.log rename [old name] <new name>` | Rename a log |
+| `.log temp` | Upload what has been recorded so far without stopping |
 | `.log masterget <group ID> [name]` | The dice master gets the link of a log from another group |
 | `.log` | Show the current recording state |
 

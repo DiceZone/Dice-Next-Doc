@@ -35,6 +35,7 @@ Luck values are generated deterministically from the user and the date, so repea
 ```
 .name              → one random name (a mix of Chinese / English / Japanese / translated English)
 .name en 3         → 3 English names (cn / en / jp / enzh; at most 10 at a time)
+.name cn 女 3      → choose the gender
 .nnn               → pick a random name and set it as your nickname right away
 .nnn jp            → rename with a Japanese name (cn / en / jp / enzh)
 ```
@@ -70,6 +71,12 @@ List a few options and let fate choose for you (saved per chat):
 ```
 
 You can also create it in one line: `.ak#title+option1|option2`.
+
+## Random Order `.who`
+
+```
+.who 甲 乙 丙      → shuffle the names, e.g. to decide who goes first
+```
 
 ## Rest `.sleep`
 

@@ -28,10 +28,12 @@ Attribute and skill names are whatever is recorded on your sheet. The examples u
 .st show 60                    → show only attributes ≥60
 .st show 力量 敏捷             → show only the listed ones
 .st del 力量                   → delete an attribute
+.st del 力量 敏捷  → delete several at once; .st rm also works
 .st clr                        → clear the sheet (including linked attributes / formulas / weapons / maximums)
 .st export                     → export as a single line that .st can import again
 .st fmt                        → normalize attribute names using the synonym table (convert the sheet)
 .st Shia::侦查60               → save to a named sheet, creating it if needed
+.st Shia-力量50 敏捷60 → the same, with a hyphen
 .st show Shia:侦查             → look at another of your own sheets
 ```
 
@@ -87,8 +89,10 @@ BDC device authorization currently only returns short-lived tokens, so you need 
 ```
 .pc new 张三       → create the sheet "张三"
 .pc tag 张三       → use "张三" in this group
+.pc tag 2          → use the number from the list; also works with .pc del and .pc rename
 .pc rename 李四    → rename the current sheet (original alias: .pc nn 李四)
 .pc untag          → unbind the current sheet (the sheet itself is kept)
+.pc untag all      → unbind everywhere
 .pc list           → list your sheets
 .pc del 张三       → delete
 .pc @someone       → view someone's sheet

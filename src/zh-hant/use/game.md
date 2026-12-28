@@ -57,6 +57,25 @@ GM 可以給這一團記錄任意鍵值（如章節、天氣、時間線）：
 
 若本群還有進行中的[跑團日誌](/zh-hant/use/log)，`.game over` 會提醒你用 `.log end` 結束記錄。
 
+## 小隊 `.team`
+
+```
+.team new 调查队 @成员 → 创建小队，或把成员加入已有的小队
+.team add @成员    → 加入当前小队；.team add me 加入自己
+.team rm @成员     → 移出成员；.team leave 自己退出
+.team              → 查看当前小队
+.team list         → 列出本群的小队
+.team set 调查队   → 切换当前小队
+.team 敏捷         → 按属性从高到低排列
+.team call 集合    → @ 全队
+.team draw 2       → 随机抽取 2 名成员
+.team ra 侦查      → 全队依次检定，同样支持 .team r / sc / en 等
+.team st hp-1d4    → 全队录卡，需要 GM、群管理员或骰主
+.team rename 新名  → 更名；.team clear 清空，.team del 删除
+```
+
+小隊與 `.game` 的團務名單相互獨立，不開團也可使用。每個群最多 20 個小隊，每隊最多 50 人。
+
 ## 輪盤骰 `.game rou`
 
 輪盤骰用於防止「重骰刷點」：GM 為某個面數啟用後，本群的 `1dN` / `dN` 單骰擲骰改為**袋中不放回抽取**——把 1..N 各放一份（或多份）進袋子，抽一個少一個，抽空自動重填。

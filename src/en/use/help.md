@@ -8,10 +8,18 @@ Dice!Next has a single unified help registry: built-in command descriptions, rul
 .help              → command overview menu
 .help ra           → help for a command / entry (.help .ra also works)
 .help 克苏鲁       → entries aren't limited to commands; rules references, deck notes and so on can be looked up too
+.help 房规 大失败  → no topic by that name: the text is searched instead
 .help on / off     → group admins turn the help command on / off for the group (saved permanently)
 ```
 
 The overview menu is grouped by purpose: rolling, checks, character sheets, generation, decks, fun, admin and account.
+
+### Searching the text `.find`
+
+```
+.find 房规 大失败  → search titles and texts of all help topics; every word must appear
+.find 房规 --page=2 → show the next page
+```
 
 ### Help layout
 

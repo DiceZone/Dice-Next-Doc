@@ -18,7 +18,7 @@ Under each reply's content, **buttons and status bars** can be added, edited and
 
 | Column | Description |
 |---|---|
-| Match type | Keyword / prefix / regex / search |
+| Match type | Keyword / prefix / suffix / similar / regex / search / does not contain / length |
 | Match content | The trigger text |
 | Reply content | The reply when matched |
 | Priority | When several match, a larger number wins (default 100) |
@@ -35,7 +35,7 @@ Click "Add reply" to open the editor:
 
 Common trigger conditions and reply content are shown directly; on/off, probability, cooldown, daily limit, group / user restrictions and priority are under "Advanced options". On narrow screens they are collapsed by default, and on wide screens expanded and laid out in a grid; you can still toggle them by hand. When expanded, the editing area scrolls on its own, and the save / discard buttons stay at the bottom without covering the text.
 
-- **Trigger conditions**: add several conditions and choose "All match (AND)" or "Any matches (OR)"; each condition's match type can be keyword / prefix / regex / search (message contains).
+- **Trigger conditions**: add several conditions and choose "All match (AND)" or "Any matches (OR)"; each condition's match type can be keyword / prefix / suffix / similar / regex / search (message contains) / does not contain / length; the last two always have to hold.
 - **Reply content**: add several replies; when matched, **one is chosen at random by weight** and sent. Each has its own weight field (0–999999, default 1) and shows its actual draw probability; weight 0 means it is not drawn for now. For example, weights 3 and 1 correspond to 75% and 25%. At least one non-empty reply with a weight above 0 must remain. Old `::5::reply text` is converted automatically to weight 5 when old data is imported or read, so you no longer need to write the marker by hand; in the editor, reply text is saved exactly as written. Click "Insert image" to upload an image, which is saved as the platform-neutral code `[img,file=<local path>]` and converted automatically when sending according to ["Image sending" in system settings](/en/manage/settings); CQ codes / SealDice codes are also supported.
 - **Variables**: `{nick}` nickname · `{user}` QQ · `{group}` group ID · `{roll:1d100}` roll · `{draw:deck}` draw from a deck · `{a|b|c}` pick one at random · with regex, `{$1}` is a capture group. For more variables, see [Keyword Replies](/en/use/reply).
 - **Priority**: the order when several rules match at the same time.

@@ -55,6 +55,25 @@ Campaign variables are shared with `msg.game` / GameTable data in Lua mods, so m
 
 If a [session log](/en/use/log) is still running in the group, `.game over` reminds you to stop recording with `.log end`.
 
+## Teams `.team`
+
+```
+.team new 调查队 @成员 → create a team, or add members to an existing one
+.team add @成员    → add to the current team; .team add me adds yourself
+.team rm @成员     → remove members; .team leave to leave
+.team              → show the current team
+.team list         → list the teams of the group
+.team set 调查队   → switch the current team
+.team 敏捷         → sort by an attribute, highest first
+.team call 集合    → mention the whole team
+.team draw 2       → pick two members at random
+.team ra 侦查      → everyone makes the check; .team r / sc / en and others work too
+.team st hp-1d4    → change every sheet; needs the GM, a group admin or the bot owner
+.team rename 新名  → rename; .team clear empties it, .team del deletes it
+```
+
+Teams are independent of the `.game` lists and work without an open game. A group can have up to 20 teams of up to 50 members.
+
 ## Roulette Dice `.game rou`
 
 Roulette dice prevent "rerolling for good numbers": after the GM turns them on for a number of sides, single-die `1dN` / `dN` rolls in the group become **draws from a bag without replacement**. One (or more) of each of 1..N go into the bag, each draw removes one, and the bag refills automatically when empty.

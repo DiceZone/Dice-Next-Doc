@@ -19,6 +19,11 @@ Dice!Next is compatible with the original Dice! deck format, and gives the game 
 .drawh 塔罗牌       → the result is sent privately to the drawer; the group only gets a hidden-draw receipt
 .draw 塔罗牌 3      → same, with the count at the end; cards drawn together never repeat, up to 50
 .draw _塔罗牌       → same as .drawh
+.draw 3#塔罗牌     → draw three times
+.draw list 2       → page 2 of the deck list
+.draw search 塔罗  → find decks by name
+.draw desc 塔罗牌  → show the file and author
+.draw keys 文件名  → list the decks of one file
 ```
 
 ### Inline randomness (handy during games)
@@ -127,6 +132,18 @@ An uploaded package can be at most 128 MiB, with each file at most 128 MiB; extr
 To organize or reference images on their own, use [Files](/en/manage/files).
 
 The `.deck` chat list hides metadata keys starting with `_` by default (you can turn this off in [Settings](/en/manage/settings)).
+
+### Decks in other formats
+
+Besides JSON, you can upload or place in `data/decks/`:
+
+- JSON with comments or trailing commas (`.json`, `.jsonc`);
+- YAML as used by SinaNya (`.yaml`, `.yml`);
+- TOML as used by SealDice (`.toml`), including aliases, weights and hidden decks.
+
+Uploads through the panel are converted and saved as `.json`. Files placed in the folder by hand stay as they are and are converted the first time you save them in the panel; the original is kept as `.bak`. SealDice cloud decks, whose content is fetched from the network, are not supported.
+
+A deck file can list the decks to show in `_export`. The others are then left out of the list but can still be drawn and referenced.
 
 ### Compatibility with old decks
 

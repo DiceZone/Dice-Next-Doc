@@ -14,8 +14,14 @@ In chat, `.reply on/off` turns the group's custom replies on or off permanently 
 | Prefix | Triggers when the message starts with the prefix |
 | Regex | The regular expression must match **the whole message** and can capture groups; the same whole-message matching as the original Dice |
 | Search | Triggers when the message **contains** the content (case-insensitive) |
+| Suffix | Triggers when the message ends with the content |
+| Similar | Triggers when the message is close to the content, allowing small typos and additions |
+| Does not contain | No reply when the message contains the content |
+| Length | Triggers only when the number of characters fits, e.g. `5-20`, `>=5`, `<=20`, `5` |
 
 A rule supports **multiple conditions combined with AND / OR**, and **random results** (once matched, one of several replies is chosen at random), and can have a priority.
+
+"Does not contain" and "Length" are restrictions: they always have to hold, whether AND or OR is selected, and are normally combined with other conditions.
 
 Regexes use the case-insensitive ECMAScript dialect, and whole-message matching doesn't require adding `^` or `$` yourself. For example, `白(丽|麗).{0,6}` only allows 0–6 characters after 白丽 / 白麗, and doesn't trigger with 7. For prefix-style triggering write `白(丽|麗).*`, and for contains-style triggering write `.*白(丽|麗).*`.
 

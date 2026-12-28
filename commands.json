@@ -1242,6 +1242,7 @@
       "en": "A long rest restores HP and spell slots; death saves track successes and failures automatically."
     },
     "replyPrefixes": [
+      "dnd.hp.",
       "dnd.longrest.",
       "dnd.ds.",
       "dice.outcome.death_save."
@@ -1368,9 +1369,9 @@
     ],
     "example": ".help / .help ra / .help on / .help off",
     "desc": {
-      "zh-Hans": "查看指令总览，或搜索内置、规则包、插件和自定义帮助。找不到时会推荐相近词条。",
-      "zh-Hant": "查看指令總覽，或搜尋內建、規則包、插件和自訂幫助。找不到時會推薦相近詞條。",
-      "en": "Show the command overview or search built-in, rule-pack, plugin, and custom help topics. Get suggestions for similar titles when a search misses."
+      "zh-Hans": "查看指令总览，或搜索内置、规则包、插件和自定义帮助。找不到时会推荐相近词条，或改为查找正文。",
+      "zh-Hant": "查看指令總覽，或搜尋內建、規則包、插件和自訂幫助。找不到時會推薦相近詞條，或改為查找正文。",
+      "en": "Show the command overview or search built-in, rule-pack, plugin, and custom help topics. When a search misses, similar titles are suggested or the text is searched."
     },
     "replyPrefixes": [
       "help."
@@ -1938,6 +1939,171 @@
     },
     "replyPrefixes": [
       "fun.rulecmd."
+    ]
+  },
+  {
+    "cmd": ".team",
+    "title": {
+      "zh-Hans": "小队",
+      "zh-Hant": "小隊",
+      "en": "Team",
+      "ja": "チーム"
+    },
+    "category": "团务",
+    "sources": [
+      "青果",
+      "海豹"
+    ],
+    "example": ".team new 调查队 @成员 / .team ra 侦查 / .team 敏捷",
+    "descKey": "help.topic.team",
+    "replyPrefixes": [
+      "team."
+    ]
+  },
+{
+    "cmd": ".jsr/.drl/.drlh",
+    "title": {
+      "zh-Hans": "不重复骰与抽签",
+      "zh-Hant": "不重複骰與抽籤",
+      "en": "Distinct Rolls and Lots",
+      "ja": "重複なしダイスとくじ"
+    },
+    "category": "掷骰",
+    "sources": [
+      "海豹"
+    ],
+    "example": ".jsr 3#10 / .drl new 10 5# / .drl",
+    "descKey": "help.topic.jsr",
+    "replyPrefixes": [
+      "fun.jsr.",
+      "fun.drl."
+    ]
+  },
+{
+    "cmd": ".who",
+    "title": {
+      "zh-Hans": "打乱顺序",
+      "zh-Hant": "打亂順序",
+      "en": "Shuffle",
+      "ja": "順番決め"
+    },
+    "category": "互动",
+    "sources": [
+      "海豹"
+    ],
+    "example": ".who 甲 乙 丙",
+    "descKey": "help.topic.who",
+    "replyPrefixes": [
+      "fun.who."
+    ]
+  },
+{
+    "cmd": ".rsr",
+    "title": {
+      "zh-Hans": "暗影狂奔骰池",
+      "zh-Hant": "暗影狂奔骰池",
+      "en": "Shadowrun Pool",
+      "ja": "シャドウラン判定"
+    },
+    "category": "掷骰",
+    "sources": [
+      "海豹"
+    ],
+    "example": ".rsr 8",
+    "descKey": "help.topic.rsr",
+    "replyPrefixes": [
+      "fun.rsr."
+    ]
+  },
+{
+    "cmd": ".ek/.ekgen",
+    "title": {
+      "zh-Hans": "共鸣性怪异",
+      "zh-Hant": "共鳴性怪異",
+      "en": "Emoklore",
+      "ja": "エモクロア"
+    },
+    "category": "掷骰",
+    "sources": [
+      "海豹"
+    ],
+    "example": ".ek 检索+2 / .ek 5 4 / .ekgen",
+    "descKey": "help.topic.ek",
+    "replyPrefixes": [
+      "fun.ek."
+    ]
+  },
+{
+    "cmd": ".find",
+    "title": {
+      "zh-Hans": "查找帮助",
+      "zh-Hant": "查找幫助",
+      "en": "Search Help",
+      "ja": "ヘルプ検索"
+    },
+    "category": "系统",
+    "sources": [
+      "海豹"
+    ],
+    "example": ".find 房规 大失败",
+    "descKey": "help.topic.find",
+    "replyKeys": [
+      "help.found",
+      "help.found_more"
+    ]
+  },
+{
+    "cmd": ".mh",
+    "title": {
+      "zh-Hans": "神话淬炼",
+      "zh-Hant": "神話淬鍊",
+      "en": "Mythos Hardening",
+      "ja": "神話的適応"
+    },
+    "category": "COC",
+    "sources": [
+      "青果"
+    ],
+    "example": ".mh on / .mh",
+    "descKey": "help.topic.mh",
+    "replyPrefixes": [
+      "card.mh."
+    ]
+  },
+{
+    "cmd": ".setrav",
+    "title": {
+      "zh-Hans": "对抗规则",
+      "zh-Hant": "對抗規則",
+      "en": "Opposed Roll Rule",
+      "ja": "対抗ルール"
+    },
+    "category": "COC",
+    "sources": [
+      "青果"
+    ],
+    "example": ".setrav 1 / .setrav show",
+    "descKey": "help.topic.setrav",
+    "replyPrefixes": [
+      "setcoc.rav_"
+    ]
+  },
+{
+    "cmd": ".setww",
+    "title": {
+      "zh-Hans": "骰池默认值",
+      "zh-Hant": "骰池預設值",
+      "en": "Pool Defaults",
+      "ja": "ダイスプールの既定値"
+    },
+    "category": "掷骰",
+    "sources": [
+      "海豹"
+    ],
+    "example": ".setww a8k6m9 / .setww show",
+    "descKey": "help.topic.setww",
+    "replyPrefixes": [
+      "dice.pool.rule_"
     ]
   }
 ]

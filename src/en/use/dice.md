@@ -80,6 +80,8 @@ For the Keeper only: the detailed result, including the success level, is **sent
 .w 8               → same as .ww, showing only the result
 .wwh 8             → hidden roll, result sent privately; .dxh works the same way
 .ww 力量+格斗a9     → take the pool size from sheet attributes
+.ww 10a6k5m6       → use d6: reroll on ≥6, success on ≥5
+.setww a8k6m9      → set the group default (group admin required); .setww clr restores it
 ```
 
 Unlike `.r`, `.ww` counts **successes** rather than the total of the dice.
@@ -92,6 +94,32 @@ Unlike `.r`, `.ww` counts **successes** rather than the total of the dice.
 .dx5c10测试        → reason with no space; the reply shows "掷骰 测试"
 .dx 5c10 测试     → with a space, same effect
 .dx 5a7            → a form: unlimited exploding dice pool (counts successes, WOD style)
+```
+
+### `.jsr` / `.drl` Distinct rolls and lots
+
+```
+.jsr 3#10          → roll d10 three times without repeats and keep them as the group pool
+.drl new 10 5#     → create a pool: 5 distinct numbers from 1–10
+.drl               → draw one from the pool
+.drlh              → draw one and send it privately
+```
+
+### `.rsr` Shadowrun pool
+
+```
+.rsr 8             → roll 8d6; 5s and 6s are hits
+```
+
+A glitch happens when more than half of the dice show 1; with no hits it is a critical glitch.
+
+### `.ek` Emoklore
+
+```
+.ek 检索           → dice = skill level, target = skill + its attribute
+.ek 检索+2 6       → two extra dice, target 6
+.ek 5 4            → without a sheet: 5 dice, target 4
+.ekgen 3           → generate three sets of attributes
 ```
 
 ### `.rs` short results / Fate (NdF)
@@ -111,6 +139,7 @@ Unlike `.r`, `.ww` counts **successes** rather than the total of the dice.
 .set               → reset to d100
 .set list          → list the rule systems you can switch to (★ marks the group's current one)
 .set coc7          → switch the group's rule system and its default die (group admin required)
+.set coc / .set dnd → switch to COC7 or DND5E
 ```
 
 After setting a default die, both `.r` without an expression and `.rd` roll it. Rule systems are provided by [rule packs](/en/develop/rulepack); after switching, the commands, synonyms and so on from the pack apply to that group.
@@ -212,6 +241,11 @@ Good for "show the die first, then apply it to a skill": both lines use **the sa
 ```
 .rav 侦查 @someone  → both sides roll d100; compare success levels first, then the numbers
 .rav 斗殴 60       → your side reads the sheet, the other side gives a value directly
+.rav 斗殴70 闪避40 → give both values directly
+.rav 困难斗殴 @    → with a difficulty
+.rav(60,30) 斗殴 闪避 → use given rolls; an omitted side is rolled as usual
+.setrav 1          → on equal levels the higher skill wins (group admin required)
+.setrav 2          → on equal levels the lower roll wins (default)
 ```
 
 ### Sanity check `.sc`
@@ -221,6 +255,9 @@ Good for "show the die first, then apply it to a skill": both lines use **the sa
 .sc 1d3/1d10 50    → current SAN given as 50
 .sc b 1/1d6        → sanity check with 1 bonus die (.scb also works)
 .sc p2 1/1d6       → with 2 penalty dice
+.sc --half 1/1d6   → halve the loss, rounded up
+.sc --cap=5 1/1d10 → lose at most 5
+.sc(30) 1/1d6      → use a given check roll
 ```
 
 Core CoC7 `.sc` appends insanity checks after the result, including when a custom reply is used:
@@ -243,6 +280,16 @@ Only subsequent `.sc` losses count. Manual `.st`, plugin or WebUI changes do not
 
 [CoC7R](./coc7r) keeps its separate shock, aftershock and chapter rules.
 
+### Mythos hardening `.mh`
+
+```
+.mh on / off       → turn mythos hardening on / off for the group (group admin required)
+.mh                → show the state of the group and the current sheet
+.mh add / del      → mark / unmark the current sheet by hand
+```
+
+An optional COC7 rule: once on, an investigator whose Cthulhu Mythos exceeds their Sanity takes half Sanity loss from then on, rounded up. Off by default.
+
 ### Skill improvement `.en`
 
 ```
@@ -253,6 +300,9 @@ Only subsequent `.sc` losses count. Manual `.st`, plugin or WebUI changes do not
 .en 侦查 -1/+1d10   → two-part "change on failure / change on success"
 .en 侦查 0 -1/1     → lose 1 on failure, gain 1 on success; each side's sign is applied separately
 .en 侦查 聆听        → improve several skills (also .en 侦查|聆听)
+.en                → improve every skill that has succeeded
+.en list / clr     → show / clear the skills that have succeeded
+.en(80) 侦查       → use a given roll
 ```
 
 ### Insanity symptoms `.ti` / `.li`
@@ -357,6 +407,9 @@ In DND mode `.rc` becomes a d20 check. For the six abilities, the ability score 
 .rc 5 攻击         → give the modifier 5 directly
 .rc 运动           → uses the STR modifier when 运动 (Athletics) has not been recorded
 .rc 力量豁免       → STR modifier; adds the proficiency bonus if `力量豁免*:0` has been recorded
+.rc 力量 dc15      → compare with a DC and state success or failure
+.rc 洞察           → common aliases work: 洞察 = 洞悉 (Insight), 潜行 = 隐匿 (Stealth), Persuasion = 游说
+.rc 3#力量 优势    → three checks in a row; advantage may be written before or after
 ```
 
 ### Modifier checks `.rdc`
@@ -394,6 +447,10 @@ Buffs count toward DND-mode `.rc` checks and attribute reads.
 .init              → show the list sorted by initiative
 .init clr          → clear the initiative list
 .init del 哥布林    → delete one entry
+.ri 龙+8，狼 -1，希亚 → add several units at once; put a space before a minus, 「哥布林-2」 is a name
+.init end          → end the current turn; after the last unit a new round starts
+.init set 狼 12    → change an initiative value
+.init reset        → reroll everyone
 ```
 
 ### Spell slots `.ss` / `.cast`
