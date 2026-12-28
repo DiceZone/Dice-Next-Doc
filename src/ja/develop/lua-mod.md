@@ -98,9 +98,17 @@ msg_reply['好感'] = {
 
 `event/*.lua` の `trigger.cycle` は 1 秒から 7 日まで、単位は second / minute / hour / day に対応します。すべてのモジュールを読み込んだ直後に 1 回実行してから予定し直します。`trigger.clock` は `{hour=4, minute=0}` またはこうした表の一覧に対応し、サーバーのタイムゾーンを使い、逃した日付の分は実行し直しません。
 
-使えるフック：`StartUp`、`DayEnd`、`DayNew`、`Message`、`FriendRequest`、`FriendAdd`、`GroupRequest`、`GroupAdd`、`GroupWelcome`、`GroupDecrease`、`GroupRecall`、`GroupUpload`、`Poke`、`LogEnd`。具体的な通知は、引き続きアダプターがその受信のイベントを提供するかどうかによります。`StartUp` はホストの起動時にだけ起動し、再読み込みでは起動しません。日付の境界のイベントはサーバーの日付の変化に従って実行します。
+使えるフック：`StartUp`、`DayEnd`、`DayNew`、`Message`、`FriendRequest`、`FriendAdd`、`GroupRequest`、`GroupAdd`、`GroupWelcome`、`GroupDecrease`、`GroupKicked`、`GroupBanned`、`GroupRecall`、`GroupUpload`、`Poke`、`LogEnd`、`GroupAuthorize`、`WordCensored`、`WhisperIgnored`。通知が届くかどうかはアダプターによります。`StartUp` はホストの起動時だけ発生し、再読み込みでは発生しません。日付の境目のイベントはサーバーの日付の変化に従います。
 
-リクエストのフックは拒否できますが、ホストの方針を越えて承認することはできません。フックが失敗するとリクエストは保留のまま残ります。メッセージと tape はブラックリスト、無効化、内容の遮断、グループごとのプラグインのスイッチに従い、資格情報 / 復旧の管理のコマンドが飲み込まれることはありません。`LogEnd` は制御されたログのパスと既定のアップロードの制御だけを提供し、任意のファイルの公開は戻しません。認可、審査、クラウドのブラックリストの方針を上書きするフックは実行しません。
+フレンド申請とグループ申請のフックは、元祖と同じく結果を直接決められます。`msg.approval = true` で承認、`false` で拒否。`msg.blocked = true` だけの場合はダイスマスターの判断に任せ、どちらも書かない場合はダイスマスターの承認設定に従います。フックが失敗したときは申請を保留のまま残します。
+
+| フック | 発生するとき | 追加の項目と結果 |
+| --- | --- | --- |
+| `GroupAuthorize` | 未許可のグループで `.authorize` が送られた | `aimGroup` は対象のグループ番号、`AttachInfo` は添え書き。`blocked` にするとプラグインが返信し、既定の文は送らない |
+| `WordCensored` | コマンドに禁止語が含まれる | `danger` はレベル。`blocked` にすると既定の処理を行わず、`msg["break"] = true` も付けるとコマンドを中止する |
+| `WhisperIgnored` | 個別チャットのメッセージにどの機能も応答しなかった | `msg:echo(文字列)` で返信するか、`msg.blocked = true` と `msg.msg_reply` を書く |
+
+メッセージと tape はブラックリスト、無効化、内容の遮断、グループごとのプラグインのスイッチに従い、資格情報 / 復旧の管理のコマンドが飲み込まれることはありません。`LogEnd` は制御されたログのパスと既定のアップロードの制御だけを提供し、任意のファイルの公開は戻しません。
 
 `LogEnd` は `.log end` または `.game over` がログを閉じて精算を終えた後に呼ばれます。`log_file`（実際の書き出しのファイル名）、`log_path`（絶対パス）、`log_id`、`log_name`、`log_count` と、uid / gid / fromUser / fromQQ / fromGroup / platform / adapterId / selfId / msgid / time を読めます。ファイル名はユーザーが入力できる表示用のタイトルではなく、既定の書き出しはローカルの画像を公開しません。セッションの終了のフックが動くときには元のセッションはすでに片付けられており、変更できる古い Session のオブジェクトは残りません。
 
@@ -159,21 +167,21 @@ end
 
 原版の空白なしの書き方 `.admin clock+dailynews=7:30` にも対応します。現在のグループ / 個人チャットで通常のプラグインのコマンドを定期的に呼ぶには、`.admin clock + 本群早报 07:30 .dailynews` を使えます（`本群早报` はタスク名）。これにより、現在のアカウントと窓口のスコープを持つ標準の「プラグインのコマンドを実行」のタスクが作られ、WebUI で完全に編集できます。
 
-DailyNews のようなプラグインが使う `eventMsg(".admin notice group/QQ … +8")` と `eventMsg(".send notice 8 …")` は、Dice!Next の統一の通知の窓口に対応付けられます。この内部の橋は上の 2 種類の古い通知のコマンドだけを認識し、Lua の `eventMsg` にダイスマスターのほかの管理権限を与えることはありません。
+DailyNews のようなプラグインが使う `eventMsg(".admin notice group/QQ … +8")` と `eventMsg(".send notice 8 …")` は、Dice!Next の統一の通知の窓口に対応付けられます。この 2 種類の古い通知のコマンドはどの uid でも有効です。
 
-### ルーレットのプラグインの旧版の自分へのミュートの呼び出し
+### ボットとしてコマンドを実行する
 
-古いルーレットなどのプラグインは、よく次の書き方を使います（`分` は整数で、秒ではありません）。
+`eventMsg` の `uid` にボット自身のアカウントを指定すると、元祖と同じく最高の権限でボットとしてコマンドを実行します。古いルーレットなどのプラグインの発言禁止の書き方もそのまま使えます。
 
 ```lua
 eventMsg(".group " .. msg.fromGroup .. " ban " .. msg.fromQQ .. " 1", 0, getDiceQQ())
 ```
 
-Next はこうした呼び出しに制御された互換を用意しています。現在の送信元のアカウント、現在のグループ、現在起動したユーザー自身へのミュートだけを許可し、時間は 0～43200 分（0 はミュートの解除）です。ボットがこのグループの管理権限を持つことを確認できている必要があり、グループのオーナーとグループの管理者はミュートできません。グループの無効化、ブラックリスト、全体の沈黙、グループごとのプラグインのスイッチは引き続き有効で、権限のキャッシュの準備ができていない場合は更新を求めて理由を記録するだけです。
+ほかのメンバーやほかのグループへの操作、`.group kick/card/title/pause`、`.admin`、`.dismiss` などの管理コマンドも実行できます。プラットフォームの制限は引き続き有効です。ボットがそのグループの管理者である必要があり、オーナーと管理者は発言禁止や退出の対象にできず、発言禁止は最長 43200 分です。ほかのユーザーの `uid` を指定すると、そのユーザーの権限で実行します。
 
-旧版の任意の仮想のメッセージの最高の信頼のレベルは戻しません。グループをまたぐ、対象のユーザーを替える、仮想のメッセージやその遅延の続きで権限を借り続ける、といったことはすべて拒否されます。WebUI のテスト台や定期タスクの仮想のコマンドも同じく権限を借りられません。この互換の橋は汎用の `.group ban` の管理の入口ではなく、時間の式にも対応しません。ほかの `eventMsg` は引き続き通常のコマンドの権限を通ります。
+個別チャットで `uid` が空または `0` の場合もボット自身とみなします。ログイン情報が届く前は `getDiceQQ()` に値がないことがあるためです。ボットとして実行した個別チャットのコマンドは返信を送らず、結果をログに記録します。グループチャットとほかのユーザーの個別チャットでは通常どおり返信します。
 
-仮想の個人チャットのボット自身は実行するだけで受領の返信を送りません。通常のグループチャット / ユーザーの個人チャットでは通常どおり返信します。OneBot は有効なイベントの `self_id` から現在のアカウントの身元を補い、欠けている / ゼロの値は既知の身元を上書きせず、無効な対象はプラットフォームに送りません。既存のプラグインはこの行を変える必要はありません。
+グループの無効化、ブラックリスト、全体の沈黙、グループごとのプラグインのスイッチは引き続き有効で、`eventMsg` の入れ子は 4 段までです。
 
 ## msg のオブジェクト
 
@@ -258,7 +266,7 @@ local success, delta, value = growFavor(msg.uid)
 
 | 関数 | 説明 |
 | --- | --- |
-| `sendMsg(text, gid, uid)` | 自分からメッセージを送る（gid が空 = 個人チャット） |
+| `sendMsg(text, gid, uid)` | 自分からメッセージを送る（gid が空または 0 = 個人チャット） |
 | `eventMsg(text, gid, uid)` | 文章を誰かが送ったメッセージとして完全なコマンドの流れに通す（`eventMsg('.rd100', msg.gid, msg.uid)` など） |
 | `drawDeck(gid, uid, デッキ名)` | 現在のグループの Session の専用のデッキを優先して引き（戻さない）、同じ名前の専用のデッキがないときだけ公開のデッキから引く |
 | `loadLua(名前)` | フォルダー型の mod は `script/<名前>.lua` を優先して実行する。旧式の単一ファイルのプラグインも入口のスクリプトと同じ階層のサブフォルダーに対応する（`a.b` のドット区切りのパスに対応） |
@@ -275,7 +283,7 @@ sendMsg('[CQ:music,type=custom,url=リンク,audio=音声のURL,title=タイト�
 
 | ライブラリ | 説明 |
 | --- | --- |
-| `http.get(url)` → `ok, body`、`http.post(url, body, headers)` | 既定で公開のネットワークの HTTP(S) を許可し、内部のネットワーク / ループバック / 危険な URL は常に遮断する。厳格なモードではさらに外部 API のスイッチと許可リストが必要。`http.urlEncode/urlDecode` |
+| `http.get(url)` → `ok, body`、`http.post(url, body, headers)` | 公開のネットワーク、このマシン、ローカルネットワークの HTTP(S) アドレスにアクセスできる。厳格なモードでは外部 API のスイッチと許可リストが必要。`http.urlEncode/urlDecode` |
 | `json.encode/decode`、`yaml.parse/dump` | `require("json")` / `require("yaml")` でも使える |
 | `Set`、`getSelfData(名前)`、`Actor`、`GameTable` | 原版のオブジェクトの層。SelfData は `data/self_data/<名前>.json` に保存し、GameTable は `.game` のセッションにつながる |
 
@@ -299,7 +307,7 @@ Windows では、古い単一ファイルのプラグインを読み込むとき
 | `setFavor(uid, value, platform?)` | number / `nil` | 内蔵の好感度を上書きし、新しい値を返す。 |
 | `addFavor(uid, delta, platform?)` | number / `nil` | 内蔵の好感度を増減し、新しい値を返す。 |
 | `growFavor(uid, platform?)` | `success, delta, value` | 内蔵の好感度の成長のルールで判定して書き戻す。 |
-| `sendMsg(text, gid?, uid?)` | — | gid が空でなければグループに送り、gid が空なら uid に個人チャットで送る。 |
+| `sendMsg(text, gid?, uid?)` | — | gid が空でなければグループに送り、gid が空または 0 なら uid に個人チャットで送る。テーブル `{fwdMsg=, gid=, uid=}` も使える。 |
 | `eventMsg(text, gid?, uid?)` | — | 文章をそのユーザーが送ったメッセージとして、完全なコマンド/返信の流れにもう一度入れる。`{fromMsg=, gid=, uid=}` も渡せる。 |
 | `drawDeck(gid, uid, deckName)` | 文字列 | 3 引数では現在のグループの Session の専用のデッキを優先して使い、引き切っても同じ名前の公開のデッキには戻らない。1 引数の `drawDeck(deckName)` は引き続き公開のデッキから引く。gid / uid が 0 のときは未指定として扱う。 |
 | `askExtra({action=..., params=...})` | 表 / 文字列 / `nil` | プラットフォームのネイティブの動作を渡す。現在応答できるのは OneBot のアダプターだけで、QQ 公式、Discord、KOOK は `nil` を返す。 |
@@ -342,7 +350,7 @@ local named = getPlayerCardAttr(msg.uid, '备用卡', 'hp', 0, true)
 | `msg.user` / `msg.grp` | ユーザー/グループの設定の代理 | `obj[key]` で読み、`obj[key]=value` で書く。`msg.user.nick/name/nn` はニックネーム、`msg.user.trust` は信頼のレベル。 |
 | `json.encode(value)` / `json.decode(text)` | string / Lua の値または `nil` | `require('json')` にも対応。 |
 | `yaml.parse(text)` / `yaml.dump(value)` | Lua の値または `nil` / string | `require('yaml')` にも対応。 |
-| `http.get(url)` | `ok, body` | HTTP GET。既定で公開のネットワークの HTTP(S) を許可し、HTTP(S) 以外、内部のネットワーク / ループバック、危険な URL は常に拒否する。厳格なモードではさらに外部 API のスイッチと許可リストが必要。 |
+| `http.get(url)` | `ok, body` | HTTP GET。公開のネットワーク、このマシン、ローカルネットワークの HTTP(S) アドレスにアクセスできる。厳格なモードでは外部 API のスイッチと許可リストが必要。 |
 | `http.post(url, body, headers?)` | `ok, body` | body が table のときは自動で JSON にエンコードする。headers は table または文字列。 |
 | `http.urlEncode(text)` / `http.urlDecode(text)` | string | URL のエンコードとデコード。 |
 
@@ -422,7 +430,7 @@ roll_alias: "&ROLL_REPLY"
 | 対応していない項目 | 説明 |
 | --- | --- |
 | 古い JS / Python の動作と任意の XML のスクリプト | 実行しない。SealDice の JS のエンジンは旧 Dice! の JS API と同じではなく、XML は安全な数値の式だけを変換する |
-| 古いリモートのインストールと安全の方針の上書き | `.mod get/update/reinstall` のダウンローダーは戻さず、無効化、ブラックリスト、内容の遮断、リクエストの承認を回避することは許可しない |
+| 古いリモートのインストール | `.mod get/update/reinstall` のダウンローダーは戻さない。インストールと更新は管理パネルで行う。無効化、ブラックリスト、グループごとのプラグインのスイッチはプラグインにも有効 |
 | 複数の返信 / 比較の過去の動作 | 1 つのメッセージで 1 つの返信を選ぶ。複数の比較の操作はすべて満たす必要があり、緩い部分一致や連続した大量の発言は再現しない |
 | 外部の Lua のバイトコード | 読み込まず、文章の Lua だけを受け付ける。リソースの発見とキューには深さ / 数の上限がある |
 | バイナリの C の拡張（`.dll`） | 既存のランタイムのライブラリの検索の方針に従う。プラットフォームと Lua の ABI に一致する必要があり、厳格なモードでは検索のフォルダーをさらに制限する。今回はネイティブのライブラリを読み込む権限を新しく加えない |

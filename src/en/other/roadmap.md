@@ -1,5 +1,12 @@
 # Roadmap
 
+## Done · Command-by-Command Comparison with the Original (2026-12-28, unreleased)
+
+- Compared how each command works in the original Dice! and strengthened the weaker ones: `.ra` difficulties and named sheets, built-in weapon damage, `.ww` reading attributes, `.draw` with several different cards, decks without replacement outside a campaign, and `.pc new preset:name`.
+- `.group` gained muting, removal, nicknames, titles and whole-group mute.
+- `.admin` shows and changes the original's options, lists, notification windows and status; `.reply`, `.helpdoc` and `.str` can be edited in chat.
+- Lua plugins calling `eventMsg` as the bot regain the highest permission, friend and group request hooks can approve or refuse, the `GroupAuthorize`, `WordCensored` and `WhisperIgnored` events were added, and plugins can reach services on this machine and the local network.
+
 ## Implemented · Text editor and Markdown migration (2026-11-04, unreleased)
 
 - Text editing dialog:
@@ -77,7 +84,7 @@
 
 - Added controlled compatibility for old plugins requesting a self-mute of the current group and current player via `eventMsg`, keeping the duration in minutes; admin permission for arbitrary virtual messages isn't opened.
 - When the bot itself is the virtual private-chat user, it no longer sends a receipt; OneBot fills in the account identity from valid events and blocks invalid send targets, avoiding the platform error of private chat `0`.
-- Group disabling, blacklists, per-group plugins and bot admin permission checks are kept, blocking cross-group use, target switching and permission borrowing through virtual / delayed messages. See the [Lua mod compatibility notes](/en/develop/lua-mod#old-self-mute-calls-in-roulette-plugins).
+- Group disabling, blacklists, per-group plugins and bot admin permission checks are kept, blocking cross-group use, target switching and permission borrowing through virtual / delayed messages. See the [Lua mod compatibility notes](/en/develop/lua-mod#running-commands-as-the-bot).
 
 ## 2026-10-19 · Custom help and source filtering (main)
 

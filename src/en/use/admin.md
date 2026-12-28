@@ -56,11 +56,19 @@ It is not a general command executor; unsupported old operations such as reset/d
 .group 123456 +禁用回复 → adjust a specific group
 .group all +禁用回复    → apply to every group of the current bot account (dice master or trust ≥5)
 .group clr              → reset this group's feature settings for the current account
+.group ban @someone 10  → mute for 10 minutes; dice such as 2d10 work, 0 lifts it
+.group kick @a @b       → remove members
+.group card @someone X  → change a group nickname; omit it to clear; members can change their own
+.group title @someone X → change a title; the bot must own the group
+.group pause            → mute the whole group
+.group restart          → lift the group mute
 ```
 
-Available group items: `停用指令` (bot off), `禁用回复` (no replies), `禁用jrrp`, `禁用draw`, `禁用me`, `禁用help`, `禁用deck`, `禁用send` (disable the respective command).
+Available group items: `停用指令` (bot off), `禁用回复` (no replies), `禁用jrrp`, `禁用draw`, `禁用me`, `禁用help`, `禁用deck`, `禁用send`, `禁用ob` (disable the respective command), `许可使用` (license; trust ≥1), `免清` (kept during clean-up; trust ≥2), `协议无效` (trust ≥3), `免黑` (stay despite blacklisted members; trust ≥4) and `忽略` (stop responding in that group; trust ≥4).
 
-Specific groups can also be managed from a private chat. Admin status in the current group can't be used for other groups, and a fully disabled target group can't be re-enabled through these commands. `clr` doesn't affect other bot accounts, keeps the group's identity information, hard locks and unfinished logs, and doesn't delete log content; old shared settings don't come back into effect after the reset either. `all` only accepts items with a + or − sign and doesn't support clearing in bulk.
+Specific groups can also be managed from a private chat. Admin status in the current group can't be used for other groups, and when a target group is ignored or fully disabled in the admin panel, only the dice master or trust ≥4 can restore it with `.group <number> -忽略`; everything else is refused. `clr` doesn't affect other bot accounts, keeps the group's identity information, hard locks and unfinished logs, and doesn't delete log content; old shared settings don't come back into effect after the reset either. `all` only accepts items with a + or − sign and doesn't support clearing in bulk.
+
+Member management needs a group owner, a group administrator or trust ≥4, and the bot must be an administrator of that group; owners and administrators can't be muted or removed. Being an administrator here only counts here: naming another group number needs trust ≥4. Operations the platform doesn't support say so.
 
 ### Group automation `.group auto`
 
@@ -106,6 +114,8 @@ See [Permissions](/en/manage/permissions) for trusted users and allowlist-only m
 
 ```
 .dismiss                → make the bot leave this group
+.dismiss 5080           → with several bots in a group, choose the one to leave by account or last four digits
+.dismiss 123456         → in private chat, make the bot leave that group
 ```
 
 Only the group owner / group admins / the inviter / highly trusted users can use it. The bot first sends a farewell message, stops responding to commands in the group, then actually leaves after a random delay of a few dozen seconds (the group record is kept and marked as "left").
@@ -136,9 +146,15 @@ Use `.fb dev Describe the problem` for developers. Check the text and send `.fb 
 
 ```
 .send feedback          → leave a message for the dice master
+.send 123456 message    → send to an account
+.send g 654321 message  → send to a group
+.send me message        → send to yourself
+.send this message      → send to the current chat
 ```
 
 The dice master can use `.send group/user <id> <message>` to send to a specific target.
+
+Naming a target needs the dice master or trust ≥3; anything else a user sends is always passed on to the dice master as a message.
 
 ## Language `.lang`
 
@@ -232,7 +248,7 @@ These entries reuse Dice!Next's unified player profiles, permissions and blackli
 
 | Command | Behavior |
 |------|------|
-| `.user state` | Show your trust, command statistics, profile creation time and number of sheets |
+| `.user state [@/ID]` | Show trust, command statistics, creation time and card count; trust ≥4 is needed for other people |
 | `.user trust <@/ID> [level]` | Goes to the unified `.trust` query / set logic |
 | `.user tojson [@/ID]` | Export a player profile and sheet index; exporting someone else requires admin permission |
 | `.user diss <@/ID> [reason]` | An admin adds the target to the local blacklist |
@@ -240,6 +256,25 @@ These entries reuse Dice!Next's unified player profiles, permissions and blackli
 `.user diss` keeps the player profile and character sheets, so the user can continue after being removed from the list; irreversible deletions like the old `.user kill` / `.user clr` can only be confirmed and run in the web panel.
 
 The old `.cloud update` and `.cloud black` are no longer provided: in the original they also only reported status and pointed to a web page. Use `.bot` without arguments for the version number; the cloud blacklist switch is in "System settings" on the web page. `.cloud` is now the entry for account center authorization and cloud character sheets; see [Cloud Services & Identity](/en/use/cloud).
+
+### Original `.admin` options and management
+
+| Command | What it does |
+|------|------|
+| `.admin <option> [value]` | Show or change an original Dice! option, such as `.admin DisabledJrrp 1`; without a value it shows the current one |
+| `.admin state` | Dice master, availability, number of groups and friends, blacklist size and more |
+| `.admin on/off` | Lift / start global silence |
+| `.admin only/public` | Whitelist only / open to everyone |
+| `.admin notice [window] [±level]` | List, set or remove notification windows; a window is `me`, `this`, `qq account` or `group number` |
+| `.admin blackqq/blackgroup/whiteqq/whitegroup [-][account]` | List, add to or remove from the lists |
+| `.admin isban <account>` | Check the blacklist |
+| `.admin dicelist` | List known dice bots |
+| `.admin boton/botoff/dismiss <group>` | Turn a group on or off, or leave it |
+| `.admin delete` | Give up your own administrator rights |
+
+Supported options: `DisabledGlobal`, `DisabledListenAt`, `DisabledMe`, `DisabledJrrp`, `DisabledDeck`, `DisabledDraw`, `DisabledSend`, `Private`, `ListenGroupRequest`, `ListenGroupAdd`, `ListenFriendRequest`, `ListenFriendAdd`, `LeaveBlackQQ`, `ListenGroupKick`, `ListenGroupBan`, `KickedBanInviter`, `BannedBanInviter`, `ReferMsgReply`, `GroupInvalidSize`, `GroupClearLimit`, `InactiveUserLine`, `InactiveGroupLine`, `DefaultCOCRoomRule`; names aren't case-sensitive. `DefaultCOCRoomRule` is the house rule for groups that never used `.setcoc`.
+
+Trust ≥4 is enough for these commands; granting and revoking administrators stays with the dice master.
 
 ## The Bot's Name `.strSelfName` / `.strSelfCall`
 
@@ -260,6 +295,7 @@ The dice master can keep using original text keys whose one-to-one mapping has b
 .strRollDice new text   → write to the unified text override table
 .strRollDice reset      → delete the override and go back to the Dice!Next default text
 .strRollDice NULL       → keep the override but set the text to empty
+.str text-key new text   → change a text by its Dice!Next key, e.g. .str fun.nn.too_long Too long; add reset to restore it
 ```
 
 Only old keys with a genuinely equivalent slot and compatible template parameters are accepted; unknown `.str…` commands aren't swallowed by the compatibility layer and can still be handled by other commands or plugins. For bulk editing, checking invalid old keys and persona texts, use [Web panel → Commands](/en/manage/commands).

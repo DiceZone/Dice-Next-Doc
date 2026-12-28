@@ -31,6 +31,8 @@ Attribute and skill names are whatever is recorded on your sheet. The examples u
 .st clr                        → clear the sheet (including linked attributes / formulas / weapons / maximums)
 .st export                     → export as a single line that .st can import again
 .st fmt                        → normalize attribute names using the synonym table (convert the sheet)
+.st Shia::侦查60               → save to a named sheet, creating it if needed
+.st show Shia:侦查             → look at another of your own sheets
 ```
 
 Chinese and English names and common aliases are normalized automatically (for example, 计算机 / 电脑 / 计算机使用 are recognized as the same Computer Use skill).
@@ -43,6 +45,8 @@ Chinese and English names and common aliases are normalized automatically (for e
 ```
 
 `db` (damage bonus) is a **formula attribute**: what you record is a dice formula, which is only expanded when rolling (`.r 1d3+db`). If you haven't recorded it by hand, after you record the sheet it is **calculated automatically** from STR + SIZ using the COC7 table, and the receipt tells you so; a manually recorded value always takes priority.
+
+The original's 119 COC7 weapon damages are built in: `.r 沙漠之鹰` (Desert Eagle), `.r .45左轮手枪` (.45 revolver) and `.r 徒手` (unarmed) roll directly, and `db` in them uses the current sheet. An expression you saved under the same name comes first; names that aren't in the table (such as `手枪`) are still treated as the reason for the roll.
 
 ### Linked attributes (expressions)
 
@@ -95,6 +99,9 @@ BDC device authorization currently only returns short-lived tokens, so you need 
 .pc tojson [sheet] → export the given sheet or the current sheet as JSON
 .pc type [rules]   → show / switch the group's rule system
 .pc temp           → list sheet templates available for build
+.pc new pc:bg:Shia → create a sheet and fill it from presets
+.pc temp pc        → show what a preset contains
+.pc clr            → delete all of your sheets; confirm with .pc clr all
 ```
 
 Once a sheet is bound, your roll nickname shows the sheet's name automatically. `.pc type` reuses Dice!Next's group rule system instead of keeping a separate "sheet type" that could drift; in the copy syntax the order around the equals sign is `target=source`.
@@ -142,6 +149,8 @@ Useful when the Keeper asks for sheets to be locked, so they can't be changed in
 .nn                → clear the nickname
 .nnn               → pick a random name and set it as your nickname (a mix of Chinese / English / Japanese / translated English)
 .nnn jp            → a Japanese name (cn / en / jp / enzh)
+.nn del            → same as .nn
+.nn clr            → clear your nicknames in every group and private chat
 ```
 
 When a sheet is bound, `.nn` / `.nnn` also rename the bound sheet, so the two names stay the same.

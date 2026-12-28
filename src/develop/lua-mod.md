@@ -98,9 +98,17 @@ msg_reply['好感'] = {
 
 `event/*.lua` 的 `trigger.cycle` 支持 1 秒至 7 天，单位为 second / minute / hour / day；所有模组加载后立即执行一次并重排。`trigger.clock` 支持 `{hour=4, minute=0}` 或这类表的列表，使用服务器时区，不补跑错过的日期。
 
-可用 hook：`StartUp`、`DayEnd`、`DayNew`、`Message`、`FriendRequest`、`FriendAdd`、`GroupRequest`、`GroupAdd`、`GroupWelcome`、`GroupDecrease`、`GroupRecall`、`GroupUpload`、`Poke`、`LogEnd`。具体通知仍取决于适配器是否提供该入站事件。`StartUp` 仅在宿主启动时触发，重载不触发；日界事件按服务器日期变化执行。
+可用 hook：`StartUp`、`DayEnd`、`DayNew`、`Message`、`FriendRequest`、`FriendAdd`、`GroupRequest`、`GroupAdd`、`GroupWelcome`、`GroupDecrease`、`GroupKicked`、`GroupBanned`、`GroupRecall`、`GroupUpload`、`Poke`、`LogEnd`、`GroupAuthorize`、`WordCensored`、`WhisperIgnored`。具体通知仍取决于适配器是否提供该入站事件。`StartUp` 仅在宿主启动时触发，重载不触发；日界事件按服务器日期变化执行。
 
-请求钩子可拒绝但不能越过宿主策略批准；钩子失败会留下待处理请求。消息与 tape 遵守黑名单、禁用、内容拦截及分群插件开关，凭据 / 恢复管理指令不会被吞掉。`LogEnd` 只提供受控日志路径和默认上传控制，不恢复任意文件发布。授权、审查和云黑名单策略覆盖钩子不执行。
+好友与加群申请钩子可以直接决定结果，与原版一致：`msg.approval = true` 为同意，`false` 为拒绝；只写 `msg.blocked = true` 时申请留给骰主处理；都不写时按骰主的审批设置处理。钩子执行失败时申请保留，不自动处理。
+
+| hook | 触发时机 | 额外字段与结果 |
+| --- | --- | --- |
+| `GroupAuthorize` | 有人发送 `.authorize` 且本群尚未获准 | `aimGroup` 为目标群号，`AttachInfo` 为附言；`blocked` 后由插件回复，默认提示不再发送 |
+| `WordCensored` | 指令中出现敏感词 | `danger` 为等级；`blocked` 后不再执行默认处理，同时 `msg["break"] = true` 会中止这条指令 |
+| `WhisperIgnored` | 私聊消息没有任何功能响应 | 用 `msg:echo(文本)` 回复，或写 `msg.blocked = true` 与 `msg.msg_reply` |
+
+消息与 tape 遵守黑名单、禁用、内容拦截及分群插件开关，凭据 / 恢复管理指令不会被吞掉。`LogEnd` 只提供受控日志路径和默认上传控制，不恢复任意文件发布。
 
 `LogEnd` 在 `.log end` 或 `.game over` 完成日志关闭与结算后调用。可读取 `log_file`（实际导出文件名）、`log_path`（绝对路径）、`log_id`、`log_name`、`log_count`，以及 uid / gid / fromUser / fromQQ / fromGroup / platform / adapterId / selfId / msgid / time；文件名不是用户可输入的显示标题，默认导出不发布本地图片。团务结束钩子运行时原团务已清理，不保留可修改的旧 Session 对象。
 
@@ -159,21 +167,21 @@ end
 
 原版无空格写法 `.admin clock+dailynews=7:30` 同样兼容。若要在当前群 / 私聊定时调用普通插件指令，可使用 `.admin clock + 本群早报 07:30 .dailynews`；这会建立带当前帐号和窗口作用域的标准「执行插件指令」任务，并可在 WebUI 中完整编辑。
 
-DailyNews 一类插件使用的 `eventMsg(".admin notice group/QQ … +8")` 与 `eventMsg(".send notice 8 …")` 会映射到 Dice!Next 的统一通知窗口；这条内部桥只识别上述两类旧通知命令，不会授予 Lua `eventMsg` 其他骰主管理权限。
+DailyNews 一类插件使用的 `eventMsg(".admin notice group/QQ … +8")` 与 `eventMsg(".send notice 8 …")` 会映射到 Dice!Next 的统一通知窗口，这两类旧通知命令对任何 uid 都有效。
 
-### 轮盘插件的旧版自禁言调用
+### 以骰娘身份执行指令
 
-旧轮盘等插件常使用下面的写法（`分钟` 是整数，不是秒）：
+`eventMsg` 的 `uid` 写骰娘自己的账号时，指令以骰娘的身份执行，权限与原版一样为最高级。旧轮盘等插件的禁言写法可直接使用：
 
 ```lua
 eventMsg(".group " .. msg.fromGroup .. " ban " .. msg.fromQQ .. " 1", 0, getDiceQQ())
 ```
 
-Next 为这类调用提供受控兼容：只允许当前来源账号、当前群、当前触发用户的自禁言，时长为 0～43200 分钟（0 为解除禁言）。机器人须已确认具有本群管理权限；群主和群管理员不能被禁言。群禁用、黑名单、全局静默及分群插件开关仍生效，权限缓存未就绪时只请求刷新并记录原因。
+也可以处置其他成员、操作其他群，或执行 `.group kick/card/title/pause`、`.admin`、`.dismiss` 等管理指令。平台上的限制仍然有效：骰娘必须是该群的管理员，群主与管理员不能被禁言或移出，禁言最长 43200 分钟。`uid` 写其他用户时按该用户的权限执行。
 
-不会恢复旧版任意虚拟消息的最高信任等级：跨群、更换目标用户，或通过虚拟消息及其延时续跑继续借权都会被拒绝；WebUI 测试台和定时任务的虚拟指令同样不能借权。此兼容桥不是通用 `.group ban` 管理入口，也不支持时长表达式。其他 `eventMsg` 仍走正常指令权限。
+私聊里 `uid` 为空或 `0` 时同样视为骰娘自己，因为登录信息到达前 `getDiceQQ()` 可能还没有值。以骰娘身份发起的私聊指令只执行、不发送回执，执行结果写入日志；群聊与其他用户的私聊正常回复。
 
-虚拟私聊机器人自己只执行、不发送回执；普通群聊 / 用户私聊仍正常回复。OneBot 从有效事件的 `self_id` 补充当前账号身份，缺失 / 零值不覆盖已知身份，无效目标不会提交平台。已有插件无需修改这行代码。
+群禁用、黑名单、全局静默及分群插件开关仍然生效，嵌套的 `eventMsg` 最多 4 层。
 
 ## msg 对象
 
@@ -258,7 +266,7 @@ local success, delta, value = growFavor(msg.uid)
 
 | 函数 | 说明 |
 | --- | --- |
-| `sendMsg(text, gid, uid)` | 主动发消息（gid 空 = 私聊） |
+| `sendMsg(text, gid, uid)` | 主动发消息（gid 空或 0 = 私聊） |
 | `eventMsg(text, gid, uid)` | 把文本当作某人发的消息跑完整指令管线（如 `eventMsg('.rd100', msg.gid, msg.uid)`） |
 | `drawDeck(gid, uid, 牌堆名)` | 优先抽当前群 Session 私有牌堆（不放回），无同名私有牌堆时才抽公共牌堆 |
 | `loadLua(名字)` | 目录型 mod 优先执行 `script/<名字>.lua`；旧式单文件插件也支持入口脚本同级子目录（支持 `a.b` 点分路径） |
@@ -275,7 +283,7 @@ sendMsg('[CQ:music,type=custom,url=跳转链接,audio=音频链接,title=标题,
 
 | 库 | 说明 |
 | --- | --- |
-| `http.get(url)` → `ok, body`；`http.post(url, body, headers)` | 默认允许公网 HTTP(S)，始终拦截内网 / 环回 / 危险 URL；严格模式再要求外置 API 开关与白名单；`http.urlEncode/urlDecode` |
+| `http.get(url)` → `ok, body`；`http.post(url, body, headers)` | 可访问公网、本机与内网的 HTTP(S) 地址；严格模式下需要外置 API 开关与白名单；`http.urlEncode/urlDecode` |
 | `json.encode/decode`、`yaml.parse/dump` | 也可 `require("json")` / `require("yaml")` |
 | `Set`、`getSelfData(名)`、`Actor`、`GameTable` | 原版对象层：SelfData 落盘 `data/self_data/<名>.json`；GameTable 对接 `.game` 团务 |
 
@@ -299,7 +307,7 @@ Windows 下会在加载旧单文件插件时自动识别并转换 GBK / CP936 �
 | `setFavor(uid, value, platform?)` | number / `nil` | 覆写内置好感度并返回新值。 |
 | `addFavor(uid, delta, platform?)` | number / `nil` | 增减内置好感度并返回新值。 |
 | `growFavor(uid, platform?)` | `success, delta, value` | 按内置好感度成长规则判定并写回。 |
-| `sendMsg(text, gid?, uid?)` | — | gid 非空时向群发；gid 为空时向 uid 私聊。 |
+| `sendMsg(text, gid?, uid?)` | — | gid 非空时向群发；gid 为空或 0 时向 uid 私聊。也接受表 `{fwdMsg=, gid=, uid=}`。 |
 | `eventMsg(text, gid?, uid?)` | — | 将文本作为该用户发出的消息重新进入完整指令/回复管线。也可传 `{fromMsg=, gid=, uid=}`。 |
 | `drawDeck(gid, uid, deckName)` | 字符串 | 三参优先使用当前群 Session 的私有牌堆，抽空不回退同名公共牌堆；一参 `drawDeck(deckName)` 仍抽公共牌堆。gid / uid 为 0 按未指定处理。 |
 | `askExtra({action=..., params=...})` | 表 / 字符串 / `nil` | 透传原生平台动作。当前只有 OneBot 适配器可响应；QQ 官方、Discord、KOOK 返回 `nil`。 |
@@ -342,7 +350,7 @@ local named = getPlayerCardAttr(msg.uid, '备用卡', 'hp', 0, true)
 | `msg.user` / `msg.grp` | 用户/群配置代理 | `obj[key]` 读，`obj[key]=value` 写；`msg.user.nick/name/nn` 为昵称，`msg.user.trust` 为信任等级。 |
 | `json.encode(value)` / `json.decode(text)` | string / Lua 值或 `nil` | 同时支持 `require('json')`。 |
 | `yaml.parse(text)` / `yaml.dump(value)` | Lua 值或 `nil` / string | 同时支持 `require('yaml')`。 |
-| `http.get(url)` | `ok, body` | HTTP GET；默认允许公网 HTTP(S)，始终拒绝非 HTTP(S)、内网 / 环回及危险 URL；严格模式下再要求外置 API 开关与白名单。 |
+| `http.get(url)` | `ok, body` | HTTP GET；可访问公网、本机与内网的 HTTP(S) 地址；严格模式下需要外置 API 开关与白名单。 |
 | `http.post(url, body, headers?)` | `ok, body` | body 为 table 时自动 JSON 编码；headers 可为 table 或字符串。 |
 | `http.urlEncode(text)` / `http.urlDecode(text)` | string | URL 编解码。 |
 
@@ -422,7 +430,7 @@ roll_alias: "&ROLL_REPLY"
 | 未支持项 | 说明 |
 | --- | --- |
 | 旧 JS / Python 动作与任意 XML 脚本 | 不执行；SealDice JS 引擎不等于旧 Dice! JS API，XML 仅转换安全数值公式 |
-| 旧远程安装与安全策略覆盖 | 不恢复 `.mod get/update/reinstall` 下载器，不允许绕过禁用、黑名单、内容拦截与请求审批 |
+| 旧远程安装 | 不恢复 `.mod get/update/reinstall` 下载器，请在管理面板安装与更新；禁用、黑名单与分群插件开关对插件仍然有效 |
 | 多重回复 / 比较的历史行为 | 一次消息选一条回复；多个比较操作全部满足，不复制宽松的部分匹配或连续刷屏 |
 | 外部 Lua 字节码 | 不加载，仅接受文本 Lua；资源发现与队列有深度 / 数量上限 |
 | 二进制 C 扩展（`.dll`） | 沿用已有运行库搜索策略；需匹配平台与 Lua ABI，严格模式另限制搜索目录。本轮不新增原生库加载权限 |

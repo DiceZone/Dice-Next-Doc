@@ -90,6 +90,21 @@ Reply: {nick} 的运势：{draw:运势}
 
 (天气 = weather: "Today it's {sunny|cloudy|light rain}, remember your umbrella"; 点歌 = request a song: "Now playing 《{$1}》 for you"; 今日运势 = today's fortune: "{nick}'s fortune: {draw:fortune}".)
 
+## Editing by Command `.reply`
+
+Users with trust ≥4 can add and delete rules in chat; they are the same rules the admin panel shows:
+
+```
+.reply morning Hi|Good morning → answer "morning" with one of the replies; replaces a rule with the same trigger
+.replyre ^night.*$ Sleep well  → regular expression
+.reply set Prefix=query Limit=cd:30 Text=One moment
+.reply list                    → list the triggers
+.reply show query              → show a rule
+.reply del query               → delete a rule
+```
+
+`.reply set` takes the original syntax: one of `Match`, `Prefix`, `Search` or `Regex`, optional `Limit` conditions, and the reply as `Text=`, or several as `Deck=a|b`.
+
 ## Causal Rules (Advanced)
 
 "Causal rules" are a stateful reply engine that adds **condition gates** and **action chains** to basic replies, built in a visual editor.

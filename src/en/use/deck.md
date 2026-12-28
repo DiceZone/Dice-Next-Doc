@@ -17,6 +17,8 @@ Dice!Next is compatible with the original Dice! deck format, and gives the game 
 .draw3 塔罗牌       → draw 3 cards in a row
 .draw              → draw from the group's default deck (set one with .deck set first)
 .drawh 塔罗牌       → the result is sent privately to the drawer; the group only gets a hidden-draw receipt
+.draw 塔罗牌 3      → same, with the count at the end; cards drawn together never repeat, up to 50
+.draw _塔罗牌       → same as .drawh
 ```
 
 ### Inline randomness (handy during games)
@@ -42,7 +44,7 @@ Anyone (including a KP without admin permission) can create temporary decks for 
 
 ## Private Campaign Decks `.deck session`
 
-First create a campaign with `.game new`; then the campaign's GM, group admins or the dice master can manage decks without replacement. The following describes the current main branch; check the source version of the Release you use to see whether your package includes the new entries:
+Decks without replacement belong to the group. Without a campaign every member can manage them; after `.game new`, the GM, group admins or the dice master can. The following describes the current main branch; check the source version of the Release you use to see whether your package includes the new entries:
 
 ```text
 .deck session new 出场 甲/乙/丙       // create a private deck
@@ -61,6 +63,22 @@ First create a campaign with `.game new`; then the campaign's GM, group admins o
 Draws look in this order: **private campaign decks → the group's temporary decks → public file decks**. The group's temporary decks still draw with replacement, and `.deck new/set/del/clr` keep their original meanings; campaign management uses the explicit `session` entry above. The three-argument Lua `drawDeck(gid, uid, name)` shares the campaign card pool, while the one-argument `drawDeck(name)` still only draws from public decks.
 
 A number range takes a start, an end and an optional positive integer step; reversed start and end are swapped, a single number means from 0 to that number, and at most 10,000 cards are generated. Generating from group members requires the current adapter account to be online with a usable member cache; another bot is never used to fill in. With an empty cache, the bot asks the current account to refresh and tells you to retry, without creating an empty deck. After deduplication each person gets one card, and nicknames are stored as a snapshot that doesn't follow later renames. OneBot uses the existing member cache and name index directly, without fetching names one by one over the network. Generated cards are stored as literal text: `::count::` or `{template}` in a nickname are never executed, and forged CQ codes and paging control characters are neutralized. Both generation methods still follow the campaign, GM / group admin / dice master permissions and the existing protection against failed saves.
+
+### Original Syntax
+
+The original Dice! deck commands use an equals sign and always create decks without replacement:
+
+```
+.deck new entry=a|::2::b        → create a deck; ::copies::card adds several copies
+.deck set enemies=public-deck   → create it from an existing deck
+.deck set lots=member           → create it from the group members
+.deck set numbers=range 1 20 2  → create it from a number range
+.deck show entry                → show the remaining cards
+.deck reset entry               → put every card back
+.deck del entry                 → delete it
+```
+
+Without an equals sign, `.deck new name a/b` and `.deck set deck-name` remain the temporary deck and the default deck described above.
 
 ## Default Deck `.deck set`
 

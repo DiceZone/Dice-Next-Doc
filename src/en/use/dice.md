@@ -79,6 +79,7 @@ For the Keeper only: the detailed result, including the success level, is **sent
 .ww 3#5            → roll a pool of 5 three times
 .w 8               → same as .ww, showing only the result
 .wwh 8             → hidden roll, result sent privately; .dxh works the same way
+.ww 力量+格斗a9     → take the pool size from sheet attributes
 ```
 
 Unlike `.r`, `.ww` counts **successes** rather than the total of the dice.
@@ -149,6 +150,10 @@ The trailing `s` flag that the original used for column layout is also accepted,
 .ra 困难侦查        → hard difficulty (困难 = hard)
 .ra 侦查 @someone   → check on behalf of someone (reads their sheet)
 .ra 2#侦查         → check twice in a row
+.ra 简单侦查        → double the success rate (简单 = easy); 极难 / 极限 (extreme) is one fifth
+.ra 自动成功侦查    → count a failure as a success; fumbles stay
+.ra Shia:侦查       → check with another of your own sheets
+.ra_侦查            → hidden check, same as .rah
 ```
 
 Temporary modifiers such as `.ra 侦查-20` / `.rc 侦查+20` apply to the actual value on the currently bound character sheet, including linked attributes you have recorded; the rule's base value is only used when nothing is recorded, and the sheet is never changed. For example, with Spot Hidden at 50, these check against 30 and 70 respectively.

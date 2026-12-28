@@ -98,9 +98,17 @@ Directory mods are selected in the order "active game rule → Match → longest
 
 `trigger.cycle` in `event/*.lua` supports 1 second to 7 days, in units of second / minute / hour / day; it runs once right after all mods load and is then rescheduled. `trigger.clock` supports `{hour=4, minute=0}` or a list of such tables, uses the server's time zone and doesn't make up missed days.
 
-Available hooks: `StartUp`, `DayEnd`, `DayNew`, `Message`, `FriendRequest`, `FriendAdd`, `GroupRequest`, `GroupAdd`, `GroupWelcome`, `GroupDecrease`, `GroupRecall`, `GroupUpload`, `Poke`, `LogEnd`. Whether a notification arrives still depends on whether the adapter provides that inbound event. `StartUp` only fires when the host starts, not on reload; day boundary events run when the server date changes.
+Available hooks: `StartUp`, `DayEnd`, `DayNew`, `Message`, `FriendRequest`, `FriendAdd`, `GroupRequest`, `GroupAdd`, `GroupWelcome`, `GroupDecrease`, `GroupKicked`, `GroupBanned`, `GroupRecall`, `GroupUpload`, `Poke`, `LogEnd`, `GroupAuthorize`, `WordCensored`, `WhisperIgnored`. Whether a notice arrives still depends on the adapter. `StartUp` fires only when the host starts, not on reload; day-boundary events follow the server's date change.
 
-Request hooks can refuse but can't approve past the host's policy; a hook failure leaves the request pending. Messages and tape respect blacklists, disabling, content blocking and per-group plugin switches, and credential / recovery admin commands aren't swallowed. `LogEnd` only provides a controlled log path and default upload control, and doesn't restore arbitrary file publishing. Hooks that would override authorization, censorship or cloud blacklist policies aren't executed.
+Friend and group request hooks can decide the request directly, as in the original: `msg.approval = true` approves it and `false` refuses it; `msg.blocked = true` alone leaves it to the dice master; without either, the dice master's approval settings apply. When a hook fails, the request stays pending.
+
+| Hook | When it fires | Extra fields and result |
+| --- | --- | --- |
+| `GroupAuthorize` | someone sends `.authorize` in a group without a license | `aimGroup` is the group and `AttachInfo` the attached note; after `blocked` the plugin answers and the default text isn't sent |
+| `WordCensored` | a command contains a sensitive word | `danger` is the level; `blocked` skips the default handling, and `msg["break"] = true` also stops the command |
+| `WhisperIgnored` | nothing answered a private message | answer with `msg:echo(text)`, or set `msg.blocked = true` and `msg.msg_reply` |
+
+Messages and tape respect blacklists, disabling, content blocking and per-group plugin switches, and credential / recovery admin commands aren't swallowed. `LogEnd` only provides a controlled log path and default upload control, and doesn't restore arbitrary file publishing.
 
 `LogEnd` is called after `.log end` or `.game over` has closed the log and settled. It can read `log_file` (the actual export file name), `log_path` (absolute path), `log_id`, `log_name`, `log_count`, and uid / gid / fromUser / fromQQ / fromGroup / platform / adapterId / selfId / msgid / time; the file name isn't the display title the user can type, and the default export doesn't publish local images. When the game-end hook runs, the original game has already been cleaned up, and no modifiable old Session object is kept.
 
@@ -159,21 +167,21 @@ Tasks reuse the system timer persistence and appear in the "Scheduled tasks" lis
 
 The original no-space form `.admin clock+dailynews=7:30` is also accepted. To call an ordinary plugin command on a schedule in the current group / private chat, use `.admin clock + 本群早报 07:30 .dailynews` (`本群早报` is the task name); this creates a standard "run plugin command" task scoped to the current account and window, which can be fully edited in the WebUI.
 
-The `eventMsg(".admin notice group/QQ … +8")` and `eventMsg(".send notice 8 …")` used by plugins like DailyNews are mapped to Dice!Next's unified notification windows; this internal bridge only recognizes those two kinds of old notification commands and doesn't grant Lua `eventMsg` any other dice master admin permission.
+The `eventMsg(".admin notice group/QQ … +8")` and `eventMsg(".send notice 8 …")` used by plugins like DailyNews are mapped to Dice!Next's unified notification windows; these two old notification commands work with any uid.
 
-### Old Self-Mute Calls in Roulette Plugins
+### Running Commands as the Bot
 
-Old roulette and similar plugins often use this form (`minutes` is an integer, not seconds):
+When the `uid` of `eventMsg` is the bot's own account, the command runs as the bot with the highest permission, as in the original. The mute call used by old roulette plugins works as it is:
 
 ```lua
 eventMsg(".group " .. msg.fromGroup .. " ban " .. msg.fromQQ .. " 1", 0, getDiceQQ())
 ```
 
-Next provides controlled compatibility for such calls: only self-mutes of the current source account, current group and current triggering user are allowed, for 0–43200 minutes (0 lifts the mute). The bot must be confirmed to have admin permission in the group; the group owner and group admins can't be muted. Group disabling, blacklists, global silence and per-group plugin switches still apply; when the permission cache isn't ready, only a refresh is requested and the reason logged.
+It can also act on other members and other groups, or run management commands such as `.group kick/card/title/pause`, `.admin` and `.dismiss`. Platform limits still apply: the bot must be an administrator of that group, owners and administrators can't be muted or removed, and a mute lasts at most 43200 minutes. With another user's `uid`, the command runs with that user's permission.
 
-The old highest trust level for arbitrary virtual messages isn't restored: crossing groups, changing the target user, or continuing to borrow permission through virtual messages and their delayed resumption are all refused; virtual commands from the WebUI playground and scheduled tasks can't borrow permission either. This compatibility bridge isn't a general `.group ban` admin entry and doesn't support duration expressions. Other `eventMsg` calls still go through normal command permissions.
+In private chat an empty or `0` `uid` also counts as the bot, because `getDiceQQ()` may have no value before the login information arrives. Private commands issued as the bot only run; no receipt is sent and the result is written to the log. Group chats and other users' private chats reply normally.
 
-When the bot itself is the virtual private-chat user, the command only runs without sending a receipt; ordinary group chats / user private chats still reply normally. OneBot fills in the current account identity from the `self_id` of valid events; missing / zero values don't overwrite a known identity, and invalid targets aren't submitted to the platform. Existing plugins don't need to change this line.
+Group disabling, blacklists, global silence and per-group plugin switches still apply, and `eventMsg` can nest up to 4 levels.
 
 ## The msg Object
 
@@ -258,7 +266,7 @@ local success, delta, value = growFavor(msg.uid)
 
 | Function | Description |
 | --- | --- |
-| `sendMsg(text, gid, uid)` | Send a message proactively (empty gid = private chat) |
+| `sendMsg(text, gid, uid)` | Send a message proactively (empty or 0 gid = private chat) |
 | `eventMsg(text, gid, uid)` | Run the text through the full command pipeline as if sent by someone (such as `eventMsg('.rd100', msg.gid, msg.uid)`) |
 | `drawDeck(gid, uid, deck name)` | Draws from the current group Session's private deck first (without replacement), and only from the public deck when there's no private deck with that name |
 | `loadLua(name)` | Directory mods run `script/<name>.lua` first; old single-file plugins also support subdirectories next to the entry script (with `a.b` dotted paths) |
@@ -275,7 +283,7 @@ sendMsg('[CQ:music,type=custom,url=LINK,audio=AUDIO_URL,title=TITLE,content=SUMM
 
 | Library | Description |
 | --- | --- |
-| `http.get(url)` → `ok, body`; `http.post(url, body, headers)` | Public HTTP(S) is allowed by default, and private network / loopback / dangerous URLs are always blocked; strict mode additionally requires the external API switch and allowlist; `http.urlEncode/urlDecode` |
+| `http.get(url)` → `ok, body`; `http.post(url, body, headers)` | HTTP(S) addresses on the internet, this machine and the local network are reachable; strict mode requires the external API switch and allowlist; `http.urlEncode/urlDecode` |
 | `json.encode/decode`, `yaml.parse/dump` | Also available via `require("json")` / `require("yaml")` |
 | `Set`, `getSelfData(name)`, `Actor`, `GameTable` | The original object layer: SelfData is saved to `data/self_data/<name>.json`; GameTable connects to `.game` |
 
@@ -299,7 +307,7 @@ This section lists all Lua plugin APIs registered directly by the current runtim
 | `setFavor(uid, value, platform?)` | number / `nil` | Overwrites the built-in affection and returns the new value. |
 | `addFavor(uid, delta, platform?)` | number / `nil` | Increases or decreases the built-in affection and returns the new value. |
 | `growFavor(uid, platform?)` | `success, delta, value` | Judges growth with the built-in affection rules and writes it back. |
-| `sendMsg(text, gid?, uid?)` | — | Sends to the group when gid is non-empty; privately to uid when gid is empty. |
+| `sendMsg(text, gid?, uid?)` | — | Sends to the group when gid is non-empty; privately to uid when gid is empty or 0. Also accepts a table `{fwdMsg=, gid=, uid=}`. |
 | `eventMsg(text, gid?, uid?)` | — | Feeds the text back into the full command / reply pipeline as a message from that user. `{fromMsg=, gid=, uid=}` can also be passed. |
 | `drawDeck(gid, uid, deckName)` | string | The three-argument form uses the current group Session's private deck first, without falling back to the public deck of the same name when it runs out; the one-argument `drawDeck(deckName)` still draws from the public deck. gid / uid of 0 are treated as unspecified. |
 | `askExtra({action=..., params=...})` | table / string / `nil` | Passes native platform actions through. Currently only the OneBot adapter responds; QQ Official, Discord and KOOK return `nil`. |
@@ -342,7 +350,7 @@ local named = getPlayerCardAttr(msg.uid, '备用卡', 'hp', 0, true)
 | `msg.user` / `msg.grp` | User / group configuration proxy | `obj[key]` reads, `obj[key]=value` writes; `msg.user.nick/name/nn` is the nickname, `msg.user.trust` the trust level. |
 | `json.encode(value)` / `json.decode(text)` | string / Lua value or `nil` | `require('json')` is also supported. |
 | `yaml.parse(text)` / `yaml.dump(value)` | Lua value or `nil` / string | `require('yaml')` is also supported. |
-| `http.get(url)` | `ok, body` | HTTP GET; public HTTP(S) is allowed by default, and non-HTTP(S), private network / loopback and dangerous URLs are always refused; strict mode additionally requires the external API switch and allowlist. |
+| `http.get(url)` | `ok, body` | HTTP GET; HTTP(S) addresses on the internet, this machine and the local network are reachable; strict mode requires the external API switch and allowlist. |
 | `http.post(url, body, headers?)` | `ok, body` | A table body is JSON-encoded automatically; headers can be a table or a string. |
 | `http.urlEncode(text)` / `http.urlDecode(text)` | string | URL encoding and decoding. |
 
@@ -422,7 +430,7 @@ Common global APIs and the `Set/Context/SelfData/Actor/GameTable/http` object la
 | Unsupported | Description |
 | --- | --- |
 | Old JS / Python actions and arbitrary XML scripts | Not executed; the SealDice JS engine isn't the old Dice! JS API, and XML only converts safe numeric formulas |
-| Old remote installation and safety policy overrides | The `.mod get/update/reinstall` downloader isn't restored, and bypassing disabling, blacklists, content blocking and request approval isn't allowed |
+| Old remote installation | The `.mod get/update/reinstall` downloader isn't restored; install and update from the admin panel. Disabling, blacklists and per-group plugin switches still apply to plugins |
 | Historical behavior of multiple replies / comparisons | One message selects one reply; several comparison operations must all be met, and loose partial matching or consecutive flooding isn't copied |
 | External Lua bytecode | Not loaded; only text Lua is accepted; resource discovery and queues have depth / count limits |
 | Binary C extensions (`.dll`) | Follow the existing runtime library search policy; they must match the platform and Lua ABI, and strict mode further restricts search directories. No new native library loading permission is added in this round |

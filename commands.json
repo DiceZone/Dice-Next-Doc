@@ -56,7 +56,7 @@
       "青果",
       "海豹"
     ],
-    "example": ".ww 8 / .ww 8 7",
+    "example": ".ww 8 / .ww 8 7 / .ww 力量+格斗a9",
     "descKey": "help.topic.ww",
     "replyKeys": [
       "dice.pool.result"
@@ -214,7 +214,7 @@
       "青果",
       "海豹"
     ],
-    "example": ".ra 侦查 / .ra 力量60 / .ra 困难侦查",
+    "example": ".ra 侦查 / .ra 力量60 / .ra 困难侦查 / .ra 希亚:侦查",
     "descKey": "help.topic.ra",
     "replyKeys": [
       "dice.check.result",
@@ -545,7 +545,7 @@
     "sources": [
       "原版"
     ],
-    "example": ".group",
+    "example": ".group / .group +禁用jrrp / .group ban @某人 10 / .group kick @某人",
     "descKey": "help.topic.group",
     "replyKeys": [
       "group.info"
@@ -612,7 +612,7 @@
       "青果",
       "海豹"
     ],
-    "example": ".send 反馈内容",
+    "example": ".send 反馈内容 / .send 123456 消息 / .send g 654321 消息",
     "descKey": "help.topic.send",
     "replyKeys": [
       "send.from_private"
@@ -844,7 +844,7 @@
       "青果",
       "海豹"
     ],
-    "example": ".deck / .draw 塔罗牌 / .drawh 塔罗牌",
+    "example": ".deck / .draw 塔罗牌 / .draw 塔罗牌 3 / .drawh 塔罗牌 / .deck new 出场=甲|乙",
     "descKey": "help.topic.deck",
     "replyPrefixes": [
       "deck."
@@ -1083,7 +1083,7 @@
       "原版",
       "海豹"
     ],
-    "example": ".dismiss",
+    "example": ".dismiss / .dismiss 5080",
     "descKey": "help.topic.dismiss",
     "replyKeys": [
       "dismiss.leaving"
@@ -1387,7 +1387,7 @@
     "sources": [
       "Dice!Next"
     ],
-    "example": ".helpdoc / .helpdoc default 来源 / .helpdoc scope 来源",
+    "example": ".helpdoc / .helpdoc default 来源 / .helpdoc scope 来源 / .helpdoc 团规 内容",
     "desc": {
       "zh-Hans": "查询帮助词条，并设定同名词条的默认来源或本群搜索域。",
       "zh-Hant": "查詢幫助詞條，並設定同名詞條的預設來源或本群搜尋域。",
@@ -1400,20 +1400,22 @@
   {
     "cmd": ".reply",
     "title": {
-      "zh-Hans": "自定义回复开关",
-      "zh-Hant": "自定義回覆開關",
-      "en": "Custom Reply Toggle"
+      "zh-Hans": "自定义回复",
+      "zh-Hant": "自訂回覆",
+      "en": "Custom Replies",
+      "ja": "カスタム返信"
     },
     "category": "管理",
     "sources": [
       "原版",
       "Dice!Next"
     ],
-    "example": ".reply on / .reply off",
+    "example": ".reply on / .reply off / .reply 早安 早|早上好 / .replyre ^晚.*$ 晚安 / .reply list",
     "desc": {
-      "zh-Hans": "群管理或受信任用户持久开启或关闭本群自定义回复。",
-      "zh-Hant": "群管理或受信任使用者持久開啟或關閉本群自定義回覆。",
-      "en": "Let group managers or trusted users persistently enable or disable custom replies in the group."
+      "zh-Hans": "开关本群自定义回复；信任≥4 时可在聊天中新增、查看与删除规则。",
+      "zh-Hant": "開關本群自訂回覆；信任≥4 時可在聊天中新增、查看與刪除規則。",
+      "en": "Turn custom replies on or off here; with trust ≥4, add, view and delete rules in chat.",
+      "ja": "このグループのカスタム返信を切り替えます。信頼≥4なら、チャットでルールの追加・表示・削除ができます。"
     },
     "replyPrefixes": [
       "reply."
@@ -1471,13 +1473,15 @@
     },
     "category": "权限",
     "sources": [
+      "原版",
       "Dice!Next"
     ],
-    "example": ".admin add @某人 / .admin del 123456 / .admin list",
+    "example": ".admin add @某人 / .admin list / .admin state / .admin DisabledJrrp 1 / .admin notice / .admin isban 123456",
     "desc": {
-      "zh-Hans": "由骰主授予、撤销或列出骰子管理员。",
-      "zh-Hant": "由骰主授予、撤銷或列出骰子管理員。",
-      "en": "Let the dice owner grant, revoke, or list dice administrators."
+      "zh-Hans": "授予与撤销管理员（仅骰主）；信任≥4 时可查看状态，管理配置项、名单与通知窗口。",
+      "zh-Hant": "授予與撤銷管理員（僅骰主）；信任≥4 時可查看狀態，管理設定項、名單與通知視窗。",
+      "en": "Grant or revoke administrators (owner only); with trust ≥4, view the status and manage options, lists and notification windows.",
+      "ja": "管理者の付与・取り消し（所有者のみ）。信頼≥4なら、状態の表示と設定項目・各リスト・通知先の管理ができます。"
     },
     "replyPrefixes": [
       "admin."
@@ -1671,7 +1675,7 @@
     "sources": [
       "原版"
     ],
-    "example": ".user state / .user tojson / .user diss @某人 原因",
+    "example": ".user state / .user state @某人 / .user tojson / .user diss @某人 原因",
     "desc": {
       "zh-Hans": "复用统一玩家档案、信任与名单；diss 不删除档案或人物卡，kill/clr 仅限 WebUI。",
       "zh-Hant": "複用統一玩家檔案、信任與名單；diss 不刪除檔案或人物卡，kill/clr 僅限 WebUI。",

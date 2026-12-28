@@ -58,11 +58,19 @@
 .group 123456 +禁用回复 → 调整指定群
 .group all +禁用回复    → 当前骰子账号的各群批量设置（骰主或信任≥5）
 .group clr              → 重置当前账号的本群功能设置
+.group ban @某人 10      → 禁言 10 分钟，可写骰式如 2d10，0 为解除
+.group kick @某人 @某人  → 移出群聊
+.group card @某人 名片   → 修改群名片，不写名片为清除；普通成员可改自己的
+.group title @某人 头衔  → 修改头衔，需要骰娘是群主
+.group pause            → 全体禁言
+.group restart          → 解除全体禁言
 ```
 
-可用群管詞條：`停用指令`、`禁用回复`、`禁用jrrp`、`禁用draw`、`禁用me`、`禁用help`、`禁用deck`、`禁用send`。
+可用群管詞條：`停用指令`、`禁用回复`、`禁用jrrp`、`禁用draw`、`禁用me`、`禁用help`、`禁用deck`、`禁用send`、`禁用ob`、`许可使用`（信任≥1）、`免清`（信任≥2，清群時保留）、`协议无效`（信任≥3）、`免黑`（信任≥4，有黑名單成員時不退群）、`忽略`（信任≥4，停止響應該群）。
 
-指定群也可在私聊中操作。當前群的管理員身份不能直接用於其他群；目標群徹底停用時不能通過這些指令解除。`clr` 不影響其他骰子賬號，保留群身份資訊、硬鎖及未結束的日誌，不刪除日誌內容；舊版共享設定也不會在重置後重新生效。`all` 只接受帶正負號的詞條，不支援批次清空。
+指定群也可在私聊中操作。當前群的管理員身份不能直接用於其他群；目標群被「忽略」或在管理面板中徹底停用時，只有骰主或信任≥4 可用 `.group 群号 -忽略` 恢復，其他操作會被拒絕。`clr` 不影響其他骰子賬號，保留群身份資訊、硬鎖及未結束的日誌，不刪除日誌內容；舊版共享設定也不會在重置後重新生效。`all` 只接受帶正負號的詞條，不支援批次清空。
+
+成員管理需要群主、群管理員或信任≥4，並要求骰娘是該群的管理員；群主與管理員不能被禁言或移出。當前群的管理員身份只在本群有效，指定其他群號時需要信任≥4。平臺不支援的操作會直接說明。
 
 ### 群自動化 `.group auto`
 
@@ -108,6 +116,8 @@
 
 ```
 .dismiss                → 让骰子退出本群
+.dismiss 5080           → 群里有多个骰娘时，按账号或后四位指定退群的一个
+.dismiss 123456         → 私聊使用，让骰子退出该群
 ```
 
 僅群主 / 群管理 / 邀請人 / 高信任使用者可用。骰子先發退群宣言、停止響應本群指令，隨機延遲數十秒後真正退群（群記錄保留並標記「已退群」）。
@@ -138,9 +148,15 @@
 
 ```
 .send 反馈内容          → 给骰主留言
+.send 123456 消息       → 发给指定账号
+.send g 654321 消息     → 发到指定群
+.send me 消息           → 发给自己
+.send this 消息         → 发到当前窗口
 ```
 
 骰主可用 `.send group/user <id> <消息>` 向指定目標傳送。
+
+指定傳送物件需要骰主或信任≥3；其他使用者的內容始終作為留言轉交骰主。
 
 ## 語言 `.lang`
 
@@ -234,7 +250,7 @@ Dice!Next 移植了原版的 nTrust 許可權階梯，每個使用者有 0–255
 
 | 指令 | 行為 |
 |------|------|
-| `.user state` | 檢視自己的信任、指令統計、建檔時間和卡片數 |
+| `.user state [@/ID]` | 檢視信任、指令統計、建檔時間和卡片數；檢視他人需要信任≥4 |
 | `.user trust <@/ID> [等级]` | 轉到統一的 `.trust` 查詢 / 設定邏輯 |
 | `.user tojson [@/ID]` | 匯出玩家檔案與卡片索引；匯出他人需要管理員許可權 |
 | `.user diss <@/ID> [原因]` | 管理員把目標加入本地黑名單 |
@@ -242,6 +258,25 @@ Dice!Next 移植了原版的 nTrust 許可權階梯，每個使用者有 0–255
 `.user diss` 會保留玩家檔案和人物卡，解除名單後可繼續使用；舊版 `.user kill` / `.user clr` 這類不可逆刪除只能在 Web 管理面板中確認執行。
 
 舊版 `.cloud update` 與 `.cloud black` 不再提供：這兩條在原版中也只報告狀態並把人指向網頁。版本號請用不帶引數的 `.bot` 檢視，雲黑名單開關在網頁「系統設定」。`.cloud` 現為賬號中心授權與雲人物卡的入口，見[雲服務與身份繫結](/zh-hant/use/cloud)。
+
+### 原版 `.admin` 配置與管理
+
+| 指令 | 行為 |
+|------|------|
+| `.admin <配置项> [值]` | 檢視或修改原版配置項，如 `.admin DisabledJrrp 1`；不寫值為檢視 |
+| `.admin state` | 骰主、使用範圍、群與好友數量、黑名單數量等狀態 |
+| `.admin on/off` | 解除 / 開啟全域性靜默 |
+| `.admin only/public` | 僅白名單可用 / 公開使用 |
+| `.admin notice [窗口] [±级别]` | 列出、設定或移除通知視窗；視窗可寫 `me`、`this`、`qq 账号`、`group 群号` |
+| `.admin blackqq/blackgroup/whiteqq/whitegroup [-][账号]` | 列出、新增或移除黑白名單 |
+| `.admin isban <账号>` | 查詢是否在黑名單中 |
+| `.admin dicelist` | 列出已識別的其他骰娘 |
+| `.admin boton/botoff/dismiss <群号>` | 開關或退出指定群 |
+| `.admin delete` | 放棄自己的管理員許可權 |
+
+支援的配置項：`DisabledGlobal`、`DisabledListenAt`、`DisabledMe`、`DisabledJrrp`、`DisabledDeck`、`DisabledDraw`、`DisabledSend`、`Private`、`ListenGroupRequest`、`ListenGroupAdd`、`ListenFriendRequest`、`ListenFriendAdd`、`LeaveBlackQQ`、`ListenGroupKick`、`ListenGroupBan`、`KickedBanInviter`、`BannedBanInviter`、`ReferMsgReply`、`GroupInvalidSize`、`GroupClearLimit`、`InactiveUserLine`、`InactiveGroupLine`、`DefaultCOCRoomRule`，名稱不區分大小寫。`DefaultCOCRoomRule` 是沒有用 `.setcoc` 設定過的群所用的房規。
+
+以上指令信任≥4 可用；授予與撤銷管理員仍只歸骰主。
 
 ## 骰娘名字 `.strSelfName` / `.strSelfCall`
 
@@ -262,6 +297,7 @@ Dice!Next 移植了原版的 nTrust 許可權階梯，每個使用者有 0–255
 .strRollDice 新文案     → 写入统一文案覆盖表
 .strRollDice reset      → 删除覆盖，恢复 Dice!Next 默认文案
 .strRollDice NULL       → 保留覆盖但把文案设为空
+.str 文案键 新文案        → 按 Dice!Next 的文案键修改，如 .str fun.nn.too_long 太长了；加 reset 恢复
 ```
 
 這裡只接受確有同義槽位、且模板引數相容的舊鍵；未知的 `.str…` 不會被相容層吞掉，仍可由其他指令或插件處理。批次編輯、檢查無效舊鍵和人格文案請使用[管理面板 → 指令列表](/zh-hant/manage/commands)。
