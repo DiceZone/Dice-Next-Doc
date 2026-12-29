@@ -127,17 +127,20 @@ Let the bot chat in groups like a real person (group chats only).
 
 ### Triggers (three states)
 
-- **Bot mentions and keyword matches** (comma-separated) bypass the standby cooldown. Messages mentioning only other members are skipped.
+- **Mentioning the bot** always gets a reply. For **keyword matches** (comma-separated), the bot first checks whether it is being spoken to. Neither is subject to the standby cooldown. Messages mentioning only other members are skipped.
+- **Continuing a conversation** — After a reply, the member the bot just answered can go on without mentioning it, by default for 90 seconds and up to 4 rounds; mentioning the bot again resets the count, and mentioning another member ends it. Other members need to mention the bot, quote one of its messages or use a keyword. While the bot plays an NPC, other players in the same scene can also speak to it directly, within the same limits. Both the time (0–600 seconds) and the rounds (0–20) can be changed; setting either to 0 turns this off.
 - **Standby probability** (0–100) selects other group messages for evaluation, subject to the per-group cooldown.
 - **Use a dedicated decision model** — Group chat candidates are checked for whom the speaker is addressing. Prefer the decision model when enabled; otherwise use the reply or NPC model. The standby chance only selects messages to consider.
 
 ### Generation parameters
 
-Context rounds (recent chat history read from the group as context), maximum reply length, per-group cooldown seconds, whether to @ the sender when replying, whether to forbid emoji in the output, custom filter words (watermarks / signatures / spam removed from the text before it is sent to the AI), and the persona and system prompt (leave empty for the built-in default, or click "Load default" to edit the template).
+Context rounds (recent chat history read from the group as context; each round counts as 3 messages, so the default of 10 reads the latest 30), maximum reply length (the model is told this limit; a longer reply is cut at the end of a sentence), per-group cooldown seconds, whether to @ the sender when replying, whether to forbid emoji in the output, custom filter words (watermarks / signatures / spam removed from the text before it is sent to the AI), and the persona and system prompt (leave empty for the built-in default, or click "Load default" to edit the template).
+
+Before every reply the bot reads the latest chat history, including what it has just said itself. It stays silent when it has nothing new to add or when the drafted reply repeats its recent messages.
 
 The bot considers its persona before joining in. When it picks a message, it follows that speaker’s text, attachment and quote. If new messages arrive while it prepares a reply, it checks whether someone has answered the question or the speaker has withdrawn it. Enable thumbs-up reactions under AI → Chat to allow Milky and Discord to acknowledge a message with a like.
 
-For example, if the bot asks which path to take and other players start discussing a connection issue, the player can still answer “left” without mentioning the bot again. If the keeper answers a scheduling question by mentioning the player while the bot is waiting, the bot can leave that answer to the keeper.
+For example, if a player asks the bot for help choosing a path, the bot asks which way, and other players start discussing a connection issue, that player can still answer “left” without mentioning the bot again. If the keeper answers a scheduling question by mentioning the player while the bot is waiting, the bot can leave that answer to the keeper.
 
 ### Group history memory (rolling summary)
 
