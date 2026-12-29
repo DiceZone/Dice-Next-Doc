@@ -15,6 +15,8 @@ After switching, the checks, attributes, commands, decks, help and default die o
 
 Groups that have not switched use the default rule. That is COC7 unless the dice master chooses another one in [Rules](/en/manage/rules).
 
+After upgrading from v3.2.3 or earlier, a rule that has a switch keyword only takes full effect once `.set <rule>` is sent in the group. Groups that used such a rule without switching need to switch once after the upgrade.
+
 ## Changing This Group's Rule
 
 `.setrule` only changes the current group; in private chat it affects only you. Changes require a group admin, while viewing and exporting are open to everyone.
