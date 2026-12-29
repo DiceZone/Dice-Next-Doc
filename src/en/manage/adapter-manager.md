@@ -81,6 +81,9 @@ For the first login, enter the bot's QQ number. Save, enable the adapter and ope
 In "Add connection", choose "Built-in login" and enter the QQ number and a valid **BDC bot API key**. After you save and enable it, Dice!Next downloads the protocol client for your system from the center, starts it locally, and shows the download progress, QR code, online status or failure reason in the login dialog.
 
 - Account device data and logs are stored in `data/openopq/<adapter ID>/`, and executables in `runtime/openopq/<version>/`. Deleting the adapter also deletes that account's local device data and logs.
+- In **System Settings → Backup**, select **Built-in login data (OpenOPQ)**. This option is on by default for manual backups and off by default for automatic backups. When moving to another machine, include **Core database** and the configuration to keep account associations and connection settings.
+- This option includes device profiles and login credentials for configured accounts. Keep the archive private. It excludes QR codes, runtime logs and the downloaded executable. QQ may still ask you to scan a new code after restoring.
+- Once the new executable passes verification and starts, the core removes the old version automatically. If another account still uses the old version, cleanup waits until the last account releases it.
 
 This is an experimental third-party protocol login, not the QQ Official Bot API, and login success or long-term stability on the platform is not guaranteed. Keep your bot API key and local account data safe.
 
