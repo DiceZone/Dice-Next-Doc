@@ -93,6 +93,19 @@ QQ 官方适配器另外提供互动、订阅授权与其他官方事件的原�
 
 ## ctx / msg / cmdArgs
 
+插件可以直接比较完整的平台 ID。以群消息为例：
+
+| 平台 | 用户 | 群或频道 |
+| --- | --- | --- |
+| OneBot / Milky | `QQ:12345` | `QQ-Group:67890` |
+| QQ Official | `OpenQQ:<UIN>-<memberOpenID>` | `OpenQQ-Group:<UIN>-<groupOpenID>` |
+| KOOK | `KOOK:12345` | `KOOK-CH-Group:67890` |
+| Discord | `DISCORD:12345` | `DISCORD-CH-Group:67890` |
+
+QQ 官方群消息的 `msg.platform` 是 `OpenQQ`，端点的 `ctx.endPoint.platform` 是 `QQ`，`protocolType` 是 `official`。KOOK 的 `msg.guildId` 带 `KOOK-Guild:` 前缀，Discord 普通群消息保留原始服务器 ID。私聊的 `msg.groupId` 为空。尚未取得机器人 UIN 时，Dice!Next 暂用该机器人的 AppID 作为 OpenID 的前缀。
+
+接收消息时，`ctx.player.publicId` 和 `ctx.group.publicId` 提供 Dice!Next 的业务标识。虚拟用户和群分别使用 `UnionID:<号码>` 和 `UnionID-Group:<号码>`。插件按平台保存数据时使用 `userId`、`groupId`；主动投递消息时保留发起会话的端点。
+
 ### ctx
 
 | 字段 | 说明 |
@@ -387,8 +400,8 @@ const mctx = seal.getCtxProxyFirst(ctx, cmdArgs) || ctx;  // 有 @ 目标则代�
 | `seal.replyToSender(ctx, msg, text)` | — | 回到原消息窗口。 |
 | `seal.replyGroup(ctx, msg, text)` | — | 当前与 `replyToSender` 行为相同。 |
 | `seal.replyPerson(ctx, msg, text)` | — | 始终私聊发送者；临时 msg 没有 sender 时用 `ctx.player.userId`。 |
-| `seal.newMessage()` | `{}` | 新建空消息对象；按需补 `platform`、`messageType`、`groupId`、`sender` 后可配合回复 API 使用。 |
-| `seal.createTempCtx()` | `{player:{userId,name}, group:{groupId}}` | 新建最小上下文；需自行补齐 userId / groupId。 |
+| `seal.newMessage()` | `{sender:{}}` | 新建空消息对象；按需补 `platform`、`messageType`、`groupId`、`sender` 后可配合回复 API 使用。 |
+| `seal.createTempCtx(endPoint, msg)` | `ctx` | 使用指定端点和消息中的发送者、群构建临时上下文。 |
 | `seal.getCtxProxyFirst(ctx, msgOrArgs)` | `ctx` | 有 @ 目标时返回以第一个目标为 `ctx.player` 的代理；无目标时返回原 ctx。 |
 | `seal.getCtxProxyAtPos(ctx, msgOrArgs, pos)` | `ctx` | 同上，pos 从 0 开始。 |
 | `seal.setPlayerGroupCard(ctx, template)` | — | 设置当前发送者的群名片；需要平台具备该能力与足够权限。 |

@@ -93,6 +93,19 @@ QQ 公式アダプターには、インタラクション、購読の認可、�
 
 ## ctx / msg / cmdArgs
 
+プラグインではプレフィックスを含む ID を比較できます。グループメッセージの形式は次のとおりです。
+
+| プラットフォーム | ユーザー | グループまたはチャンネル |
+| --- | --- | --- |
+| OneBot / Milky | `QQ:12345` | `QQ-Group:67890` |
+| QQ Official | `OpenQQ:<UIN>-<memberOpenID>` | `OpenQQ-Group:<UIN>-<groupOpenID>` |
+| KOOK | `KOOK:12345` | `KOOK-CH-Group:67890` |
+| Discord | `DISCORD:12345` | `DISCORD-CH-Group:67890` |
+
+QQ 公式のグループでは `msg.platform` は `OpenQQ`、`ctx.endPoint.platform` は `QQ`、`protocolType` は `official` です。KOOK の `msg.guildId` には `KOOK-Guild:` が付きます。Discord の通常メッセージではサーバー ID がそのまま入ります。個人チャットの `msg.groupId` は空です。 ボットの UIN を取得できない場合は、その位置に AppID を使います。
+
+受信時の `ctx.player.publicId` と `ctx.group.publicId` は Dice!Next の識別子です。仮想ユーザーは `UnionID:<番号>`、仮想グループは `UnionID-Group:<番号>` です。プラットフォーム別の保存には `userId`、`groupId` を使い、送信には元の接続先を指定します。
+
 ### ctx
 
 | 項目 | 説明 |
@@ -387,8 +400,8 @@ const mctx = seal.getCtxProxyFirst(ctx, cmdArgs) || ctx;  // @ した相手が�
 | `seal.replyToSender(ctx, msg, text)` | — | 元のメッセージのチャットに返す。 |
 | `seal.replyGroup(ctx, msg, text)` | — | 現在は `replyToSender` と同じ動作。 |
 | `seal.replyPerson(ctx, msg, text)` | — | 常に送信者へ個人チャットで送る。一時的な msg に sender がない場合は `ctx.player.userId` を使う。 |
-| `seal.newMessage()` | `{}` | 空のメッセージのオブジェクトを作る。必要に応じて `platform`、`messageType`、`groupId`、`sender` を補えば返信の API と一緒に使える。 |
-| `seal.createTempCtx()` | `{player:{userId,name}, group:{groupId}}` | 最小限のコンテキストを作る。userId / groupId は自分で補う必要がある。 |
+| `seal.newMessage()` | `{sender:{}}` | 空のメッセージのオブジェクトを作る。必要に応じて `platform`、`messageType`、`groupId`、`sender` を補えば返信の API と一緒に使える。 |
+| `seal.createTempCtx(endPoint, msg)` | `ctx` | 指定した接続先とメッセージの送信者・グループから一時コンテキストを作成します。 |
 | `seal.getCtxProxyFirst(ctx, msgOrArgs)` | `ctx` | @ の対象がいれば、最初の対象を `ctx.player` にした代理を返す。いなければ元の ctx を返す。 |
 | `seal.getCtxProxyAtPos(ctx, msgOrArgs, pos)` | `ctx` | 同上。pos は 0 から。 |
 | `seal.setPlayerGroupCard(ctx, template)` | — | 現在の送信者のグループ内の名前を設定する。プラットフォームの機能と十分な権限が必要。 |

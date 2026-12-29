@@ -93,6 +93,19 @@ Join-request approval is also a Dice!Next extension: the hook is `ext.onGroupReq
 
 ## ctx / msg / cmdArgs
 
+Compare the full platform ID in plugins. For group messages:
+
+| Platform | User | Group or channel |
+| --- | --- | --- |
+| OneBot / Milky | `QQ:12345` | `QQ-Group:67890` |
+| QQ Official | `OpenQQ:<UIN>-<memberOpenID>` | `OpenQQ-Group:<UIN>-<groupOpenID>` |
+| KOOK | `KOOK:12345` | `KOOK-CH-Group:67890` |
+| Discord | `DISCORD:12345` | `DISCORD-CH-Group:67890` |
+
+For official QQ groups, `msg.platform` is `OpenQQ`, while `ctx.endPoint.platform` is `QQ` and `protocolType` is `official`. KOOK prefixes `msg.guildId` with `KOOK-Guild:`. Ordinary Discord messages carry the raw guild ID. Private messages have an empty `msg.groupId`. If the bot UIN is unavailable, Dice!Next uses the bot's AppID in its place.
+
+On incoming messages, `ctx.player.publicId` and `ctx.group.publicId` expose the Dice!Next identity. Virtual users use `UnionID:<number>` and virtual groups use `UnionID-Group:<number>`. Use `userId` and `groupId` for platform-specific storage. Keep the originating endpoint for outbound messages.
+
 ### ctx
 
 | Field | Description |
@@ -387,8 +400,8 @@ Below is the complete public API exported by the current runtime. Items marked "
 | `seal.replyToSender(ctx, msg, text)` | — | Back to the original message's chat. |
 | `seal.replyGroup(ctx, msg, text)` | — | Currently behaves the same as `replyToSender`. |
 | `seal.replyPerson(ctx, msg, text)` | — | Always sends privately to the sender; when a temporary msg has no sender, uses `ctx.player.userId`. |
-| `seal.newMessage()` | `{}` | Creates an empty message object; fill in `platform`, `messageType`, `groupId`, `sender` as needed to use it with the reply APIs. |
-| `seal.createTempCtx()` | `{player:{userId,name}, group:{groupId}}` | Creates a minimal context; fill in userId / groupId yourself. |
+| `seal.newMessage()` | `{sender:{}}` | Creates an empty message object; fill in `platform`, `messageType`, `groupId`, `sender` as needed to use it with the reply APIs. |
+| `seal.createTempCtx(endPoint, msg)` | `ctx` | Builds a temporary context for the given endpoint, sender, and group. |
 | `seal.getCtxProxyFirst(ctx, msgOrArgs)` | `ctx` | With an @ target, returns a proxy whose `ctx.player` is the first target; without one, returns the original ctx. |
 | `seal.getCtxProxyAtPos(ctx, msgOrArgs, pos)` | `ctx` | Same; pos starts from 0. |
 | `seal.setPlayerGroupCard(ctx, template)` | — | Sets the current sender's group card name; requires platform support and enough permission. |

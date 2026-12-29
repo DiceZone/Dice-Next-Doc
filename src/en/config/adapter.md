@@ -165,6 +165,7 @@ When the newer official message events provide `member_role`, Dice!Next uses the
 
 Under **Groups → choose a QQ Official bot account → Official group management** you can:
 
+- View the bot's role in the group, whether proactive messages are on, which messages it receives and what the owner has granted, as well as announcements and the group guidelines;
 - Query the current mute-all mode and member mutes still in effect, and mute or unmute members by OpenID;
 - Fetch pending join requests for the current group, view the verification message, Q&A, source and risk hints, and approve or reject them manually;
 - Create, enable or disable, edit notes on, run or delete automatic join approval policies, and add or remove allowlisted QQ numbers in bulk.

@@ -6,7 +6,7 @@
 
 In **Data → Groups**, search by group name or ID and distinguish active groups from groups the bot has left. Select a group to change its settings, view members, manage plugins and group memory, or find its logs and files.
 
-For QQ Official Bot, select an account bound to the group. Open **Announcements** in group administration to page through available announcements. When you open the message menu in chat, the App checks recall eligibility. The bot must have received the ordinary member's message in this group less than 120 seconds ago and have permission to recall other users' messages. The core checks again on confirmation. See the [QQ Official API](/en/develop/qq-official-api).
+For QQ Official Bot, select an account bound to the group. Open **Announcements** in group administration to page through available announcements. To recall a message in chat, use the message menu in the App or **Recall** above the message in the web panel. Eligibility is checked before a member's message is recalled. The bot must have received the ordinary member's message in this group less than 120 seconds ago and have permission to recall other users' messages. The core checks again on confirmation. See the [QQ Official API](/en/develop/qq-official-api).
 
 ## Group List
 
