@@ -357,7 +357,8 @@ QQ/KOOK/Discord 的文本与卡片结构共用实际发送序列化器，但这�
 | 方法 | 路径 | 说明 |
 |------|------|------|
 | POST | `/api/assets/upload` · GET `/api/assets/{name}` | 图片资源 |
-| POST | `/api/legacy/import` | 旧版 Dice! V2 或海豹数据迁移（请求体 `{ "dir": "路径" }`，按内容识别来源，导入前自动备份数据库），见[数据迁移](/guide/migration) |
+| POST | `/api/legacy/archive` | 上传旧版 Dice! 或海豹 ZIP 分片，返回一次性上传标识。 |
+| POST | `/api/legacy/import` | 从核心路径或已上传的 ZIP 迁移旧版 Dice! 或海豹数据。详见[数据迁移](/guide/migration) |
 
 ## 测试接口
 

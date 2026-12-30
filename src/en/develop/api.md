@@ -357,7 +357,8 @@ Documents attached to rule packs keep `source` as `helpdoc:<rule pack>/<doc pack
 | Method | Path | Description |
 |------|------|------|
 | POST | `/api/assets/upload` · GET `/api/assets/{name}` | Image assets |
-| POST | `/api/legacy/import` | Migration of original Dice! V2 or SealDice data (request body `{ "dir": "path" }`; the source is recognized from the content, and the database is backed up automatically before importing); see [Data Migration](/en/guide/migration) |
+| POST | `/api/legacy/archive` | Upload one Dice! or SealDice ZIP chunk and receive a single-use upload ID. |
+| POST | `/api/legacy/import` | Import from a path on the core host or an uploaded ZIP. See [Migration](/en/guide/migration). |
 
 ## Test Endpoint
 

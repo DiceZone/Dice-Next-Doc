@@ -175,12 +175,16 @@ SealDice syntax in custom replies (`{$t玩家}`, `{% %}`, `#{DRAW-deck}` and so 
 
 ## Migration Steps (Web Panel)
 
-1. Put the original Dice! data directory (**the level that contains `conf/` and `user/`**), or SealDice's `data` folder / backup archive, on the machine that runs Dice!Next.
+1. Prepare one Dice! or SealDice installation. Upload a ZIP from your device or use a path on the machine running the core.
 2. Open Web panel → **System settings → Backup & restore → Import old Dice! or SealDice data**.
-3. Enter its **full path** and choose the OneBot / Milky account to migrate into. The shared compatibility layer only writes the OneBot shared settings; identities such as QQ Official OpenIDs can't be derived from old QQ numbers.
+3. Choose the destination OneBot or Milky account. The shared compatibility layer only writes the OneBot shared settings; identities such as QQ Official OpenIDs can't be derived from old QQ numbers.
 4. Existing Next data is kept by default; settings still at their default value take the imported one. Overwriting resource files and overwriting the database / configuration are two separate options; turning on data overwriting asks for confirmation again, and texts in other languages are never deleted.
-5. Click "Start import". The server creates a restore backup first; if the backup fails, the migration does not start.
+5. Choose **Import Dice! ZIP** or **Import SealDice ZIP**, select a local ZIP and confirm. For a directory, enter the full path on the core host and click **Start import**. Both methods stop if the recovery backup fails.
 6. Review the failed, disabled, conflicting and "kept only" items in the report. Lua plugins from the original Dice! are not executed by the importer; reload them in Plugins after you have checked them. JS plugins, decks, rules and help from SealDice take effect right after the import.
+
+The ZIP may contain the full installation, the `DiceQQ`, `DiceData` or `data` directory, or just its contents such as `conf/`, `user/` or `default/`. Outer folder names do not matter. Pack one instance per ZIP, up to 2 GiB compressed, 8 GiB extracted and 100,000 entries. The entire file goes to the connected core and may include credentials and plugins. Use only a trusted source and core.
+
+Send binary chunks of up to 4 MiB in order to `POST /api/legacy/archive?size=TOTAL&offset=START`, using byte counts. Start at zero and send the first response’s `data.upload_id` in the `X-Upload-Id` header on subsequent chunks. Replace `dir` below with `upload_id` and `archive_type` (either `dice` or `seal`). The ID is single-use and expires after 15 minutes of inactivity.
 
 The REST endpoint is `POST /api/legacy/import` with the parameters `{ "dir": "path", "overwrite": false, "overwrite_data": false, "target_adapter_id": "account ID" }`. Without a target account, the OneBot shared compatibility layer is used. SealDice data uses the same endpoint, and `dir` may be a backup archive; `source` in the report is then `seal`, with additional `variables`, `shortcuts`, `images`, `rules`, `pluginData` and `scriptedReplies` counts.
 
@@ -214,7 +218,7 @@ The page shows the result of each item, a campaign / log summary, and where the 
 
 ## Things to Note
 
-- **Before migrating**: back up the entire old data directory, and make sure the machine running Dice!Next can access it.
+- Back up the entire original installation. Only directory imports require the core to have direct access to the source path.
 - **Repeatable imports**: new migration records use a stable source identity, so campaigns from the same source are not added twice. Existing data is kept by default. Logs only get complete appended messages added automatically; if the original body was rewritten or a message was edited in the new version, the current state is kept and reported. Old import records without source information need manual confirmation; they are never deleted on a guess.
 - **Damaged files**: binary files for character sheets, users and groups are fully validated before that kind of data is written. If the main file is damaged, valid backups are tried; if all are damaged, an error is reported and truncated content is never treated as a success.
 - **Partial failures**: the import is not one atomic transaction over the whole directory, so some stages may already have been written. Check the report and, if necessary, restore the backup made before migrating. The old source directory and the originals awaiting confirmation are all kept.

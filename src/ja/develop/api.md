@@ -357,7 +357,8 @@ QQ/KOOK/Discord の文章とカードの構造は実際の送信のシリアラ�
 | メソッド | パス | 説明 |
 |------|------|------|
 | POST | `/api/assets/upload` · GET `/api/assets/{name}` | 画像のリソース |
-| POST | `/api/legacy/import` | 旧版 Dice! V2 または SealDice のデータの移行（リクエストの本文は `{ "dir": "パス" }`。出所は内容から判別し、取り込みの前にデータベースを自動でバックアップ）。[データ移行](/ja/guide/migration)を参照 |
+| POST | `/api/legacy/archive` | 旧版 Dice! または SealDice の ZIP を分割送信し、使い切りのアップロード ID を取得します。 |
+| POST | `/api/legacy/import` | コア上のパスまたはアップロードした ZIP から移行します。[データ移行](/ja/guide/migration)を参照。 |
 
 ## テストのエンドポイント
 

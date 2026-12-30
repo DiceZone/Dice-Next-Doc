@@ -359,7 +359,8 @@ QQ/KOOK/Discord 的文本與卡片結構共用實際傳送序列化器，但這�
 | 方法 | 路徑 | 說明 |
 |------|------|------|
 | POST | `/api/assets/upload` · GET `/api/assets/{name}` | 圖片資源 |
-| POST | `/api/legacy/import` | 舊版 Dice! V2 或海豹資料遷移（請求體 `{ "dir": "路径" }`，按內容識別來源，匯入前自動備份資料庫），見[資料遷移](/zh-hant/guide/migration) |
+| POST | `/api/legacy/archive` | 上傳舊版 Dice! 或海豹 ZIP 分片，返回一次性上傳標識。 |
+| POST | `/api/legacy/import` | 從核心路徑或已上傳的 ZIP 遷移舊版 Dice! 或海豹資料。詳見[資料遷移](/zh-hant/guide/migration) |
 
 ## 測試介面
 
