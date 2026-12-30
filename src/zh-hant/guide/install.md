@@ -62,7 +62,7 @@ Windows 上若使用 Dice!Next App 啟動內建核心，托盤和退出由 App �
 
 ## 開機自啟
 
-管理面板 → 系統設定裡可開啟**開機自啟動**（隨 Windows 登入自動啟動，僅 Windows）。無需再手動配置任務計劃。
+管理面板 → 系統設定裡可開啟**開機自啟動**（隨 Windows 登入自動啟動，僅 Windows）。無需再手動配置任務計劃。由 App 啟動的核心跟隨 App，參閱[托盤與開機自啟動](/zh-hant/guide/app#tray)。
 
 ## 升級
 

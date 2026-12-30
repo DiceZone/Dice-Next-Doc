@@ -91,11 +91,13 @@ On the home page, choose the minimum displayed level, search content / module / 
 
 Times keep milliseconds and are shown in the server's time zone, not recalculated for the browser's time zone. The home page keeps a bounded set of recent records from the current process and reads at most the latest 500, without scanning whole-day files; the complete history and details are saved to `.log` and `.jsonl` files in `data/logs/app/`. Both kinds of files are redacted, but still check for unknown personal information before sharing.
 
-## System Tray (Windows)
+## System Tray
 
-- After startup the program **hides the console window and minimizes to the system tray by default** (a balloon notification appears the first time); set `dice/console_start_hidden` to `false` to show the console at startup again.
+- On Windows, after startup the program **hides the console window and minimizes to the system tray by default** (a balloon notification appears the first time); set `dice/console_start_hidden` to `false` to show the console at startup again.
 - Hovering over the tray icon shows the port (such as `Dice!Next(18088)`, which helps tell several instances apart); the tray menu can open the web panel, show the console or exit the program.
-- Since build 926, you can customize the name under **System settings → Basic settings → Network & system → Windows tray tooltip text**, up to 10 Unicode characters; leave it empty to go back to `Dice!Next`, and it takes effect as soon as you save. The program appends the actual listening port automatically, such as `希亚骰(18089)`, so you don't need to enter it. This is a setting for the whole program and doesn't change with the adapter; it can only be changed on Windows.
+- Since build 926, you can customize the name under **System settings → Basic settings → Network & system → Tray tooltip**, up to 10 Unicode characters; leave it empty to go back to `Dice!Next`, and it takes effect as soon as you save. The program appends the actual listening port automatically, such as `希亚骰(18089)`, so you don't need to enter it. This is a setting for the whole program and doesn't change with the adapter; it cannot be changed while no tray icon is shown.
+- A core that runs by itself also shows an icon on Linux and macOS desktops (in the menu bar on macOS). Its menu opens the application folder or the web panel, or exits the program. While the icon is shown, the program keeps running after you close the terminal window. There is no icon when the core is started over SSH or the desktop has no tray.
+- A core started by the App has no tray icon of its own. See [Tray and starting with Windows](/en/guide/app#tray).
 
 ## Statistics dates and retention
 

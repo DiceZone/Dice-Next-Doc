@@ -60,7 +60,7 @@ If the web panel opens, the service is running. We recommend setting a login pas
 
 ## Start with Windows
 
-You can turn on **start at login** in Web panel → System settings (starts automatically when you sign in to Windows; Windows only). There is no need to create a scheduled task by hand.
+You can turn on **start at login** in Web panel → System settings (starts automatically when you sign in to Windows; Windows only). There is no need to create a scheduled task by hand. Cores started by the App follow the App, see [Tray and starting with Windows](/en/guide/app#tray).
 
 ## Upgrading
 

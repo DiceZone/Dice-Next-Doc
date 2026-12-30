@@ -214,8 +214,8 @@ Advanced visual presets can be loaded into the editor in full, and the body, but
 
 | Setting | Description |
 |--------|------|
-| Start at login | Start automatically when you sign in to Windows (Windows only) |
-| Windows tray tooltip text | Set the tray icon hover name in the "Network & system" tab, up to 10 characters; empty uses `Dice!Next`; the actual port is appended automatically, takes effect as soon as you save, and can only be changed on Windows |
+| Start at login | Start automatically when you sign in to Windows (Windows only). For a core started by the App, the App starts instead |
+| Tray tooltip | Set the tray icon hover name in the "Network & system" tab, up to 10 characters; empty uses `Dice!Next`; the actual port is appended automatically and takes effect as soon as you save. It cannot be changed while no tray icon is shown, and cores started by the App do not have it |
 | Save log images | With QQ hosting, additionally caches images in `data/images/cache/log` for embedded HTML export |
 | Respond to own messages (self-control) | Messages sent by the bot's own account are processed too, so you can control the bot from its own account; built-in self-echo deduplication and cross-bot loop guards; off by default |
 | Disable roll reasons | When on, `.r` only shows the result without the reason: `.r 1d6 攻击` only replies with the 1d6 result, and text alone rolls the default die. Off by default, so reasons are shown as usual |
@@ -225,7 +225,7 @@ Advanced visual presets can be loaded into the editor in full, and the body, but
 | Split length | Overly long replies are split automatically (default 600, about 300 Chinese characters; splitting at line breaks where possible) |
 | Username wrapping | The prefix and suffix around usernames in replies (default `<` `>`, as in "\<希亚\>掷骰"; empty = no wrapping) |
 
-Custom tray names are supported since build 926 and saved as `tray_text` in `config/dice.json`; this isn't a per-platform or per-adapter-account override. You can also view `{ text, port, tooltip, supported }` through the authenticated `GET /api/system/tray`, and submit `{ "text": "希亚骰" }` with `PUT /api/system/tray`; the port can't be changed through this API. The name is counted in Unicode characters and can't contain internal line breaks or control characters.
+Custom tray names are supported since build 926 and saved as `tray_text` in `config/dice.json`; this isn't a per-platform or per-adapter-account override. You can also view `{ text, port, tooltip, supported, managed }` through the authenticated `GET /api/system/tray`, and submit `{ "text": "希亚骰" }` with `PUT /api/system/tray`; the port can't be changed through this API. The name is counted in Unicode characters and can't contain internal line breaks or control characters.
 
 ## Image Settings
 

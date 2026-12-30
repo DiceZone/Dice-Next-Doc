@@ -13,6 +13,32 @@ Check both versions. For example, core `v3.0.9` lacks QQ friend profile queries,
 
 Set or enter the core's admin password. Add or switch connections under **System settings → Core Connection**. Check which core is selected before changing its settings.
 
+## Manage local cores {#local-cores}
+
+The App can start, restart and stop the core in a bundle, and run several cores on one device. Open **System settings → Core Connection** and use **Local Cores**. The standalone client does not have this group, and a remote core can only be restarted.
+
+- **Start or stop**: open a core to start or stop it. A stopped core can also be started right from the list. Stopping a core takes the bot offline. The App stays on the current page and offers to start the core again at the top.
+- **Start with the App**: open a core to change this. When off, opening the App does not start that core. Start it by hand when you need it.
+- **Add a core**: enter a name and the core is created and started. It has its own address, admin password, settings and data. To carry over existing data, create a backup on the old core and restore it on the new one. See [Backup and restore](/en/guide/faq#backup).
+- **Switch cores**: select **Switch to This Core** on its page, or pick it under **Saved Connections**.
+- **Delete a core**: only added cores can be deleted. Its settings, database and logs are deleted permanently and cannot be recovered.
+
+Quitting the App stops all local cores. The next time you open it, only cores with **Start with the App** turned on start by themselves.
+
+| Platform | Notes |
+| --- | --- |
+| Windows | Each added core takes about 60 MB for its program files and is updated separately |
+| macOS, Linux | Added cores share the program in the bundle and are updated with it. On Linux, use a bundle that includes this feature. The start script of older bundles cannot add cores |
+| Android | Up to 8 cores, sharing one ongoing notification. After the phone restarts, only cores with **Start with the App** turned on start by themselves. The more cores run at once, the more memory they use and the more likely the system's battery saver is to close them |
+
+Do not sign in to the same account on two cores at once. They would push each other offline or answer messages twice.
+
+## Tray and starting with Windows {#tray}
+
+- **Closing the window**: on Windows, macOS and Linux, the App and its local cores keep running after you close the window, with an icon in the system tray (the menu bar on macOS). On a Linux desktop without a tray, such as GNOME without the AppIndicator extension, closing the window quits the App.
+- **Tray menu**: show the window, open the web panel, open the core's data folder or quit the App. On Windows it also turns starting with Windows on or off.
+- **Start on boot** (Windows only): turn it on under **System settings → Basic settings**. When you sign in to Windows, the App starts in the tray without a window and starts the cores with **Start with the App** turned on.
+
 ## Customize the Dashboard
 
 The **Dashboard** shows server resources, the core process and the local App. The server and App can be on different devices. On wide screens the two sections appear side by side, with **Quick actions** on a separate row below.
