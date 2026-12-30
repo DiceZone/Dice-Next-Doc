@@ -15,7 +15,7 @@ Set or enter the core's admin password. Add or switch connections under **System
 
 ## Manage local cores {#local-cores}
 
-The App can start, restart and stop the core in a bundle, and run several cores on one device. Open **System settings → Core Connection** and use **Local Cores**. The standalone client does not have this group, and a remote core can only be restarted.
+The App can start, restart and stop the core in a bundle, and run several cores at the same time on one computer or phone, so that several dice bots each keep their own settings and data. Open **System settings → Core Connection** and use **Local Cores**. The standalone client does not have this group, and a remote core can only be restarted.
 
 - **Start or stop**: open a core to start or stop it. A stopped core can also be started right from the list. Stopping a core takes the bot offline. The App stays on the current page and offers to start the core again at the top.
 - **Start with the App**: open a core to change this. When off, opening the App does not start that core. Start it by hand when you need it.
